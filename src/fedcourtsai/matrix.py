@@ -1328,6 +1328,137 @@ def opinion_hold(
     return OpinionHold(resolved_at=resolved_at, release_on=release_on)
 
 
+#: The mask a judge writes on a semantic claim when its cell's majority slot
+#: was empty: the grading the opinion hold exists to avoid, and the one a body
+#: that lands later makes worth a second grading.
+BODY_ABSENT_MASK = "not-ingested"
+
+
+def newest_run_graded_without_body(
+    data_root: Path, court: str, docket: int, event_id: str
+) -> str | None:
+    """The newest run in which a grading of this event masked a semantic claim for want of a body.
+
+    The run id of the latest committed ``evaluation.json`` for the event, by
+    any judge and superseded or not, carrying a semantic grade whose
+    ``mask_ground`` is :data:`BODY_ABSENT_MASK`; ``None`` where no grading
+    carries one. Every run is read rather than each judge's newest, so the
+    answer does not flip while a second grading of the event is still landing
+    judge by judge. Run ids are UTC timestamps, so the greatest is the newest.
+    A file that does not parse counts as carrying no such mask: ``validate`` is
+    where a malformed evaluation fails.
+    """
+    root = CasePaths(data_root, court, docket).event(event_id).base / "evaluations"
+    newest: str | None = None
+    for path in sorted(root.glob("*/*/*/evaluation.json")):
+        run_id = path.parent.name
+        if newest is not None and run_id <= newest:
+            continue
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        block = record.get("semantic_grades") if isinstance(record, dict) else None
+        grades = block.get("grades") if isinstance(block, dict) else None
+        if isinstance(grades, list) and any(
+            isinstance(grade, dict) and grade.get("mask_ground") == BODY_ABSENT_MASK
+            for grade in grades
+        ):
+            newest = run_id
+    return newest
+
+
+def graded_without_body(data_root: Path, court: str, docket: int, event_id: str) -> bool:
+    """Whether any committed grading of this event masked a semantic claim for want of a body."""
+    return newest_run_graded_without_body(data_root, court, docket, event_id) is not None
+
+
+def grading_runs(
+    data_root: Path, court: str, docket: int, event_id: str, *, evaluator_id: str
+) -> frozenset[str]:
+    """The run ids under which this judge committed a grading of this event."""
+    root = CasePaths(data_root, court, docket).event(event_id).base / "evaluations"
+    return frozenset(path.parent.name for path in root.glob(f"{evaluator_id}/*/*/evaluation.json"))
+
+
+def owes_grading_with_body(
+    data_root: Path,
+    court: str,
+    docket: int,
+    event_id: str,
+    *,
+    evaluator_id: str,
+    body_present: bool | None,
+) -> bool:
+    """Whether a judge that graded this event without its opinion owes it a second grading.
+
+    The opinion hold releases a decided merits event after its window whether
+    or not a body arrived, and a grading taken on an empty slot masks every
+    semantic claim on :data:`BODY_ABSENT_MASK`. When the body lands afterwards
+    the event is owed one more grading by each judge that graded it in or
+    before the newest masked run, so that all of them read the same slot. True
+    exactly when:
+
+    * the event is a decided merits moment whose judgment publishes an opinion
+      (:func:`decided_merits_resolution`);
+    * its case now has a majority body to stage (``body_present`` true, as
+      :func:`body_presence` answers; ``None`` and false both answer no);
+    * some committed grading of the event carries the mask
+      (:func:`newest_run_graded_without_body`), by this judge or another; and
+    * this judge has graded the event under exactly one run, no newer than the
+      newest run that carries the mask.
+
+    The last condition is what bounds the spend and keeps the second grading
+    to the judges it is for. Each judge grades the event a second time at most
+    once, whatever that second grading says, so a judge that masks again with
+    the body staged cannot re-queue the event forever. A judge whose only run
+    came after every masked one (its first cell failed and landed later, or it
+    was enabled later) graded after the gradings that found the slot empty,
+    and is not asked again. A judge already holding two runs for another
+    reason is settled too. A cell that fails leaves no grading behind, so it
+    stays owed until it lands or meets the per-cell attempt cap, which counts
+    every failure of the cell, a first grading's among them.
+
+    The trigger is the judges' own word: an event graded on an empty slot
+    where no judge wrote the mask is never owed a second grading.
+
+    The second grading supersedes the first on every board
+    (:func:`fedcourtsai.integrity.latest_evaluation_runs`); nothing is deleted.
+    """
+    if not body_present:
+        return False
+    runs = grading_runs(data_root, court, docket, event_id, evaluator_id=evaluator_id)
+    if len(runs) != 1:
+        return False
+    if decided_merits_resolution(data_root, court, docket, event_id) is None:
+        return False
+    masked = newest_run_graded_without_body(data_root, court, docket, event_id)
+    return masked is not None and next(iter(runs)) <= masked
+
+
+def grading_stands(
+    data_root: Path,
+    court: str,
+    docket: int,
+    event_id: str,
+    *,
+    evaluator_id: str,
+    body_present: bool | None,
+) -> bool:
+    """Whether this judge's committed grading of this event settles the cell.
+
+    The idempotency gate of the evaluate fan-out and of the backlog that feeds
+    it: the judge has graded the event (:func:`event_has_evaluations`) and does
+    not owe it a second grading now that its opinion is there
+    (:func:`owes_grading_with_body`).
+    """
+    return event_has_evaluations(
+        data_root, court, docket, event_id, evaluator_id=evaluator_id
+    ) and not owes_grading_with_body(
+        data_root, court, docket, event_id, evaluator_id=evaluator_id, body_present=body_present
+    )
+
+
 def cases_awaiting_opinion(data_root: Path, *, today: date) -> frozenset[str]:
     """Every case holding a decided merits outcome still inside the opinion-hold window.
 
@@ -1382,8 +1513,11 @@ def evaluate_matrix(
 
     * **predictionless** — an event with no committed prediction has nothing to
       score (:func:`event_has_predictions`).
-    * **already evaluated** — a judge that has already graded this event is not
-      re-minted (:func:`event_has_evaluations`, per evaluator). This is what
+    * **already evaluated** — a judge whose grading of this event stands is not
+      re-minted (:func:`grading_stands`, per evaluator: the judge has graded the
+      event, :func:`event_has_evaluations`, and does not owe it a second
+      grading because its opinion body landed after a grading that masked for
+      want of one, :func:`owes_grading_with_body`, read on ``opinion_present``). This is what
       makes a *sequential* re-queue idempotent: a later run, or a manual
       single-issue recovery, mints only the missing judges. It is a plan-time
       read of the checked-out ledger, not a lock — two runs planned before
@@ -1417,7 +1551,9 @@ def evaluate_matrix(
       per event, but the idempotency gate is per judge, so the judges of one
       event can still read different slots: on the release day a judge whose
       cell lands grades against an empty slot, and one whose cell failed is
-      re-minted later, after the body may have landed.
+      re-minted later, after the body may have landed. A body that lands after
+      a masked grading closes that split: each judge that graded in or before
+      the newest masked run grades once more (:func:`owes_grading_with_body`).
 
     ``data_root=None`` skips every gate (callers that assemble their own ledger).
     ``skip_evaluated=False`` keeps the second gate off for a deliberate
@@ -1467,12 +1603,13 @@ def evaluate_matrix(
                     data_root is not None
                     and skip_evaluated
                     and (
-                        event_has_evaluations(
+                        grading_stands(
                             data_root,
                             case.court,
                             case.docket,
                             event_id,
                             evaluator_id=evaluator.id,
+                            body_present=(opinion_present or {}).get(cid),
                         )
                         or (evaluator.id, case.court, case.docket, event_id) in graded_on_main
                     )

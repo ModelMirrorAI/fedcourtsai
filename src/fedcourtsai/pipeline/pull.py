@@ -43,6 +43,8 @@ from ..matrix import (
     cell_failure_count,
     event_has_evaluations,
     event_has_predictions,
+    graded_without_body,
+    grading_stands,
     opinion_hold,
     predicted_case_ids,
 )
@@ -644,7 +646,11 @@ def derive_evaluate_backlog(
     This is what makes evaluate level-triggered. An event that is resolved, has
     a committed prediction, and is missing at least one enabled evaluator's
     evaluation is graded work still owed — a condition on committed state, so it
-    survives a run that was dropped on the floor. The poll seams queue evaluate
+    survives a run that was dropped on the floor. One graded event is owed
+    too: a decided merits event some judge graded on the ``not-ingested`` mask,
+    whose case has since gained a majority body, is owed one more grading by
+    each judge holding a single run of it
+    (:func:`fedcourtsai.matrix.owes_grading_with_body`). The poll seams queue evaluate
     off *this cycle's* resolutions and resolution latches closed, so without
     this scan a failed or paused evaluate run loses those gradings with no
     automatic recovery.
@@ -762,19 +768,26 @@ def derive_evaluate_backlog(
             break
         court, docket_str = row.case_id.split("/", 1)
         docket = int(docket_str)
-        # An (evaluator, event) cell is owed when it is ungraded AND has not hit
-        # the per-cell attempt cap. Checking the cap per cell — not per case or
+        # An (evaluator, event) cell is owed when its grading does not stand
+        # (ungraded, or a second grading owed now that the opinion landed) AND
+        # it has not hit the per-cell attempt cap. Checking the cap per cell — not per case or
         # per event — is what keeps one poison-pill evaluator from suppressing a
         # sibling evaluator still owed the same event. A voided event owes no
         # grading at all: its outcome records another petition, so a grading of
         # it could only be scored against the wrong case.
+        # The body presence is read at most once a case, and only where it can
+        # change the answer: for the opinion hold, of a case with an owed merits
+        # moment, and for the second grading a late body owes
+        # (`fedcourtsai.matrix.owes_grading_with_body`), of a decided merits
+        # event some committed grading masked for want of one.
+        presence = _LazyPresence(conn, row)
         owed = [
             event_id
             for event_id in resolved_by_case[row.case_id]
             if not is_voided(row.case_id, event_id)
             and event_has_predictions(data_root, court, docket, event_id)
             and any(
-                not event_has_evaluations(data_root, court, docket, event_id, evaluator_id=ev)
+                not _grading_stands(data_root, court, docket, event_id, ev, presence)
                 and not _cell_capped(data_root, court, docket, event_id, ev, max_attempts)
                 for ev in evaluator_ids
             )
@@ -784,26 +797,69 @@ def derive_evaluate_backlog(
         entries.append(
             BacklogEntry(case_id=row.case_id, court=court, docket=docket, events=tuple(owed))
         )
-        # The stored-opinion read is asked only where it can change the answer:
-        # of a case with an owed merits moment whose row carries no body.
         merits_owed = any(declares(event_id, Stage.merits) for event_id in owed)
-        presence = body_presence(
-            court,
-            docket,
-            has_opinion=row.has_opinion,
-            cert_granted=row.date_cert_granted is not None,
-            court_opinion_stored=merits_owed
-            and not row.has_opinion
-            and _court_opinion_stored(conn, row),
-        )
+        held_on = presence.read() if merits_owed else None
         if any(
-            opinion_hold(data_root, court, docket, event_id, has_opinion=presence, today=day)
-            is None
+            opinion_hold(data_root, court, docket, event_id, has_opinion=held_on, today=day) is None
             for event_id in owed
         ):
             counted += 1
 
     return EvaluateBacklog(entries=tuple(entries), day=day)
+
+
+class _LazyPresence:
+    """One case's body presence (:func:`fedcourtsai.matrix.body_presence`), read on first ask."""
+
+    def __init__(self, conn: corpus.ReadConnection, row: corpus.CorpusRow) -> None:
+        self._conn = conn
+        self._row = row
+        self._answer: bool | None = None
+        self._asked = False
+
+    def read(self) -> bool | None:
+        if not self._asked:
+            court, docket = self._row.case_id.split("/", 1)
+            self._answer = body_presence(
+                court,
+                int(docket),
+                has_opinion=self._row.has_opinion,
+                cert_granted=self._row.date_cert_granted is not None,
+                court_opinion_stored=not self._row.has_opinion
+                and _court_opinion_stored(self._conn, self._row),
+            )
+            self._asked = True
+        return self._answer
+
+
+def _grading_stands(
+    data_root: Path,
+    court: str,
+    docket: int,
+    event_id: str,
+    evaluator_id: str,
+    presence: _LazyPresence,
+) -> bool:
+    """:func:`fedcourtsai.matrix.grading_stands`, asking the corpus only where it can matter.
+
+    An ungraded cell is owed whatever the corpus says, and a graded one can owe
+    a second grading only on a merits moment some committed grading masked for
+    want of a body, so every other cell is answered from the ledger alone.
+    """
+    if not event_has_evaluations(data_root, court, docket, event_id, evaluator_id=evaluator_id):
+        return False
+    if not (
+        declares(event_id, Stage.merits) and graded_without_body(data_root, court, docket, event_id)
+    ):
+        return True
+    return grading_stands(
+        data_root,
+        court,
+        docket,
+        event_id,
+        evaluator_id=evaluator_id,
+        body_present=presence.read(),
+    )
 
 
 def _court_opinion_stored(conn: corpus.ReadConnection, row: corpus.CorpusRow) -> bool:

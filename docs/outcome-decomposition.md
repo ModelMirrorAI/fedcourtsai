@@ -2047,7 +2047,9 @@ grade needs. In dependency order, most binding first, what is still owed:
    holds a decided merits event for up to 14 days until a body lands
    ([pipeline.md](pipeline.md#the-evaluate-queue-is-level-triggered-too)), so a
    `not-ingested` mask on a newly decided case means no body reached the
-   corpus within the window, not that the grading outran it.
+   corpus within the window, not that the grading outran it. Where a body
+   lands after such a grading, each judge grades the event once more and the
+   second grading supersedes the first.
 3. **Any baseline.** Left open as an empirical question above.
 4. **An argument date.** `majority-ground`'s forecastability decays across the
    Term and no artifact records the vantage, so the caveat above travels as
@@ -2385,7 +2387,10 @@ The already-resolved forward documents are graded **once**, in new evaluation
 runs stamped with the grading's process version; committed evaluations are
 never edited. The backlog does not owe those runs: its idempotency gate asks
 whether a judge has graded the event, under any digest, so an event every
-judge graded before the registering label is never re-minted by the schedule.
+judge graded before the registering label is never re-minted by the schedule,
+save a decided merits event graded on the `not-ingested` mask whose opinion
+has since landed, which each judge grades once more under the label then live
+([pipeline.md](pipeline.md#the-evaluate-queue-is-level-triggered-too)).
 No lane offers the back-grade either: run-evaluate's dispatch input picks a
 derivation, never a case, and only the pilot derivations pass `--force`,
 whose output is uploaded rather than committed. It needs a new derivation,

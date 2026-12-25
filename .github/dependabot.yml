@@ -22,6 +22,15 @@ updates:
         # docs/testing.md.
         patterns:
           - "*"
+    # `openai/codex-action` stays at the release the cells' sign-in works with.
+    # Each cell step starts its own Responses API proxy, signed in by workload
+    # identity, and passes the action a placeholder key beside it; releases
+    # after v1.14 refuse an authentication input beside a running proxy and
+    # write the proxy config only for a proxy they started, so under them
+    # every Codex cell stops before its model call. Remove this entry in the
+    # change that moves the cells to the action's own sign-in.
+    ignore:
+      - dependency-name: "openai/codex-action"
 
   # The engine CLIs every cell runs, each pinned in engines/<engine>/
   # (an exact version and its lockfile). Checked daily and ungrouped, so each
