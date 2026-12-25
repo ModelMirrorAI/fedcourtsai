@@ -690,7 +690,7 @@
     },
     {
       "conference": "2026-09-28",
-      "petitions": 36
+      "petitions": 33
     },
     {
       "conference": "2026-10-09",
@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 352
+      "petitions": 363
     }
   ],
   "discovery": {
@@ -726,7 +726,7 @@
     "streams": [
       {
         "alarms": [],
-        "checked_on": "2026-12-24",
+        "checked_on": "2026-12-25",
         "cursor": 791,
         "frontier": 791,
         "holes": 0,
@@ -737,30 +737,30 @@
         "outside_serial": 641,
         "outside_source": "order-list 2026-12-14",
         "problems": [],
-        "quiet_business_days": 0,
+        "quiet_business_days": 1,
         "stall_threshold": 3,
         "stream": "paid"
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-24",
+        "checked_on": "2026-12-25",
         "cursor": 6503,
         "frontier": 6503,
         "holes": 0,
-        "holes_reprobed": 3,
+        "holes_reprobed": 0,
         "holes_serving": [],
         "lookahead_hits": [],
         "newest_filed": "2026-12-23",
         "outside_serial": 6349,
         "outside_source": "miscellaneous-order 2026-12-10",
         "problems": [],
-        "quiet_business_days": 0,
+        "quiet_business_days": 1,
         "stall_threshold": 7,
         "stream": "ifp"
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-24",
+        "checked_on": "2026-12-25",
         "cursor": 920,
         "frontier": 920,
         "holes": 3,
@@ -771,7 +771,7 @@
         "outside_serial": 815,
         "outside_source": "miscellaneous-order 2026-12-10",
         "problems": [],
-        "quiet_business_days": 0,
+        "quiet_business_days": 1,
         "stall_threshold": 3,
         "stream": "application"
       }
@@ -779,10 +779,10 @@
     "term": 26
   },
   "documents_provisioned": 170,
-  "generated_on": "2026-12-24",
+  "generated_on": "2026-12-25",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 352,
+  "next_conference_petitions": 363,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 895
+  "watchlist": 903
 }
