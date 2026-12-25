@@ -29595,8 +29595,8 @@ freeze commit is recorded here.
   is visible in the plan (`second_gradings_opinion_landed`) and in the ledger
   as a second run directory under the judge.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-25` (merge
+  commit `5a75cda9602e0d801d6d264271f0c0c81a943df1`, merged `2026-12-25T23:37:15Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_matrix.py tests/test_cli_matrix.py
