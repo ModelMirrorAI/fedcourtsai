@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000463",
+  "run_id": "20261225T141707Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, search_document, get_endpoint_item, read_document)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "fedcourts query --docket-number immediately revealed that both pending criminal nondelegation petitions cited in the SG's BIO footnote (Nos. 25-6911 and 25-7141) were denied on December 7, 2026 after 7 distributions.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json provided exact leakage-safe baseline and zero-amicus risk-set rates.",
+    "CourtListener search_document and read_document allowed direct reading of the recent opinions in Learning Resources (2026), Consumers' Research (2025), and Justice Gorsuch's solo dissent from denial in Pheasant (Dec. 7, 2026)."
+  ],
+  "gaps": [
+    "CourtListener opinion search by docket_number missed SCOTUS slip opinions indexed with an en-dash (e.g. '25–6911' vs '25-6911'), requiring websearch to locate the CourtListener cluster ID."
+  ],
+  "notes": "All provisioned documents (petition with full appendices, BIO, QP) and the snapshot were complete and clean."
+}
