@@ -29674,21 +29674,30 @@ freeze commit is recorded here.
   `evt-petition-disposition` before the close, the earliest harness clock
   on it being `2026-12-20T01:45:16Z`. The failed, uncounted-cell and
   missing buckets are 0 for every predictor. Each predictor's partition is
-  read against the window its own cells closed: `claude-baseline` and
+  read against the closed window its own cells carry: `claude-baseline` and
   `gemini-baseline` in the `proc-v27` run, `codex-baseline` in the
   `proc-v28` run. The `codex-baseline` line of the `proc-v27` run reads the
   event against the Codex window that closed at the `proc-v28` instant, a
   window whose successor was `proc-v28`. The two lines against an
   inferred span are the same event read against a window those predictors
-  never held. The `proc-v29` windows closed at the `proc-v30` instant,
+  never held: no committed cell of either carries the `proc-v28` digest,
+  so the label's closed span stands in. The `proc-v29` windows closed at
+  the `proc-v30` instant,
   `2026-12-20T04:40:32Z`, so no further `proc-v29` cell can be made and the
-  1 is the windows' whole count, short of a cell clocked inside them that
-  has not reached `main`. The four buckets are discharged by this entry.
+  1 is the windows' whole count, short of a cell or a failure fact clocked
+  inside them that has not reached `main`. The event is a later moment of
+  a petition an earlier window forecast: `scotus/9026000708` holds a
+  `proc-v24` cell of each predictor on its
+  `evt-petition-arrival-disposition`, clocked 2026-12-04. The later
+  quotation that entry owed is discharged by this one, on a count of one
+  event.
 
   **The split-event line.** Both runs print 0, and here it is a finding:
   the one event holding `proc-v29` cells holds no counted cell from a
   closed window. None of the 26 events pending at the close was forecast
-  again inside the `proc-v29` windows.
+  again inside the `proc-v29` windows. The line reads these closes against
+  `proc-v29` alone: a cell under a later label on one of those events
+  would not show in it.
 
   **The judge lines.** They moved, and all of the movement is gradings made
   after the instant under the three unmoved judge digests. In the
@@ -29704,10 +29713,27 @@ freeze commit is recorded here.
   among the 26 pending in the closed-window lines and not among the
   resolved. Every grading sits under the digest blessed under `proc-v28`,
   so at this read no closed window's figure pools two rubrics. The lines
-  are a census by the counting rule and apply no scoring membership rule.
+  are a census by the counting rule and apply no scoring membership rule,
+  and they pool two strata. `scotus/9526000861` resolved on 2026-12-16 and
+  its three cells carry harness clocks of that same day, a same-day tie,
+  which the stratum boundary counts as retrospective; the cells of
+  `scotus/9526000857` and `scotus/9526000859` are forward. So each judge's
+  7 in the `proc-v27` run are 5 forward and 2 retrospective gradings, and
+  the 2 in the `proc-v28` run are 1 and 1. By window, the `proc-v27`
+  claude and gemini windows each hold 3 graded cells, 2 forward and 1
+  retrospective, over 3 events resolved at this read; the `proc-v27` Codex
+  window holds 1, forward, over 1 resolved; and the `proc-v28` Codex
+  window holds 2, 1 forward and 1 retrospective, over 2 resolved. The
+  closed-window lines print 2, 0 and 1 resolved because they count
+  outcomes dated on or before each close's UTC day, and
+  `scotus/9526000857` resolved on the day of the `proc-v29` close itself.
+  `integrity.forward_claim_breach` returns no breach for any of the nine
+  graded cells at this read. A figure from one of these windows does not
+  blend the two strata.
   Cells of the events still pending will be graded under the digests
   `proc-v31` blessed or a later label's, and a figure from a `proc-v27` or
-  `proc-v28` window that holds them then spans two digests of each judge
+  `proc-v28` window that holds them then spans at least two digests of
+  each judge
   and says so.
 
   The windows remain small ones with unequal spans, and a figure from any
@@ -29749,7 +29775,7 @@ freeze commit is recorded here.
   `20261220T013201Z`. The windows were open for a little over a day, from
   `2026-12-18T23:38:29Z`. The `proc-v30` entry said they would be short
   ones. A window of one unresolved event supports no figure at all, and
-  anything quoted from a `proc-v29` window says that it holds one cell.
+  anything quoted from a `proc-v29` window says that each holds one cell.
 
   **The split-event line.** It prints 0, and the successor windows are
   closed too, at the `proc-v31` instant `2026-12-23T22:41:44Z`, so the 0 is
@@ -29765,21 +29791,29 @@ freeze commit is recorded here.
   `scotus/73281009`. Each holds a cell of each predictor from run
   `20260716T205846Z` that carries no process stamp and counts in no
   window, and a counted `proc-v30` cell from run `20261221T030948Z`. The
-  pipeline therefore first reached both in July 2026, before the
+  pipeline therefore first reached both events in July 2026, before the
   `proc-v29` windows opened, and no `proc-v29` window holds a cell or a
   failure fact on either. Like every bucket, missing names an event the
   closed window did not reach, and the failed and uncounted-cell buckets
   are 0: no `proc-v30` cell follows a failed or uncounted `proc-v29`
-  attempt on its event. Neither missing event has resolved.
+  attempt on its event. Neither missing event has resolved. The two are
+  not independent: they are companion petitions against the same
+  respondent, and each also holds cells of the three predictors on other
+  moments, `evt-order-cvsg-disposition` labelled `proc-v8` and
+  `evt-brief-sg-disposition` labelled `proc-v24`. They are the selected
+  population the `proc-v30` entry named, events of petitions earlier
+  windows had forecast. Whether either event was owed a forecast during
+  the `proc-v29` windows' day is not established by this read.
 
   **The judge lines.** None prints. The closed windows' one event is
   pending, so no grading of a `proc-v29` cell is committed. Its cells will
   be graded under the judge digests `proc-v31` blessed or a later label's,
-  never under the digests blessed under `proc-v28`, which `proc-v31`
-  retired.
+  which are not the digests blessed under `proc-v28` that the label
+  carried: `proc-v31` retired those. No entry is owed for that grading.
 
-  **Nothing further is owed.** Both sides of this instant are closed
-  windows at this read, so the lines above move only if a cell clocked
-  inside one of them reaches `main` later, or when the pending event is
+  **No later quotation is owed.** Both sides of this instant are closed
+  windows at this read, so the lines above move if a cell or a failure
+  fact clocked inside one of them reaches `main` later, or when the
+  pending event is
   graded. The later quotation the `proc-v31` readings entry owes is that
   entry's and is not discharged here.
