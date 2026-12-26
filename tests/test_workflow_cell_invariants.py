@@ -2837,12 +2837,16 @@ CODEX_LOCKSTEP_INPUTS = (
 )
 
 # The codex invocations held OUT of the lockstep equality below, keyed on
-# (workflow, step id) so an exemption cannot travel to another file. Empty: every
-# codex invocation in the tree — both cell steps and the integration suite's
-# `repro_codex` and `actions_smoke_codex` legs — is held to the cells'
-# `unprivileged-user` + `codexcell` block. A future diagnostic that must diverge
-# names itself here, with its reason.
-CODEX_LOCKSTEP_EXEMPT_STEPS: frozenset[tuple[str, str]] = frozenset()
+# (workflow, step id) so an exemption cannot travel to another file. Every
+# invocation that runs a turn (both cell steps and the integration suite's
+# `repro_codex` and `actions_smoke_codex` legs) is held to the cells'
+# `unprivileged-user` + `codexcell` block. The one exemption runs no turn: the
+# engine-smoke cascade's prompt-less sign-in, which starts the action's proxy
+# for a cell the runner seam launches and so has no invocation to hold; its
+# own inputs are pinned whole by the bare-CLI sign-in test.
+CODEX_LOCKSTEP_EXEMPT_STEPS: frozenset[tuple[str, str]] = frozenset(
+    {("integration-test.yml", "cascade-codex-sign-in")}
+)
 
 # The action path and the bare-CLI path express ONE network posture in two
 # dialects, so they cannot be compared for equality.
@@ -4009,92 +4013,134 @@ def test_the_claude_cells_sign_in_by_federation() -> None:
         assert "ANTHROPIC_API_KEY" not in (step.get("env") or {}), name
 
 
-# The federated sign-in of a codex-action step: the `codex-federation` action
+# The federated sign-in every Codex step takes: codex-action's own, which
 # starts the Responses API proxy under the bound environment's three OpenAI
-# federation variables, and the step is handed a placeholder, never a key.
-CODEX_FEDERATION_ENV = {
-    "OPENAI_IDENTITY_PROVIDER_ID": "${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}",
-    "OPENAI_SERVICE_ACCOUNT_ID": "${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}",
-    "OPENAI_WIF_AUDIENCE": "${{ vars.OPENAI_WIF_AUDIENCE }}",
+# federation variables. No step passes a key, and none passes anything a
+# release could read as leave to sign in another way.
+CODEX_OIDC_INPUTS = {
+    "github-oidc": "true",
+    "oidc-audience": "${{ vars.OPENAI_WIF_AUDIENCE }}",
+    "identity-provider-id": "${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}",
+    "service-account-id": "${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}",
 }
+CODEX_OTHER_SIGN_INS = ("openai-api-key", "responses-api-endpoint")
 
 
-def test_every_codex_action_step_signs_in_through_the_federation_action() -> None:
-    """Each codex-action step is preceded by its own federated sign-in.
+def _codex_action_sites(name: str) -> list[tuple[str, dict[str, Any], list[dict[str, Any]], int]]:
+    """Every codex-action step of a workflow, with its job, siblings and place."""
+    return [
+        (job_name, job, job.get("steps") or [], index)
+        for job_name, job in _load(name)["jobs"].items()
+        for index, step in enumerate(job.get("steps") or [])
+        if str(step.get("uses") or "").startswith("openai/codex-action@")
+    ]
 
-    The proxy announces itself in the file `codex-user-setup` creates and is
-    started with the CLI that action installs, so the sign-in follows a setup
-    step and reads its prefix; it runs under the setup step's condition, which
-    the engine step's includes, so no other leg mints an OpenAI token; and the
-    engine step passes the action a placeholder where a key would go, so
-    nothing but the federated proxy can sign it in.
+
+def test_every_codex_action_cell_signs_in_through_the_action() -> None:
+    """Each codex-action step that runs a turn takes the action's own sign-in.
+
+    The step passes the three federation variables as the action's OIDC
+    inputs and no key, in a job that may mint an OIDC token; it runs codex as
+    the separate account `codex-user-setup` provisioned, which is what keeps
+    the agent out of the proxy's memory; and no local step stands between the
+    workflow and the action's sign-in. A sign-in that fails ends the engine
+    step, which the cell workflows tolerate, and the job fails at its verdict
+    step.
     """
     seen = 0
     for name in ("run-predict.yml", "run-evaluate.yml", "integration-test.yml"):
-        for job_name, job in _load(name)["jobs"].items():
-            steps = job.get("steps") or []
-            for index, step in enumerate(steps):
-                if not str(step.get("uses") or "").startswith("openai/codex-action@"):
-                    continue
-                seen += 1
-                where = f"{name}:{job_name}:{step.get('id')}"
-                assert job["permissions"].get("id-token") == "write", where
-                assert step["with"]["openai-api-key"] == "workload-identity", where
-                signed_in = [
-                    (at, earlier)
-                    for at, earlier in enumerate(steps[:index])
-                    if earlier.get("uses") == "./.github/actions/codex-federation"
-                    and earlier.get("if") == steps[at - 1].get("if")
-                    and str(earlier["if"]).strip("${} ") in str(step["if"])
-                    and (earlier.get("with") or {}).get("codex-user")
-                ]
-                assert len(signed_in) == 1, f"{where}: no single federated sign-in precedes it"
-                ((at, sign_in),) = signed_in
-                assert sign_in.get("env") == CODEX_FEDERATION_ENV, where
-                assert "continue-on-error" not in sign_in, where
-                assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), where
-                setup = steps[at - 1]
-                assert setup.get("uses") == "./.github/actions/codex-user-setup", where
-                assert sign_in.get("if") == setup.get("if"), where
-                assert str(sign_in["if"]).strip("${} ") in str(step["if"]), where
-                assert sign_in["with"] == {
-                    "codex-user": step["with"]["codex-user"],
-                    "cli-prefix": f"${{{{ steps.{setup.get('id')}.outputs.cli-prefix }}}}",
-                }, where
-                assert "OPENAI_API_KEY" not in (step.get("env") or {}), where
-    assert seen == 4, f"expected four codex-action steps, found {seen}"
+        assert "codex-federation" not in (WORKFLOWS / name).read_text(), name
+        for job_name, job, steps, index in _codex_action_sites(name):
+            step = steps[index]
+            inputs = step["with"]
+            if "prompt" not in inputs:
+                continue
+            seen += 1
+            where = f"{name}:{job_name}:{step.get('id')}"
+            assert job["permissions"].get("id-token") == "write", where
+            assert {k: inputs.get(k) for k in CODEX_OIDC_INPUTS} == CODEX_OIDC_INPUTS, where
+            for other in CODEX_OTHER_SIGN_INS:
+                assert other not in inputs, where
+            assert "OPENAI_API_KEY" not in (step.get("env") or {}), where
+            assert inputs["safety-strategy"] == "unprivileged-user", where
+            setups = [
+                earlier
+                for earlier in steps[:index]
+                if earlier.get("uses") == "./.github/actions/codex-user-setup"
+                and str(earlier["if"]).strip("${} ") in str(step["if"])
+            ]
+            assert len(setups) == 1, f"{where}: no single account setup precedes it"
+            assert setups[0]["with"]["codex-user"] == inputs["codex-user"], where
+    assert seen == 4, f"expected four codex-action cell steps, found {seen}"
 
 
-def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> None:
+def test_every_bare_cli_codex_step_signs_in_through_the_action() -> None:
     """A step that runs codex through the runner seam takes its sign-in from
-    the federation action too.
+    codex-action too, called with no prompt.
 
     The back-test's replay steps and the engine-smoke cascade hand the seam
-    the proxy's port. Each is preceded by one `codex-federation` step that
-    names no codex account and starts the proxy from the CLI `engine-cli`
-    installed; the step gets the port and no key. The merits scan names no
-    OpenAI key either: no lane held one, and the scan refuses to run on a key
-    name that is unset.
+    the proxy's port. Each lane has one prompt-less codex-action step, which
+    starts the proxy and launches nothing: it passes the OIDC inputs and no
+    key, installs the version `engine-cli` resolved, keeps its home apart
+    from any cell's, and does not drop the runner's sudo. The step after it
+    reads the port from the file the proxy announces itself in, under the
+    same condition, and the lockfile's CLI is installed after both, since
+    npm refuses the action's global install over a link already there. The
+    merits scan names no OpenAI key either: no lane holds one.
     """
     lanes = {
-        "run-backtest.yml": ("backtest", "codex-federation", "codex-cli", 3),
-        "integration-test.yml": ("scenario", "cascade-codex-federation", "engine-cli", 1),
+        "run-backtest.yml": ("backtest", "codex-pin", "codex-sign-in", "codex-proxy", 3),
+        "integration-test.yml": (
+            "scenario",
+            "cascade-codex-pin",
+            "cascade-codex-sign-in",
+            "cascade-codex-proxy",
+            1,
+        ),
     }
-    for name, (job_name, sign_in_id, cli_id, expected) in lanes.items():
+    for name, (job_name, pin_id, sign_in_id, port_id, expected) in lanes.items():
         job = _load(name)["jobs"][job_name]
         steps = job["steps"]
         assert job["permissions"].get("id-token") == "write", name
-        [(at, sign_in)] = [
-            (index, step) for index, step in enumerate(steps) if step.get("id") == sign_in_id
+        prompt_less = [
+            index
+            for found, _job, _steps, index in _codex_action_sites(name)
+            if found == job_name and "prompt" not in steps[index]["with"]
         ]
-        assert sign_in["uses"] == "./.github/actions/codex-federation", name
-        assert sign_in.get("env") == CODEX_FEDERATION_ENV, name
-        assert "continue-on-error" not in sign_in, name
-        assert sign_in["with"] == {"cli-prefix": f"${{{{ steps.{cli_id}.outputs.prefix }}}}"}, name
-        assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), name
-        [install] = [index for index, step in enumerate(steps) if step.get("id") == cli_id]
-        assert install < at, f"{name}: the proxy starts from a CLI not yet installed"
-        port = f"${{{{ steps.{sign_in_id}.outputs.port }}}}"
+        assert len(prompt_less) == 1, f"{name}: {len(prompt_less)} prompt-less codex-action steps"
+        (at,) = prompt_less
+        pin, sign_in, port_step = steps[at - 1], steps[at], steps[at + 1]
+        assert (pin.get("id"), sign_in.get("id"), port_step.get("id")) == (
+            pin_id,
+            sign_in_id,
+            port_id,
+        ), name
+        assert pin["uses"] == "./.github/actions/engine-cli", name
+        assert pin["with"] == {"engine": "codex"}, name
+        assert pin.get("if") == sign_in.get("if") == port_step.get("if"), name
+        for step in (pin, sign_in, port_step):
+            assert "continue-on-error" not in step, name
+        inputs = dict(sign_in["with"])
+        assert {k: inputs.pop(k) for k in CODEX_OIDC_INPUTS} == CODEX_OIDC_INPUTS, name
+        assert inputs == {
+            "allow-bot-users": "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]",
+            "codex-version": f"${{{{ steps.{pin_id}.outputs.version }}}}",
+            "codex-home": "${{ runner.temp }}/codex-sign-in",
+            "safety-strategy": "unsafe",
+        }, name
+        assert "env" not in sign_in, name
+        read = str(port_step["run"])
+        assert '"$RUNNER_TEMP/codex-sign-in/${GITHUB_RUN_ID}.json"' in read, name
+        assert 'echo "port=$port" >> "$GITHUB_OUTPUT"' in read, name
+        assert "exit 0" not in read, name
+        installs = [
+            index
+            for index, step in enumerate(steps)
+            if step.get("uses") == "./.github/actions/engine-cli"
+            and str((step.get("with") or {}).get("install-codex", "false")) != "false"
+        ]
+        assert installs and min(installs) > at + 1, f"{name}: codex is installed before the sign-in"
+        port = f"${{{{ steps.{port_id}.outputs.port }}}}"
         cells = [
             (index, step)
             for index, step in enumerate(steps)
@@ -4103,7 +4149,7 @@ def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> N
         assert len(cells) == expected, f"{name}: {len(cells)} codex step(s) given the port"
         for index, step in cells:
             where = f"{name}:{step.get('name')}"
-            assert at < index, where
+            assert at + 1 < index, where
             assert step["env"]["FEDCOURTS_CODEX_PROXY_PORT"] == port, where
             assert "OPENAI_API_KEY" not in step["env"], where
 
@@ -4118,18 +4164,26 @@ def test_no_workflow_or_action_names_the_openai_key() -> None:
         assert not re.search(r"secrets\.[A-Z0-9_]*(OPENAI|CODEX)", text), path.name
 
 
-def test_the_codex_sign_in_fails_without_its_variables() -> None:
-    """The federation action has no unconfigured outcome: an environment that
-    does not hold all three variables fails the step, and the action reports
-    a port and nothing a caller could read as leave to sign in another way."""
-    action = yaml.safe_load((ACTIONS / "codex-federation" / "action.yml").read_text())
-    assert set(action["outputs"]) == {"port"}
-    [start] = action["runs"]["steps"]
-    run = str(start["run"])
-    refusal = 'if [ -z "$provider" ] || [ -z "$account" ] || [ -z "$audience" ]; then'
-    assert refusal in run
-    assert "exit 1" in run[run.index(refusal) : run.index(refusal) + 400]
-    assert "exit 0" not in run
+def test_no_workflow_starts_a_codex_sign_in_of_its_own() -> None:
+    """codex-action's sign-in is the only one: no composite action starts a
+    Responses API proxy, and every codex-action step, with a prompt or
+    without, passes the OIDC inputs, so none can reuse a proxy another step
+    started or take a key."""
+    assert not (ACTIONS / "codex-federation").exists()
+    for path in [*sorted(ACTIONS.rglob("*.yml")), *sorted(WORKFLOWS.glob("*.yml"))]:
+        assert "responses-api-proxy" not in path.read_text(), path
+    for path in sorted(ACTIONS.rglob("*.yml")):
+        assert "openai/codex-action@" not in path.read_text(), path
+    seen = 0
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        for job_name, _job, steps, index in _codex_action_sites(path.name):
+            seen += 1
+            inputs = steps[index]["with"]
+            where = f"{path.name}:{job_name}"
+            assert {k: inputs.get(k) for k in CODEX_OIDC_INPUTS} == CODEX_OIDC_INPUTS, where
+            for other in CODEX_OTHER_SIGN_INS:
+                assert other not in inputs, where
+    assert seen == 6, f"expected six codex-action steps, found {seen}"
 
 
 RUNNER_FEDERATION_ENV = {

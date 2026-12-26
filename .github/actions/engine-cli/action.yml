@@ -37,12 +37,6 @@ outputs:
       `path_to_claude_code_executable`, so the action runs the pinned CLI and
       never installs its own bundled one. Empty for the other engines.
     value: ${{ steps.install.outputs.path }}
-  prefix:
-    description: >
-      The npm prefix the CLI was installed into, for the `codex-federation`
-      action, which starts the same pinned binary's Responses API proxy.
-      Empty where this action did not install the CLI.
-    value: ${{ steps.install.outputs.prefix }}
   reported-version:
     description: >
       The installed binary's own `--version` output, read before any agent
@@ -98,7 +92,6 @@ runs:
         set -euo pipefail
         if [ "$ENGINE" = codex ] && [ "$INSTALL_CODEX" != true ]; then
           echo "path=" >> "$GITHUB_OUTPUT"
-          echo "prefix=" >> "$GITHUB_OUTPUT"
           echo "reported-version=" >> "$GITHUB_OUTPUT"
           exit 0
         fi
@@ -118,6 +111,9 @@ runs:
         # Later steps reach the binary by name through npm's global bin
         # directory, which is already on PATH (where a global install would
         # have put it), so no step writes the job's PATH.
+        # For codex that directory can already hold the copy codex-action's
+        # sign-in installed; the link replaces it, so the cells run the
+        # lockfile's CLI.
         global_bin="$(npm prefix --global)/bin"
         ln -sf "$bin" "$global_bin/$BINARY"
         test "$(command -v "$BINARY")" = "$global_bin/$BINARY"
@@ -126,6 +122,5 @@ runs:
         else
           echo "path=" >> "$GITHUB_OUTPUT"
         fi
-        echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
         # One line, so it is a single output value.
         echo "reported-version=${reported//$'\r'/}" >> "$GITHUB_OUTPUT"
