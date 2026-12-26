@@ -29863,21 +29863,30 @@ freeze commit is recorded here.
   `20261224T141723Z`, `20261225T141707Z` and `20261226T141616Z`, with the
   earliest harness clock on any of them `2026-12-24T14:34:07Z`. The
   failed, uncounted-cell and missing buckets are 0 for every predictor.
-  None of the 5 has resolved. Three are later moments of petitions earlier
-  windows forecast: `scotus/9026000388`, `scotus/9026000491` and
+  No failure fact is committed in those runs, so the identical 5 reflects
+  no cell one predictor lost. None of the 5 has resolved, and the 15 cells
+  are 5 events, not 15 observations. Three are later moments of petitions
+  earlier windows forecast: `scotus/9026000388`, `scotus/9026000491` and
   `scotus/9026000631` each hold a cell of each predictor on
-  `evt-petition-arrival-disposition`, labelled `proc-v8`, `proc-v9` and
-  `proc-v22`. The successor's population is the events the closed windows
-  did not reach, which is selected, not random.
+  `evt-petition-arrival-disposition`, stamped `proc-v8`, `proc-v9` and
+  `proc-v22` respectively. None of those three earlier events holds an
+  outcome at this read, so each petition carries two pending forecasts of
+  each predictor that resolve together and are not independent. The other
+  two, `scotus/9026000463` and `scotus/9526000919`, hold no cell from an
+  earlier window. The successor's population is the events the closed
+  windows did not reach, which is selected, not random.
 
-  **The `proc-v31` windows are open.** Unlike the `proc-v29` windows the
-  entry before this one read, the three `proc-v31` windows carry no close
-  at this read, so the 5 is a count three days into them and not their
-  whole count. It grows with every round, and a later cell can fall in
-  any of the four buckets. The quotation the 2026-12-23 entry owed, on the
-  condition it named, is discharged by this read. No further quotation of
-  this command is owed by it; the entry of the label that closes the
-  `proc-v31` windows reads them complete.
+  **The `proc-v31` windows are open.** Unlike the successor windows the
+  two entries before this one read, the three `proc-v31` windows carry no
+  close at this read, so the 5 is a count under three days into them and
+  not their whole count. It can grow with any round, and a later cell can
+  fall in any of the four buckets. The quotation the 2026-12-23 entry
+  owed, on the condition it named, is discharged by this read. The lines
+  are an open-window read all the same, and only this command prints the
+  four buckets and the split count for this pair of labels: the entry of
+  the label that closes the `proc-v31` windows runs another. So one more
+  quotation is owed here. A later dated entry quotes the same command
+  again once the `proc-v31` windows carry a close.
 
   **The split-event line.** It prints 0, and with successor cells
   committed it is a count and no longer the count before any exists: none
@@ -29888,15 +29897,20 @@ freeze commit is recorded here.
 
   **The judge lines.** They are unchanged from the read at `56992fde4`: 6
   gradings on each line, none at or after the instant, all under the
-  digests blessed under `proc-v28` that this label retired. They are the
+  digests blessed under `proc-v28` that `proc-v31` retired. They are the
   three predictors' cells of `scotus/9526000886`'s and
   `scotus/9526000890`'s `evt-motion-disposition`, graded on 2026-12-23
   before the instant. The membership reading the earlier entry gave still
   holds at this read: `integrity.forward_claim_breach` returns a breach
   for each of the three cells of `scotus/9526000890` and for none of
-  `scotus/9526000886`'s, whose cells are forward, so of each window's 2
-  graded cells 1 can enter a scored figure. No line prints for the judge
-  digests blessed under `proc-v31`: no grading of a closed-window cell
-  under them is committed, because no closed-window event has resolved
-  since the instant. When one does, a `proc-v30` window's graded figure
+  `scotus/9526000886`'s, whose cells are forward. Neither event is a
+  same-day tie. So each judge's 6 gradings are 3 forward and 3 excluded
+  from every scored stratum, and of each window's 2 graded cells 1 can
+  enter a scored figure. It is the same one event in all three windows,
+  and a figure from any of them says how few cells it holds. No line
+  prints for the judge
+  digests blessed under `proc-v31`: gradings under them are committed at
+  this read, but none is of a closed-window cell, because no closed-window
+  event has resolved since the instant. When one does, a `proc-v30`
+  window's graded figure
   spans at least two digests of each judge and says so.
