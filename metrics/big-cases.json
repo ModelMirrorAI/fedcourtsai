@@ -1,12 +1,12 @@
 {
-  "cases": 503,
-  "cases_at_court_next_conference": 64,
+  "cases": 504,
+  "cases_at_court_next_conference": 65,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 468,
+      "cases": 469,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1506,
+  "current_reads": 1509,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -6887,7 +6887,7 @@
       "outcome_lines": null,
       "schedule": [
         {
-          "date": "2027-01-06",
+          "date": "2027-02-05",
           "kind": "response_due"
         }
       ],
@@ -30237,12 +30237,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-24",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.84,
       "score_min": 0.4,
@@ -44533,8 +44528,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.48,
       "score_min": 0.3,
       "score_range": 0.18,
@@ -59839,6 +59842,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Linda Kay Robison",
+      "caption": "Linda Kay Robison v. Douglas A. Collins, Secretary, Department of Veterans Affairs",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000631",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Narrow veterans-benefits standing question (survivor CUE claims under 38 U.S.C. 5109A/5121); matters to surviving spouses but little broader reach.",
+          "big_case_score": 0.12,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261224T141723Z"
+        },
+        {
+          "big_case_rationale": "A decision could give survivors nationwide a way to contest final VA ratings after a veteran dies, with substantial back benefits at stake for a limited group of families.",
+          "big_case_score": 0.35,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261224T141723Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, resolving whether 38 U.S.C. \u00a7\u00a7 5109A and 5121 permit a veteran's survivor to initiate a post-mortem CUE claim would affect a bounded cohort of VA survivor claimants whose spouses died with final unappealed rating decisions, without broader constitutional or cross-agency impact.",
+          "big_case_score": 0.22,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261224T141723Z"
+        }
+      ],
+      "docket_id": 9026000631,
+      "docket_number": "26-631",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-631.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Recurring but narrow veterans-benefits question (survivor standing to bring a CUE claim); matters to surviving spouses, little wider reach, no split possible.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261114T011216Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261114T011216Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.007,
+              "run_id": "20261114T011216Z"
+            },
+            {
+              "big_case_rationale": "The ability of veterans' survivors to recover unpaid benefits has meaningful national consequences, but the question concerns a specialized statutory remedy rather than a broad constitutional or institutional controversy.",
+              "big_case_score": 0.33,
+              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261114T011216Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261114T011216Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.018,
+              "run_id": "20261114T011216Z"
+            },
+            {
+              "big_case_rationale": "Specialized Title 38 statutory question with meaningful fiscal and procedural consequences for VA survivor benefits if decided, but narrow doctrinal scope and low general public salience.",
+              "big_case_score": 0.18,
+              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261114T011216Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261114T011216Z",
+              "confidence": 0.92,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.008,
+              "run_id": "20261114T011216Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Linda Kay Robison v. Douglas A. Collins, Secretary, Department of Veterans Affairs"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Narrow veterans-benefits standing question (survivor CUE claims under 38 U.S.C. 5109A/5121); matters to surviving spouses but little broader reach.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-disposition/predictions/claude-baseline/20261224T141723Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-disposition/predictions/claude-baseline/20261224T141723Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.005,
+              "run_id": "20261224T141723Z"
+            },
+            {
+              "big_case_rationale": "A decision could give survivors nationwide a way to contest final VA ratings after a veteran dies, with substantial back benefits at stake for a limited group of families.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-disposition/predictions/codex-baseline/20261224T141723Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-disposition/predictions/codex-baseline/20261224T141723Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.004,
+              "run_id": "20261224T141723Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, resolving whether 38 U.S.C. \u00a7\u00a7 5109A and 5121 permit a veteran's survivor to initiate a post-mortem CUE claim would affect a bounded cohort of VA survivor claimants whose spouses died with final unappealed rating decisions, without broader constitutional or cross-agency impact.",
+              "big_case_score": 0.22,
+              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-disposition/predictions/gemini-baseline/20261224T141723Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-disposition/predictions/gemini-baseline/20261224T141723Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.004,
+              "run_id": "20261224T141723Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Linda Kay Robison v. Douglas A. Collins, Secretary, Department of Veterans Affairs"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.23,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-13",
+      "n": 3,
+      "other_party": "Collins",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Linda Kay Robison's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Linda Kay Robison's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.35,
+      "score_min": 0.12,
+      "score_range": 0.23,
+      "short_caption": "Linda Kay Robison v. Collins",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Rahdar",
       "caption": "Fred Rahdar, et al. v. City of Friendswood, Texas, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -61349,132 +61528,6 @@
       "score_min": 0.05,
       "score_range": 0.37,
       "short_caption": "Jane Doe v. Wal-Mart Associates",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Linda Kay Robison",
-      "caption": "Linda Kay Robison v. Douglas A. Collins, Secretary, Department of Veterans Affairs",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000631",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Recurring but narrow veterans-benefits question (survivor standing to bring a CUE claim); matters to surviving spouses, little wider reach, no split possible.",
-          "big_case_score": 0.12,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261114T011216Z"
-        },
-        {
-          "big_case_rationale": "The ability of veterans' survivors to recover unpaid benefits has meaningful national consequences, but the question concerns a specialized statutory remedy rather than a broad constitutional or institutional controversy.",
-          "big_case_score": 0.33,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261114T011216Z"
-        },
-        {
-          "big_case_rationale": "Specialized Title 38 statutory question with meaningful fiscal and procedural consequences for VA survivor benefits if decided, but narrow doctrinal scope and low general public salience.",
-          "big_case_score": 0.18,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261114T011216Z"
-        }
-      ],
-      "docket_id": 9026000631,
-      "docket_number": "26-631",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-631.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Recurring but narrow veterans-benefits question (survivor standing to bring a CUE claim); matters to surviving spouses, little wider reach, no split possible.",
-              "big_case_score": 0.12,
-              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261114T011216Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261114T011216Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.007,
-              "run_id": "20261114T011216Z"
-            },
-            {
-              "big_case_rationale": "The ability of veterans' survivors to recover unpaid benefits has meaningful national consequences, but the question concerns a specialized statutory remedy rather than a broad constitutional or institutional controversy.",
-              "big_case_score": 0.33,
-              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261114T011216Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261114T011216Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.018,
-              "run_id": "20261114T011216Z"
-            },
-            {
-              "big_case_rationale": "Specialized Title 38 statutory question with meaningful fiscal and procedural consequences for VA survivor benefits if decided, but narrow doctrinal scope and low general public salience.",
-              "big_case_score": 0.18,
-              "cell_path": "data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261114T011216Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000631/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261114T011216Z",
-              "confidence": 0.92,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.008,
-              "run_id": "20261114T011216Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Linda Kay Robison v. Douglas A. Collins, Secretary, Department of Veterans Affairs"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.21,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-11-13",
-      "n": 3,
-      "other_party": "Collins",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Linda Kay Robison's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Linda Kay Robison's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-08",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2027-01-08",
-        "kind": "conference"
-      },
-      "score_max": 0.33,
-      "score_min": 0.12,
-      "score_range": 0.21,
-      "short_caption": "Linda Kay Robison v. Collins",
       "status": "pending"
     },
     {
@@ -72748,6 +72801,113 @@
       "status": "resolved"
     },
     {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "Michelle Adams v. Max Adams",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000919",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se challenge to a Florida vexatious-litigant pre-filing order in a private family/property dispute; no stakes beyond the parties.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261224T141723Z"
+        },
+        {
+          "big_case_rationale": "Access to court for people unable to afford counsel has wider importance, but the relief concerns one litigant's sanctions and two local property disputes.",
+          "big_case_score": 0.12,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261224T141723Z"
+        },
+        {
+          "big_case_rationale": "Routine pro se intra-family state-court vexatious-litigant sanctions dispute carrying a threshold 28 U.S.C. 1257(a) state-exhaustion defect and negligible broader legal or public significance.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261224T141723Z"
+        }
+      ],
+      "docket_id": 9526000919,
+      "docket_number": "26A919",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a919.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se challenge to a Florida vexatious-litigant pre-filing order in a private family/property dispute; no stakes beyond the parties.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000919/events/evt-motion-disposition/predictions/claude-baseline/20261224T141723Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000919/events/evt-motion-disposition/predictions/claude-baseline/20261224T141723Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261224T141723Z"
+            },
+            {
+              "big_case_rationale": "Access to court for people unable to afford counsel has wider importance, but the relief concerns one litigant's sanctions and two local property disputes.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9526000919/events/evt-motion-disposition/predictions/codex-baseline/20261224T141723Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000919/events/evt-motion-disposition/predictions/codex-baseline/20261224T141723Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.002,
+              "run_id": "20261224T141723Z"
+            },
+            {
+              "big_case_rationale": "Routine pro se intra-family state-court vexatious-litigant sanctions dispute carrying a threshold 28 U.S.C. 1257(a) state-exhaustion defect and negligible broader legal or public significance.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000919/events/evt-motion-disposition/predictions/gemini-baseline/20261224T141723Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000919/events/evt-motion-disposition/predictions/gemini-baseline/20261224T141723Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261224T141723Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Michelle Adams v. Max Adams"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0533,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-20",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.12,
+      "score_min": 0.02,
+      "score_range": 0.1,
+      "short_caption": "Adams v. Adams",
+      "status": "pending"
+    },
+    {
       "asking_declined": null,
       "asking_party": "Schultz",
       "caption": "Paul Schultz v. BOFK, N.A.",
@@ -75819,5 +75979,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1472
+  "scored_reads": 1475
 }

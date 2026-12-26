@@ -1,0 +1,5 @@
+I expect the Court to deny Wang's petition after the January 8, 2027 conference, with zero further distributions. The petition has been distributed once. The earlier September conference preceded the order granting the sealing motion. The Solicitor General has already opposed review for the United States, so I expect no invitation to file an advisory brief.
+
+If the Court grants review, I expect it to narrow the question to whether Congress gave the President too much discretion under the International Emergency Economic Powers Act to prohibit dealings with Iran that Congress makes criminal when the violation is willful. The broader question of when congressional inaction makes a delegation unconstitutional would fall away. Full briefing and argument are much likelier than a summary order. The tariff decision supplies no direction to reconsider a ban on dealing in Iranian oil, and the courts of appeals agree on the validity of this delegation.
+
+I expect no dissent or statement on denial. Justice Gorsuch is the most plausible exception given his recent dissent in *Pheasant* about executive authority to define crimes.
