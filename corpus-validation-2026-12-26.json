@@ -102,7 +102,7 @@
       "problems": []
     },
     {
-      "checked": 21272,
+      "checked": 21305,
       "detail": "",
       "failures": 0,
       "name": "ledger_references_exist",
@@ -118,7 +118,7 @@
       "problems": []
     },
     {
-      "checked": 30838,
+      "checked": 30842,
       "detail": "",
       "failures": 0,
       "name": "event_dirs_hold_only_ledger_entries",
@@ -126,7 +126,7 @@
       "problems": []
     },
     {
-      "checked": 3741,
+      "checked": 3768,
       "detail": "",
       "failures": 0,
       "name": "evaluation_targets_prediction",
@@ -142,7 +142,7 @@
       "problems": []
     },
     {
-      "checked": 5586,
+      "checked": 5598,
       "detail": "",
       "failures": 0,
       "name": "prediction_docs_exist",
@@ -150,7 +150,7 @@
       "problems": []
     },
     {
-      "checked": 2588,
+      "checked": 2594,
       "detail": "",
       "failures": 0,
       "name": "prediction_claims_scoreable",
@@ -166,7 +166,7 @@
       "problems": []
     },
     {
-      "checked": 27,
+      "checked": 54,
       "detail": "",
       "failures": 0,
       "name": "evaluation_semantic_grades_gradeable",
@@ -174,7 +174,7 @@
       "problems": []
     },
     {
-      "checked": 3741,
+      "checked": 3768,
       "detail": "",
       "failures": 0,
       "name": "predicted_reasoning_grade_only_under_a_prompt_that_asks",
