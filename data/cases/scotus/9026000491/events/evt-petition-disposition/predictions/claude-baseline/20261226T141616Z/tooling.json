@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000491",
+  "run_id": "20261226T141616Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search", "courtlistener search"],
+  "helpful": ["cert_anchor and cert_amicus_line in context.json", "provisioned cert reply and BIO", "--docket-number lookup for cases the briefs cite"],
+  "gaps": ["The corpus row does not carry a granted case's questions presented or a limited-grant marker, so whether an earlier grant excluded a question could not be checked", "Amicus brief text is not staged, so which side an amicus supports is inferred from timing"],
+  "notes": "CourtListener search court filter rejects a space-separated list of courts."
+}

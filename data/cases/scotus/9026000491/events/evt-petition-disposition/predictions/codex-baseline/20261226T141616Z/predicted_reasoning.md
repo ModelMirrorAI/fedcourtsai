@@ -1,0 +1,5 @@
+I expect the Court to grant review for full briefing and argument. The docket shows one distribution, on December 22 for the January 8, 2027 conference, and no relists. I expect one more distribution before a grant. The Court has not invited the Solicitor General to weigh in and will have little reason to do so. He filed the petition and reply.
+
+I expect the Court to take the single question as presented, including its second part. Does § 706(2) of the Administrative Procedure Act allow a court to set aside an unlawful agency rule for everyone, and if so, when? The second part lets the Court address the Fifth Circuit's practice of treating vacatur as the default even if the Justices agree that some plaintiffs need that remedy. The legality of the medical payment rules themselves will remain outside the grant.
+
+A summary disposition is unlikely. The Court expressly reserved this statutory question in *Trump v. CASA*, and the competing readings of the statute warrant argument. If the Court denies review, I expect no noted dissent or statement. Justice Gorsuch is the likeliest author of a statement if one appears, given his earlier call to address the issue.
