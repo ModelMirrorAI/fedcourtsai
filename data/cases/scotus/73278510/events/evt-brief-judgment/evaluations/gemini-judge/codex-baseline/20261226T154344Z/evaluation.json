@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.48,
+    "notes": "Doctrinally a focused statutory-definition case resolving a 2-2 circuit split over 18 U.S.C. \u00a7 2710(a)(1) via familiar plain-text and Russello meaningful-variation canons while leaving provider status, PII disclosure, and Article III standing (addressed only in Justice Barrett's solo concurrence) open; commercially substantial nationwide impact across digital media, news, and retail sites combining non-video subscriptions or accounts with embedded video and third-party tracking pixels under a $2,500 statutory-damages provision."
+  },
+  "brier_score": 0.3364000000000001,
+  "brier_skill_score": -2.8425924691555866,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.42,
+        "score": -0.24885493694679417
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.24885493694679417,
+    "total": -0.24885493694679417
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T16:02:36.105699Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction placed 2026-08-16T18:29:46Z, nearly four months before the 2026-12-09 decision; retrieval_log.json (result_capture_coverage = 1.0, 12 calls) shows only local repository and provisioned-record reads, and reported CourtListener MCP searches failed with HTTP 429.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.05,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment = reversed (9-0, argued-signed); Maj. Op. at 12 reverses the Sixth Circuit and remands, though it did reach the merits without a DIG or equal division.",
+        "claim": "The Court will affirm the Sixth Circuit on the merits without dismissing as improvidently granted or dividing equally.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Maj. Op. Part II-A & II-B (pp. 4-8) holds the opposite\u2014unmodified 'goods or services' covers any good or service from a covered provider\u2014and rejects the verb-pair reading because 'subscriber' and 'delivery' are not true counterparts.",
+        "claim": "The majority will hold that 18 U.S.C. \u00a7 2710(a)(1), read with \u00a7 2710(a)(4)'s parallel pairs (renter/rental, purchaser/sale, subscriber/delivery), limits VPPA consumer status to audiovisual goods or services.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Although the Court adopted a categorical rule and left other VPPA elements open on remand (Maj. Op. at 3, 12), its rule went the opposite way and Part II-B (pp. 8-12) rejected Paramount's consent, title, and statutory-damages arguments.",
+        "claim": "The Court will adopt a categorical rule that non-audiovisual transactions do not create consumer status even if the person later watches free videos, reinforced by PII, consent, titles, and remedies, while leaving other VPPA elements open.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json show a 9-0 reversal authored by Justice Gorsuch adopting the plain-text and \u00a7 2710(a)(3) meaningful-variation reading unanimously, with only a solo concurrence by Justice Barrett on Article III standing.",
+        "claim": "The decision will be 6-3, with Roberts, Thomas, Alito, Gorsuch, Kavanaugh, and Jackson in the majority and Sotomayor, Kagan, and Barrett dissenting on unmodified plain text and \u00a7 2710(a)(3) meaningful variation.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T16:02:36.105699Z"
+  },
+  "reasoning_quality": 0.64,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Justice Gorsuch's unanimous opinion (Part II-A, pp. 4-7) holds the opposite: \u00a7 2710(a)(1)'s unmodified 'goods or services' covers any good or service from a video tape service provider by contrast with the explicit audiovisual qualifiers in \u00a7 2710(a)(3) and (a)(4), and Part II-B (pp. 7-8) expressly rejects pairing (a)(1)'s nouns with (a)(4)'s transaction terms.",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Although the opinion states a categorical statutory rule and leaves the unpresented provider and PII disclosure elements open for remand (pp. 3, 12), its categorical rule is the opposite of the proposition: renting, purchasing, or subscribing to any good or service from a covered provider creates VPPA consumer status (pp. 4-5, 12).",
+        "claim_id": "ground-breadth",
+        "grade": "unsupported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

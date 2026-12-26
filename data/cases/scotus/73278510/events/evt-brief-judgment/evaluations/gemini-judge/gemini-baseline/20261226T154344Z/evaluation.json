@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.48,
+    "notes": "Doctrinally a focused statutory-definition case resolving a 2-2 circuit split over 18 U.S.C. \u00a7 2710(a)(1) via familiar plain-text and Russello meaningful-variation canons while leaving provider status, PII disclosure, and Article III standing (addressed only in Justice Barrett's solo concurrence) open; commercially substantial nationwide impact across digital media, news, and retail sites combining non-video subscriptions or accounts with embedded video and third-party tracking pixels under a $2,500 statutory-damages provision."
+  },
+  "brier_score": 0.022500000000000006,
+  "brier_skill_score": 0.7429895048870372,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.06504506305320593
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": 0.06504506305320593,
+    "total": 0.06504506305320593
+  },
+  "correct": 1,
+  "created_at": "2026-12-26T16:02:36.105699Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction placed 2026-08-16T17:37:50Z, nearly four months before the 2026-12-09 decision; retrieval_log.json (22 calls; unobserved engine telemetry shape) shows only local file inspections and one Sixth Circuit CourtListener opinion search reported as HTTP 429.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment = reversed (9-0, argued-signed); Maj. Op. at 12 reverses the Sixth Circuit and remands for further proceedings.",
+        "claim": "The Court will reverse the judgment of the Sixth Circuit on the merits without dismissing as improvidently granted or affirming by an equally divided Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Maj. Op. Part II-A (pp. 4-7) holds that unmodified 'goods or services' covers all wares, merchandise, or useful labor from a covered provider, contrasting (a)(1) under Russello with 'specific video materials or services' in (a)(3) and the audiovisual qualifier in (a)(4).",
+        "claim": "The majority will hold that 'goods or services' in 18 U.S.C. \u00a7 2710(a)(1) is unqualified and apply the presumption of meaningful variation against \u00a7 2710(a)(3)'s explicit limitation of PII to 'video materials.'",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Maj. Op. at 4-5, 9-12 holds categorically that renting, purchasing, or subscribing to any good or service from a video tape service provider confers consumer status, rejecting statutory-purpose, title, legislative-history, and modern-internet policy objections.",
+        "claim": "The Court will establish a categorical rule that any individual who transacts for goods or services with a covered provider qualifies as a 'consumer,' applying the text as written to a newsletter subscriber over purposive objections.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json show Chief Justice Roberts and Justice Kavanaugh joined Justice Gorsuch's opinion as well, making the reversal 9-0 with no dissent and only a solo concurrence by Justice Barrett on Article III standing.",
+        "claim": "The decision will be a 7-2 or 6-3 split, with Thomas, Alito, Gorsuch, Barrett, Sotomayor, Kagan, and Jackson in the majority and Chief Justice Roberts and Justice Kavanaugh most likely dissenting on structural grounds.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T16:02:36.105699Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Justice Gorsuch's unanimous opinion (Part II-A, pp. 4-7) rests squarely on the unmodified plain text of 'goods or services' in \u00a7 2710(a)(1) and the Russello presumption of meaningful variation contrasting (a)(1) with \u00a7 2710(a)(3)'s 'specific video materials or services' (as well as \u00a7 2710(a)(4)'s audiovisual qualifier) within the same definitional sentence.",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "The opinion establishes a categorical rule that 'a person who rents, purchases, or subscribes to any good or service from a video tape service provider qualifies as a \"consumer\"' under \u00a7 2710(a)(1) (p. 12; see pp. 4-5) and explicitly rejects purposive, title, and policy arguments to restrict the term to audiovisual transactions (Part II-B, pp. 9-12).",
+        "claim_id": "ground-breadth",
+        "grade": "supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.7777777777777778
+}

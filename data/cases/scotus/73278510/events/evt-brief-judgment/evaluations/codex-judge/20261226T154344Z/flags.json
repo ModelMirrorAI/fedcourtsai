@@ -1,0 +1,20 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/73278510",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-brief-judgment",
+      "message": "codex-baseline supplied nine full Justice names while outcome.json uses surnames. The cell\u2019s vote_accuracy function finds zero identical name strings and returns null despite complete participation. I preserved that result and assessed the forecast lineup from the named Justices in the prose.",
+      "severity": "warning"
+    },
+    {
+      "category": "capture-gap",
+      "event_id": "evt-brief-judgment",
+      "message": "codex-baseline reports nine rate-limited CourtListener searches in retrieval.md. The staged transcript has 12 calls, all captured, showing a statistical review of an existing draft and no CourtListener calls. The log cannot independently verify those reported attempts. The run preceded argument and there is no indication of outcome exposure.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261226T154344Z"
+}

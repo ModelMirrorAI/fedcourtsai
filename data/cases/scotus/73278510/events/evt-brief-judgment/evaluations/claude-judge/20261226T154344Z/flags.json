@@ -1,0 +1,15 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/73278510",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-brief-judgment",
+      "message": "codex-baseline's vote block spells Justices with full names (e.g. 'John G. Roberts, Jr.') while outcome.json uses surnames. I scored vote_accuracy treating them as the same Justices (6/9 = 0.667). pipeline.evaluate.vote_accuracy compares the strings literally and would return null for this prediction; bench_vote_accuracy normalises names and agrees with my figure. A stamp-time comparison may therefore differ from the elicited value.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0"
+}

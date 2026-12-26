@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.48,
+    "notes": "Doctrinally a focused statutory-definition case resolving a 2-2 circuit split over 18 U.S.C. \u00a7 2710(a)(1) via familiar plain-text and Russello meaningful-variation canons while leaving provider status, PII disclosure, and Article III standing (addressed only in Justice Barrett's solo concurrence) open; commercially substantial nationwide impact across digital media, news, and retail sites combining non-video subscriptions or accounts with embedded video and third-party tracking pixels under a $2,500 statutory-damages provision."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -2.455363323185389,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": -0.21495493694679413
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.21495493694679413,
+    "total": -0.21495493694679413
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T16:02:36.105699Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction placed 2026-08-16T17:57:04Z, nearly four months before the 2026-12-09 decision; retrieval_log.json (result_capture_coverage = 1.0, 14 calls) shows local file reads, one HTTP-429 CourtListener search, and two legitimate pre-decision web searches on Ninth Circuit VPPA caselaw and companion cert petition NBA v. Salazar (No. 24-994).",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.05,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment = reversed on 2026-12-09 (9-0, argued-signed); Maj. Op. at 4-5, 12 holds a newsletter subscriber to a covered provider qualifies under \u00a7 2710(a)(1) and reverses and remands.",
+        "claim": "The Court will affirm the Sixth Circuit outright (between February and June 2027, without DIG or 4-4 split), holding a free online-newsletter subscription does not confer VPPA consumer status.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Maj. Op. Part II-A & II-B (pp. 4-12) adopts Salazar's plain-text and Russello meaningful-variation reading and expressly rejects the (a)(1)/(a)(4) verb pairing, consent-mismatch argument, and statutory-damages narrowing appeal.",
+        "claim": "The majority will adopt the interlocking-definitions reading pairing \u00a7 2710(a)(1) with \u00a7 2710(a)(4), reinforced by (a)(3), the consent provisions, and the Duguid/Fischer/Dubin anti-literal-breadth line.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Maj. Op. at 3, 12 reserved the 'video tape service provider' and PII elements, but announced the opposite categorical rule including any good or service from a covered provider and remanded for further proceedings.",
+        "claim": "The holding will categorically foreclose non-audiovisual-transaction VPPA claims nationwide without remanding on Salazar's video-viewing allegations, while reserving the provider and PII elements.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json show a 9-0 reversal authored by Justice Gorsuch with no dissents and only a solo concurrence by Justice Barrett on Article III standing.",
+        "claim": "The vote will be 6-3 to affirm (Roberts, Thomas, Alito, Kagan, Kavanaugh, Barrett in the majority, authored by Kagan or Barrett; Gorsuch, Sotomayor, Jackson dissenting on plain meaning).",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T16:02:36.105699Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Justice Gorsuch's unanimous opinion (Part II-A & II-B, pp. 4-12) rejects the Sixth Circuit's interlocking-definitions reading, holds that 'goods or services' in \u00a7 2710(a)(1) is unqualified by contrast with (a)(3) and (a)(4), treats (a)(3)'s 'video' modifier as surplusage under Paramount's reading rather than reinforcement, and declines to narrow the text on statutory-damages policy grounds.",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Although the opinion is categorical rather than pleading-bound and reserves the 'video tape service provider' and PII questions (pp. 3, 12), it states the opposite rule\u2014that renting, purchasing, or subscribing to any good or service from a covered provider satisfies \u00a7 2710(a)(1)\u2014and reverses and remands rather than affirming outright.",
+        "claim_id": "ground-breadth",
+        "grade": "unsupported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

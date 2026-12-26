@@ -1,0 +1,182 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "Unanimous statutory merits decision resolving a 2-2 circuit split over the VPPA's 'consumer' definition with substantial class-action and statutory-damages exposure for digital publishers using tracking pixels, tempered by its bounded single-element scope leaving VTSP status, pixel PII, and Article III standing unsettled."
+  },
+  "brier_score": 0.0625,
+  "brier_skill_score": 0.28608195801954783,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.75,
+        "score": 0.025045063053205932
+      }
+    ],
+    "declared_set_version": "merits-v2",
+    "distributions": [
+      {
+        "baseline": {
+          "Alito": 0.10223890322309027,
+          "Barrett": 0.10663016071331759,
+          "Gorsuch": 0.11679630341295441,
+          "Jackson": 0.09865052470497307,
+          "Kagan": 0.11055741761729834,
+          "Kavanaugh": 0.10639816042019432,
+          "Roberts": 0.11055741761729834,
+          "Sotomayor": 0.10639816042019432,
+          "Thomas": 0.11471667481440238,
+          "per-curiam": 0.027056277056277056
+        },
+        "claim_id": "majority-author",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 0,
+          "Gorsuch": 1,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0,
+          "per-curiam": 0
+        },
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.12,
+          "Gorsuch": 0.13,
+          "Jackson": 0.1,
+          "Kagan": 0.17,
+          "Kavanaugh": 0.13,
+          "Roberts": 0.1,
+          "Sotomayor": 0.1,
+          "Thomas": 0.06,
+          "per-curiam": 0.04
+        },
+        "score": 0.017782460066230434,
+        "scored": true
+      },
+      {
+        "baseline": {
+          "Alito": 0.19193971692166636,
+          "Barrett": 0.12499357285422923,
+          "Gorsuch": 0.20436476242201299,
+          "Jackson": 0.27700369752012655,
+          "Kagan": 0.08912333910540811,
+          "Kavanaugh": 0.1289278036286514,
+          "Roberts": 0.040468882411343325,
+          "Sotomayor": 0.21227504981222436,
+          "Thomas": 0.3135966357153081
+        },
+        "claim_id": "separate-writers",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 1,
+          "Gorsuch": 0,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0
+        },
+        "probabilities": {
+          "Alito": 0.55,
+          "Barrett": 0.25,
+          "Gorsuch": 0.28,
+          "Jackson": 0.3,
+          "Kagan": 0.12,
+          "Kavanaugh": 0.25,
+          "Roberts": 0.08,
+          "Sotomayor": 0.18,
+          "Thomas": 0.4
+        },
+        "score": -0.02428002974353613,
+        "scored": true
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.025045063053205932,
+    "total": 0.025045063053205932
+  },
+  "correct": 1,
+  "created_at": "2026-12-26T16:06:56.228991Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-argument-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction run on 2026-10-28, six weeks before the 2026-12-09 decision. All 24 logged calls (result_capture_coverage 1.0) were local reads of the prompt, provisioned case record, and committed statpack, with no external retrieval and no post-decision material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Per `outcome.json` (`judgment = \"reversed\"`) and the concluding paragraph of `majority-opinion.txt`, the Court rejected the Sixth Circuit's audiovisual-only consumer holding, did not DIG the case, and ordered that 'its judgment is reversed and the case is remanded for further proceedings consistent with this opinion.'",
+        "claim": "The Court will reverse the Sixth Circuit's judgment and remand for further proceedings, rejecting the audiovisual-only reading of 'consumer' rather than dismissing as improvidently granted.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Per `outcome.json` and `record/opinion/writings.json`, the Court ruled 9-0 in an opinion by Justice Gorsuch, with Justices Thomas and Alito joining the majority in full and Justice Barrett filing the sole separate writing (a concurrence on Article III standing).",
+        "claim": "The Court will divide 7-2, with Justice Kagan authoring the opinion of the Court and Justice Alito authoring a dissent (with Justice Thomas in dissent).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II and `*` (plus footnote 1) of `majority-opinion.txt` hold that 'goods or services' carries its ordinary unmodified public meaning, that 'from a video tape service provider' specifies source rather than nature, that the video modifier in 2710(a)(3) confirms meaningful variation, and that Paramount's anomaly and policy objections fail given video-specific PII limits, open remand defenses, and prospective internet consent under 2710(b)(2)(B).",
+        "claim": "The majority will read 'goods or services' as unmodified and ordinary, treat 'from a video tape service provider' as identifying the source rather than the category of offering, rely on the contrast with video-specific modifiers in neighboring subsections of 18 U.S.C. 2710(a), and reject respondent's same-transaction and consequences arguments by pointing to open remand elements and prospective consent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The concluding section (`*`) of `majority-opinion.txt` states 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer under the Act' and expressly notes that Paramount's short-video-clip VTSP defense and Meta-pixel PII defense remain available on remand without announcing a broader rule on ad-tech data sharing (though on Article III standing the majority was silent rather than expressly reserving it, as Justice Barrett's concurrence notes).",
+        "claim": "The holding will be confined to the 'consumer' definition without announcing a broader rule on online video or ad-tech data sharing, expressly leaving 'video tape service provider' and Meta-pixel 'personally identifiable information' defenses (along with standing) open.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261028T011516Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T16:06:56.228991Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "In Part II of `majority-opinion.txt` (following Part I's recitation of 18 U.S.C. 2710(a)(1), (a)(3), and (a)(4)), the Court gives 'goods or services' in 2710(a)(1) its ordinary, unmodified public meaning encompassing any good or service from a provider, holds that 'from a video tape service provider' identifies the source rather than the nature of the goods or services, contrasts the explicit video-narrowing language in 2710(a)(3)'s 'specific video materials or services,' and reverses the Sixth Circuit's audiovisual-only reading.",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "In the concluding section (`*`) of `majority-opinion.txt`, the Court confines its ruling to 'who can qualify as a consumer under the Act' and expressly notes that Paramount's unaddressed defenses\u2014whether offering short clips makes it a 'video tape service provider' and whether employing the Meta pixel knowingly disclosed 'personally identifiable information'\u2014remain available on remand without announcing a broader rule on targeted-advertising data sharing. However, the majority opinion does not 'expressly declin[e] to decide ... Article III standing questions' or remand standing; it is entirely silent on standing (while adopting a categorical rule across all non-audiovisual goods and services on the consumer element itself).",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.7777777777777778
+}

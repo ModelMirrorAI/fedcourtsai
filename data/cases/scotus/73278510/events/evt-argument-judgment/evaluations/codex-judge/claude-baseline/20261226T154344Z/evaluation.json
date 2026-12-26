@@ -1,0 +1,187 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "The ruling resolves a two-to-two circuit split and expands who can invoke the VPPA across mixed businesses. At $2,500 in liquidated damages per violation, the stakes for online services can be substantial. The decision leaves liability for tracking pixels and coverage of short online clips unsettled."
+  },
+  "brier_score": 0.0625,
+  "brier_skill_score": 0.28608195801954783,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.75,
+        "score": 0.025045063053205932
+      }
+    ],
+    "declared_set_version": "merits-v2",
+    "distributions": [
+      {
+        "baseline": {
+          "Alito": 0.10223890322309027,
+          "Barrett": 0.10663016071331759,
+          "Gorsuch": 0.11679630341295441,
+          "Jackson": 0.09865052470497307,
+          "Kagan": 0.11055741761729834,
+          "Kavanaugh": 0.10639816042019432,
+          "Roberts": 0.11055741761729834,
+          "Sotomayor": 0.10639816042019432,
+          "Thomas": 0.11471667481440238,
+          "per-curiam": 0.027056277056277056
+        },
+        "claim_id": "majority-author",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 0,
+          "Gorsuch": 1,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0,
+          "per-curiam": 0
+        },
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.12,
+          "Gorsuch": 0.13,
+          "Jackson": 0.1,
+          "Kagan": 0.17,
+          "Kavanaugh": 0.13,
+          "Roberts": 0.1,
+          "Sotomayor": 0.1,
+          "Thomas": 0.06,
+          "per-curiam": 0.04
+        },
+        "score": 0.017782460066230434,
+        "scored": true
+      },
+      {
+        "baseline": {
+          "Alito": 0.19193971692166636,
+          "Barrett": 0.12499357285422923,
+          "Gorsuch": 0.20436476242201299,
+          "Jackson": 0.27700369752012655,
+          "Kagan": 0.08912333910540811,
+          "Kavanaugh": 0.1289278036286514,
+          "Roberts": 0.040468882411343325,
+          "Sotomayor": 0.21227504981222436,
+          "Thomas": 0.3135966357153081
+        },
+        "claim_id": "separate-writers",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 1,
+          "Gorsuch": 0,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0
+        },
+        "probabilities": {
+          "Alito": 0.55,
+          "Barrett": 0.25,
+          "Gorsuch": 0.28,
+          "Jackson": 0.3,
+          "Kagan": 0.12,
+          "Kavanaugh": 0.25,
+          "Roberts": 0.08,
+          "Sotomayor": 0.18,
+          "Thomas": 0.4
+        },
+        "score": -0.02428002974353613,
+        "scored": true
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.025045063053205932,
+    "total": 0.025045063053205932
+  },
+  "correct": 1,
+  "created_at": "2026-12-26T15:48:55.217606Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-argument-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 24 logged October 28 calls were captured. They show local work with the October 15 snapshot, argument transcript and features, brief contents, statpack, schemas and draft files. The retrieval note reports no outside lookup. The prose treats the judgment as prospective and no query or dated result shows the December 9 decision.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.73,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Part II rejects the added restriction. The final paragraph reverses the Sixth Circuit and remands for further proceedings.",
+        "claim": "The Court will reverse and remand, rejecting the Sixth Circuit\u2019s audiovisual restriction.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records unanimity and all nine votes are majority votes.",
+        "claim": "The vote will be 7\u20132, with Thomas and Alito dissenting.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Gorsuch wrote for the Court. Barrett, one of the possible writers identified, alone concurred, affirmatively finding concrete injury by analogy to intrusion upon seclusion. No Justice dissented.",
+        "claim": "Kagan is the leading author, Alito will dissent, and a separate opinion may stress remaining limits.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II contrasts (a)(1) and (a)(3), explains the source phrase and illustrates separate acts with a movie request and a candy purchase. The decisive comparison is with (a)(3).",
+        "claim": "The unmodified words and the source function of \u201cfrom\u201d defeat the single-transaction theory.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The closing paragraph identifies the first two defenses. The majority says nothing about standing, a silence expressly noted in Barrett\u2019s concurrence.",
+        "claim": "The opinion will expressly reserve provider status, pixel information and standing on remand.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261028T011516Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:48:55.217606Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II gives \u201cgoods or services\u201d its ordinary public meaning at enactment, treats \u201cfrom\u201d as denoting source and rejects a video-only limitation. The Court describes (a)(4) in Part I and grounds the modifier comparison specifically in (a)(3), which uses the same trailing phrase as (a)(1).",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "The final paragraph limits the ruling to who can qualify as a consumer and identifies the provider and knowing-disclosure defenses as potentially available on remand. The majority never discusses Article III or expressly sends a standing issue back.",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.7777777777777778
+}

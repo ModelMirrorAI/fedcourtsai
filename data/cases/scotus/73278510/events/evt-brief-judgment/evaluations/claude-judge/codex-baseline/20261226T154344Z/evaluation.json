@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Resolves an acknowledged 2-2 circuit split (CA6/CADC v. CA2/CA7) on who is a VPPA 'consumer', a threshold element in the large wave of Meta-pixel class actions against media and retail websites with $2,500-per-violation liquidated damages; drew sizeable industry amicus participation. But it is a single-definition statutory question, decided 9-0 in a short opinion that calls its own holding 'limited, if consequential' and leaves the video-tape-service-provider and knowing-disclosure defenses open on remand. Commercially significant, doctrinally modest."
+  },
+  "brier_score": 0.3364000000000001,
+  "brier_skill_score": -2.8425924691555866,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.42,
+        "score": -0.24885493694679417
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.24885493694679417,
+    "total": -0.24885493694679417
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:48:46.442100Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-08-16, event resolved 2026-12-09. Captured log (coverage 1.0) shows only local shell reads of the statpack, docs, record and source; retrieval.md reports CourtListener searches that failed with HTTP 429. No retrieved_doc_date on or after resolution, no web search, no data/qp-topics read, and the reasoning treats the case as undecided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.05,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json judgment 'reversed'; majority opinion: 'its judgment is reversed and the case is remanded'.",
+        "claim": "The Court will affirm the Sixth Circuit.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The majority holds the opposite: 'goods or services' is unqualified, and it rejects the argument that 'renter, purchaser, or subscriber' is distinctly video-associated; the (a)(1)/(a)(4) parallel plays no part in the holding.",
+        "claim": "The majority will hold a person is a 'consumer' only by renting, purchasing, or subscribing to audiovisual goods or services, reading (a)(1) with the parallel verbs of (a)(4).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The categorical rule adopted runs the other way (any good or service suffices). Only the reservation held: the provider and knowing-disclosure defenses 'may remain available on remand'.",
+        "claim": "The rule will be categorical (a non-audiovisual transaction never creates consumer status), while the Court will not decide the other VPPA elements.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json: unanimous, Gorsuch for the Court, Barrett concurring; no dissent.",
+        "claim": "The vote will be 6-3, with Roberts, Thomas, Alito, Gorsuch, Kavanaugh and Jackson in the majority and Sotomayor, Kagan and Barrett dissenting.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "That reasoning is the opinion of the Court, not a dissent; the document correctly described the argument but assigned it to the losing side.",
+        "claim": "The losing side's opinion will read 'from a video tape service provider' as naming only the source and rely on the (a)(3) 'video materials or services' contrast.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:48:46.442100Z"
+  },
+  "reasoning_quality": 0.38,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Majority (Gorsuch, J.), Part II: 'goods or services' takes its ordinary public meaning, which 'encompasses a broad range of economic offerings'; to reach Paramount's result 'we would have to pencil the word \"video\" into the statute ourselves'; \u00a72710(a)(3)'s 'specific video materials or services' shows 'Congress knew exactly how to narrow the law's attention to video goods or services when it wished', applying the meaningful-variation presumption (Stanley v. City of Sanford). The opinion addresses the ground axis directly and adopts the reading the proposition says would be rejected; it also dismisses the renter/purchaser/subscriber-verb argument ('hardly a unique' association).",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Majority: a consumer is one who rents, purchases, or subscribes to 'goods or services,' with no further qualification' (the candy-buyer and Blockbuster hypotheticals: 'He is a consumer because he purchased a good'); closing section: 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer under the Act', with the video-tape-service-provider and knowing-disclosure defenses left 'available on remand'; judgment 'reversed and the case is remanded'. The opinion addresses breadth and states a rule of the opposite content: buying a non-video good does create consumer status. Only the proposition's subsidiary clause (other liability elements left unresolved) matches the text.",
+        "claim_id": "ground-breadth",
+        "grade": "unsupported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.666667
+}

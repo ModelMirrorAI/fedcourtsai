@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Resolves a 2-2 circuit split on who is a VPPA 'consumer', governing a large wave of Meta-pixel class actions against publishers and retailers with $2,500 liquidated damages per violation; heavy industry amicus interest. But a technical statutory question, decided unanimously, with the Court itself calling the dispute 'limited, if consequential' and leaving provider-status and knowing-disclosure defenses open on remand."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -2.455363323185389,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": -0.21495493694679413
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.21495493694679413,
+    "total": -0.21495493694679413
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:52:48.947952Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-08-16, before argument and the 2026-12-09 judgment. Captured log (coverage 1.0) shows only the provisioned snapshot and documents, the statpack, and one fedcourts query that failed on usage; no web or CourtListener calls and no document dated on or after resolution. The candidate discloses training knowledge through the January 2026 grant only.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.1,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json judgment 'reversed'; majority sides with the Second and Seventh Circuits' reading that any good or service suffices.",
+        "claim": "The Court will affirm, holding a VPPA 'consumer' must rent, purchase or subscribe to audiovisual goods or services, adopting the Sixth and D.C. Circuits' reading.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Majority Part II rejects each of these arguments in turn ('from' denotes source; the triad is 'hardly' unique to video; \u00a72710(a)(3) cuts the other way) and does not cite Duguid.",
+        "claim": "The majority will rest on statutory context \u2014 the 'from a video tape service provider' tether, the renter/purchaser/subscriber parallel to \u00a72710(a)(4), and \u00a72710(a)(3) \u2014 and invoke the Duguid line against repurposing a 1988 statute.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The construction of 'consumer' is general and resolves the split; closing section leaves the provider-status defense 'available on remand'. The rule announced runs the opposite way from the one forecast.",
+        "claim": "The holding will be categorical rather than fact-bound, and will reserve whether Paramount is a 'video tape service provider'.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: 9-0 reversal, Gorsuch writing for the Court on those plain-text grounds; Barrett concurred separately on standing. The document's stated fallback (a Gorsuch-led textualist reversal) is closer to what happened but was not its call.",
+        "claim": "A 6-3 vote: Barrett writing for Roberts, Thomas, Alito, Kagan and Kavanaugh; Gorsuch dissenting with Sotomayor and Jackson on plain-text grounds.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Argued, signed opinion on the question presented; little discriminating content.",
+        "claim": "A DIG is unlikely (~2%).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:52:48.947952Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "The majority addresses the axis and holds the opposite on every element: 'from' denotes 'not the nature of something obtained but only its source'; renting, purchasing and subscribing were 'hardly' unique to video; and \u00a72710(a)(3)'s video modifier shows Congress omitted it deliberately in \u00a72710(a)(1). The meaningful-variation argument the proposition says the Court would reject is the one it adopts (Stanley v. City of Sanford).",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "On the breadth axis the opinion does announce a general construction of 'consumer' resolving the circuit split rather than a holding confined to Salazar or the 247Sports newsletter, and its closing section leaves open whether Paramount is a 'video tape service provider' ('may remain available on remand') \u2014 both as the proposition said. But the rule's scope is the reverse of the one forecast: non-audiovisual purchasers and subscribers are consumers, not foreclosed, and the Court calls the dispute 'limited, if consequential'.",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.666667
+}
