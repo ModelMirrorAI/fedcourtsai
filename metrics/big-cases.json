@@ -1,12 +1,12 @@
 {
-  "cases": 504,
-  "cases_at_court_next_conference": 65,
+  "cases": 505,
+  "cases_at_court_next_conference": 68,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 469,
+      "cases": 470,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1509,
+  "current_reads": 1512,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -2286,8 +2286,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.95,
       "score_min": 0.85,
       "score_range": 0.1,
@@ -28027,6 +28035,132 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Zhenyu Wang",
+      "caption": "Zhenyu Wang, aka Bill Wang v. United States",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000463",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A facial nondelegation attack on IEEPA's sanctions authority would be momentous if taken up, but it arises in an ordinary unpublished criminal affirmance with no split and no amicus interest.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261225T141707Z"
+        },
+        {
+          "big_case_rationale": "A constitutional ruling on presidential authority to define criminally enforceable sanctions could affect long-running embargoes and the reach of emergency economic powers worldwide.",
+          "big_case_score": 0.81,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261225T141707Z"
+        },
+        {
+          "big_case_rationale": "A merits ruling on whether IEEPA violates the Article I nondelegation doctrine would implicate the constitutional foundation of modern U.S. economic sanctions programs, though petitioner's post-trial Rule 34(a) posture and individual criminal facts could narrow any holding.",
+          "big_case_score": 0.62,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261225T141707Z"
+        }
+      ],
+      "docket_id": 9026000463,
+      "docket_number": "26-463",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-463.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A facial nondelegation attack on IEEPA's sanctions authority would be momentous if taken up, but it arises in an ordinary unpublished criminal affirmance with no split and no amicus interest.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000463/events/evt-petition-disposition/predictions/claude-baseline/20261225T141707Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000463/events/evt-petition-disposition/predictions/claude-baseline/20261225T141707Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261225T141707Z"
+            },
+            {
+              "big_case_rationale": "A constitutional ruling on presidential authority to define criminally enforceable sanctions could affect long-running embargoes and the reach of emergency economic powers worldwide.",
+              "big_case_score": 0.81,
+              "cell_path": "data/cases/scotus/9026000463/events/evt-petition-disposition/predictions/codex-baseline/20261225T141707Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000463/events/evt-petition-disposition/predictions/codex-baseline/20261225T141707Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.006,
+              "run_id": "20261225T141707Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling on whether IEEPA violates the Article I nondelegation doctrine would implicate the constitutional foundation of modern U.S. economic sanctions programs, though petitioner's post-trial Rule 34(a) posture and individual criminal facts could narrow any holding.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000463/events/evt-petition-disposition/predictions/gemini-baseline/20261225T141707Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000463/events/evt-petition-disposition/predictions/gemini-baseline/20261225T141707Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261225T141707Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Zhenyu Wang, aka Bill Wang v. United States"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5767,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-07",
+      "n": 3,
+      "other_party": "United States",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Zhenyu Wang's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Zhenyu Wang's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.81,
+      "score_min": 0.3,
+      "score_range": 0.51,
+      "short_caption": "Zhenyu Wang v. United States",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Parker",
       "caption": "Andrew D. Parker, et al. v. Bill Gates, as a Member of the Maricopa County Board of Supervisors, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -37954,8 +38088,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.65,
       "score_min": 0.38,
       "score_range": 0.27,
@@ -57904,12 +58046,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2027-01-04",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.39,
       "score_min": 0.12,
@@ -75979,5 +76116,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1475
+  "scored_reads": 1478
 }
