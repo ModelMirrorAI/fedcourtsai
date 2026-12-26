@@ -4120,9 +4120,9 @@ def test_every_bare_cli_codex_step_signs_in_through_the_action() -> None:
         assert pin.get("if") == sign_in.get("if") == port_step.get("if"), name
         for step in (pin, sign_in, port_step):
             assert "continue-on-error" not in step, name
-        inputs = dict(sign_in["with"])
-        assert {k: inputs.pop(k) for k in CODEX_OIDC_INPUTS} == CODEX_OIDC_INPUTS, name
-        assert inputs == {
+        inputs = sign_in["with"]
+        assert {k: inputs.get(k) for k in CODEX_OIDC_INPUTS} == CODEX_OIDC_INPUTS, name
+        assert {k: v for k, v in inputs.items() if k not in CODEX_OIDC_INPUTS} == {
             "allow-bot-users": "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]",
             "codex-version": f"${{{{ steps.{pin_id}.outputs.version }}}}",
             "codex-home": "${{ runner.temp }}/codex-sign-in",
