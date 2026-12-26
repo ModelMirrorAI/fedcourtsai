@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Resolves a 2-2 circuit split on who is a VPPA 'consumer', governing a large wave of Meta-pixel class actions against publishers and retailers with $2,500 liquidated damages per violation; heavy industry amicus interest. But a technical statutory question, decided unanimously, with the Court itself calling the dispute 'limited, if consequential' and leaving provider-status and knowing-disclosure defenses open on remand."
+  },
+  "brier_score": 0.11559999999999998,
+  "brier_skill_score": -0.32046281044704394,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.66,
+        "score": -0.02805493694679405
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.02805493694679405,
+    "total": -0.02805493694679405
+  },
+  "correct": 1,
+  "created_at": "2026-12-26T15:52:48.947952Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-08-16, before the 2026-10-14 argument and the 2026-12-09 judgment. Captured log (coverage 1.0) shows only repo files and the statpack; no retrieved_doc_date on or after resolution. The candidate discloses one CourtListener search that returned HTTP 429; that call is not among the staged rows, and nothing in the reasoning presupposes the result.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json judgment 'reversed'; opinion: 'its judgment is reversed and the case is remanded for further proceedings'.",
+        "claim": "The Court will reverse the Sixth Circuit and remand.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Majority Part II: Congress 'knew exactly how to narrow the law's attention to video goods or services when it wished' (\u00a72710(a)(3)); 'from' denotes 'not the nature of something obtained but only its source' (gas-station sushi).",
+        "claim": "The majority will rest on the contrast between unmodified 'goods or services' in the consumer definition and 'specific video materials or services' in the PII definition, and read 'from a video tape service provider' as naming the source rather than limiting the offering to audiovisual material.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Majority closing section: 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer'; the video-tape-service-provider and knowing-disclosure arguments 'may remain available on remand'.",
+        "claim": "The holding will resolve only consumer status and leave Paramount's other defenses (provider status, knowing disclosure, PII) for remand.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: 9-0, Gorsuch for the Court; writings.json carries no dissent. Barrett wrote only a concurrence, on Article III standing.",
+        "claim": "The vote will be 6-3, Barrett writing for the majority, with Kavanaugh dissenting joined by the Chief Justice and Alito.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Argued, signed opinion deciding the question presented (merits_decision_method argued-signed).",
+        "claim": "No DIG or equally divided affirmance; the Court will decide the statutory question.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:52:48.947952Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Majority Part II: ordinary meaning of unmodified 'goods or services' is not limited to video offerings ('we would have to pencil the word \"video\" into the statute ourselves'); \u00a72710(a)(3)'s 'specific video materials or services' shows Congress 'knew exactly how to narrow the law's attention to video goods or services when it wished', and the meaningful-variation presumption (Stanley v. City of Sanford) forbids importing the modifier into the consumer definition.",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Closing section: 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer under the Act'; the rule itself is general (any good or service from a provider suffices, e.g. the candy purchaser), while the video-tape-service-provider and knowing-disclosure/PII defenses 'may remain available on remand'. The opinion does not separately reserve whether Salazar was a 'subscriber', a minor element of the proposition.",
+        "claim_id": "ground-breadth",
+        "grade": "supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.666667
+}

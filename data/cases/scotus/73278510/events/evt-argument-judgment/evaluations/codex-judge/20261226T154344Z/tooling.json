@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261226T154344Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "metrics/statpack.md",
+    "fedcourts statpack-at",
+    "merits_base_rate",
+    "jsonschema"
+  ],
+  "helpful": [
+    "Complete vote record",
+    "Staged majority and concurrence",
+    "Placement-time statpack history"
+  ],
+  "gaps": [
+    "The evaluator record lacks the argument transcript and feature table needed to verify individual questioning counts."
+  ]
+}

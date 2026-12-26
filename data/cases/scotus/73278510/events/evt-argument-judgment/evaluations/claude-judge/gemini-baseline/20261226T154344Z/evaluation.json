@@ -1,0 +1,187 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Resolves a 2-2 circuit split on who is a VPPA 'consumer', a threshold element in the wave of Meta-pixel class actions with $2,500-per-violation liquidated damages, so the litigation and ad-tech stakes are real. But it is a single-clause statutory question decided unanimously in a short opinion that itself calls the dispute 'limited, if consequential' and leaves the provider and knowing-disclosure defenses, and standing, open. Mid-range significance: important to a litigation field, not a landmark."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": 0.10446120813972071,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.72,
+        "score": 0.00914506305320592
+      }
+    ],
+    "declared_set_version": "merits-v2",
+    "distributions": [
+      {
+        "baseline": {
+          "Alito": 0.10223890322309027,
+          "Barrett": 0.10663016071331759,
+          "Gorsuch": 0.11679630341295441,
+          "Jackson": 0.09865052470497307,
+          "Kagan": 0.11055741761729834,
+          "Kavanaugh": 0.10639816042019432,
+          "Roberts": 0.11055741761729834,
+          "Sotomayor": 0.10639816042019432,
+          "Thomas": 0.11471667481440238,
+          "per-curiam": 0.027056277056277056
+        },
+        "claim_id": "majority-author",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 0,
+          "Gorsuch": 1,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0,
+          "per-curiam": 0
+        },
+        "probabilities": {
+          "Alito": 0.08,
+          "Barrett": 0.11,
+          "Gorsuch": 0.11,
+          "Jackson": 0.11,
+          "Kagan": 0.22,
+          "Kavanaugh": 0.12,
+          "Roberts": 0.08,
+          "Sotomayor": 0.09,
+          "Thomas": 0.07,
+          "per-curiam": 0.01
+        },
+        "score": -0.03241753993376956,
+        "scored": true
+      },
+      {
+        "baseline": {
+          "Alito": 0.19193971692166636,
+          "Barrett": 0.12499357285422923,
+          "Gorsuch": 0.20436476242201299,
+          "Jackson": 0.27700369752012655,
+          "Kagan": 0.08912333910540811,
+          "Kavanaugh": 0.1289278036286514,
+          "Roberts": 0.040468882411343325,
+          "Sotomayor": 0.21227504981222436,
+          "Thomas": 0.3135966357153081
+        },
+        "claim_id": "separate-writers",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 1,
+          "Gorsuch": 0,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0
+        },
+        "probabilities": {
+          "Alito": 0.28,
+          "Barrett": 0.14,
+          "Gorsuch": 0.24,
+          "Jackson": 0.26,
+          "Kagan": 0.06,
+          "Kavanaugh": 0.3,
+          "Roberts": 0.02,
+          "Sotomayor": 0.18,
+          "Thomas": 0.36
+        },
+        "score": -0.012068918632425003,
+        "scored": true
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.00914506305320592,
+    "total": 0.00914506305320592
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:48:34.092193Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-argument-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-10-28, event resolved 2026-12-09. No retrieved_doc_date on or after resolution, no cited order or opinion resolving this case, and the reasoning treats the argument (2026-10-14) as the last docket event. Every row of the log is result_capture 'unobserved' (coverage 0.0), so the calls are graded on their queries: all are local reads of the prompt, schemas, pipeline source, metrics/statpack and the provisioned record (snapshot, transcript, briefs, petition), plus writes of its own output. No web or MCP query appears. No retrieval.md was staged; its absence is not counted against the candidate.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.55,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Reversed and remanded (outcome.json; opinion's last paragraph). Direction and remand held; the judgment class did not.",
+        "claim": "The Sixth Circuit's judgment is vacated and remanded.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Opinion Part II makes each of these points, including the observation that Congress used the same prepositional phrase in both definitions and a narrowing modifier only in the second. The marketing-exception and (d)/(e) arguments the document adds are not in the opinion.",
+        "claim": "The majority gives 'goods or services' its ordinary 1988 meaning, relies on meaningful variation against 'specific video materials or services' in (a)(3), and reads 'from' as source, noting (a)(3) uses the same trailing phrase yet still adds 'video'.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Die Hard/candy passage treats consumer status and PII as separate conditions; the closing section leaves the provider and knowing-disclosure defenses for remand. The 'subscriber' and standing reservations the document lists are not in the majority opinion.",
+        "claim": "The Court rejects the argument that consumer status must arise from the transaction that generates PII, and leaves provider status and PII open on remand.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Unanimous; Gorsuch wrote for the Court; no dissent was filed.",
+        "claim": "7-2: Kagan writes for the Court; Alito dissents, joined by Thomas, on a context-over-literalism reading.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The only separate writing is Barrett's concurrence, which is about Article III standing; Kavanaugh did not write.",
+        "claim": "Kavanaugh files a concurrence stressing the provider and PII limits left open.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261028T011516Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:48:34.092193Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Opinion Part II: 'our task is to give \"goods or services\" its ordinary public meaning at the time of the VPPA's enactment'; no video limit can be read in; and the Court presumes 'Congress means to convey different directions where (as here) it uses meaningfully different terms in the same statutory setting', contrasting (a)(1) with 'specific video materials or services' in \u00a72710(a)(3). The proposition states this ground, including the meaningful-variation step.",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "The Court adopts the reading that any good or service from a provider suffices (examples run to candy, popcorn and posters, not newsletters), and the closing section leaves Paramount's video-tape-service-provider and knowing-disclosure-of-PII defenses 'available on remand', resolving only 'a limited, if consequential, dispute about who can qualify as a consumer'. Categorical construction with those defenses left open, as the proposition says.",
+        "claim_id": "ground-breadth",
+        "grade": "supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.7777777777777778
+}

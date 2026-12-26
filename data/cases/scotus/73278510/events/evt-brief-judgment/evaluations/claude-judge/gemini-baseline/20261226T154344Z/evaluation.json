@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Resolves an acknowledged 2-2 circuit split (CA6/CADC v. CA2/CA7) on who is a VPPA 'consumer', a threshold element in the large wave of Meta-pixel class actions against media and retail websites with $2,500-per-violation liquidated damages; drew sizeable industry amicus participation. But it is a single-definition statutory question, decided 9-0 in a short opinion that calls its own holding 'limited, if consequential' and leaves the video-tape-service-provider and knowing-disclosure defenses open on remand. Commercially significant, doctrinally modest."
+  },
+  "brier_score": 0.022500000000000006,
+  "brier_skill_score": 0.7429895048870372,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.06504506305320593
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": 0.06504506305320593,
+    "total": 0.06504506305320593
+  },
+  "correct": 1,
+  "created_at": "2026-12-26T15:48:46.442100Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-08-16, event resolved 2026-12-09. The log's result_capture_coverage is 0.0 (every call unobserved), so calls are graded on their queries: local reads of the record, snapshot and statpack, and one CourtListener search for 'Salazar Paramount' (retrieval.md says it hit HTTP 429 and was aimed at the Sixth Circuit opinion below). No query reaches for a judgment that did not yet exist, no data/qp-topics read, and the reasoning treats the case as undecided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json judgment 'reversed'; majority opinion: 'its judgment is reversed and the case is remanded'.",
+        "claim": "The Court will reverse the Sixth Circuit.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Majority Part II: ordinary meaning of 'goods or services' 'encompasses a broad range of economic offerings'; adopting Paramount's view would require the Court 'to pencil the word \"video\" into the statute'.",
+        "claim": "The majority will rest on plain text: 'goods or services' in the consumer definition is unqualified and reaches all goods or services a provider offers.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Majority: (a)(3) shows 'Congress knew exactly how to narrow the law's attention to video goods or services when it wished'; 'we generally presume ... Congress means to convey different directions where ... it uses meaningfully different terms' (citing Stanley).",
+        "claim": "The majority will apply the presumption of meaningful variation, contrasting the PII definition's 'video materials' limit with its absence from 'consumer'.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Majority: 'goods or services,' with no further qualification'; the candy-buyer hypothetical ('He is a consumer because he purchased a good'); 'better ... to live with the mystery than to rewrite the statute'. The Court does call its holding 'limited' and leaves other defenses for remand, which the document did not forecast.",
+        "claim": "The Court will set a categorical rule that anyone who transacts with a covered provider is a 'consumer', applying the text as written despite the odd fit.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json: unanimous; no dissent. The only separate writing is Barrett's concurrence on Article III standing, which the document did not anticipate.",
+        "claim": "The vote will be 7-2 or 6-3, with Roberts and Kavanaugh the likely dissenters adopting the structural reading.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:48:46.442100Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Majority (Gorsuch, J.), Part II: 'goods or services' takes its ordinary public meaning, which 'encompasses a broad range of economic offerings'; to reach Paramount's result 'we would have to pencil the word \"video\" into the statute ourselves'; \u00a72710(a)(3)'s 'specific video materials or services' shows 'Congress knew exactly how to narrow the law's attention to video goods or services when it wished', applying the meaningful-variation presumption (Stanley v. City of Sanford). The opinion states both halves of the proposition: the unqualified plain meaning and the meaningful-variation contrast with the PII definition. This was the contested question, with two circuits each way.",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Majority: a consumer is one who rents, purchases, or subscribes to 'goods or services,' with no further qualification' (the candy-buyer and Blockbuster hypotheticals: 'He is a consumer because he purchased a good'); closing section: 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer under the Act', with the video-tape-service-provider and knowing-disclosure defenses left 'available on remand'; judgment 'reversed and the case is remanded'. The opinion states a rule for the consumer definition that reaches any good or service from a provider and rejects limiting it to video transactions, including the title/headings and anomaly arguments. The Court's own 'limited' label refers to the other statutory elements it leaves open, not to the consumer rule.",
+        "claim_id": "ground-breadth",
+        "grade": "supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.777778
+}

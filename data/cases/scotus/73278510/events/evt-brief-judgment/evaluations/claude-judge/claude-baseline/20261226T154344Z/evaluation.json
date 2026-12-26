@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Resolves an acknowledged 2-2 circuit split (CA6/CADC v. CA2/CA7) on who is a VPPA 'consumer', a threshold element in the large wave of Meta-pixel class actions against media and retail websites with $2,500-per-violation liquidated damages; drew sizeable industry amicus participation. But it is a single-definition statutory question, decided 9-0 in a short opinion that calls its own holding 'limited, if consequential' and leaves the video-tape-service-provider and knowing-disclosure defenses open on remand. Commercially significant, doctrinally modest."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -2.455363323185389,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": -0.21495493694679413
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.21495493694679413,
+    "total": -0.21495493694679413
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:48:46.442100Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-08-16, event resolved 2026-12-09. Captured log (coverage 1.0): local reads of the record and statpack, one CourtListener search (reported as HTTP 429), and two web searches (Ninth Circuit VPPA case law; the disposition of the companion petition NBA v. Salazar, No. 24-994), both disclosed in retrieval.md. Neither query targets this case's judgment, no retrieved_doc_date falls on or after resolution, no data/qp-topics read, and the reasoning treats the case as undecided (argument still ahead).",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.05,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json judgment 'reversed'; majority opinion sides with the Second and Seventh Circuits' reading and reverses and remands.",
+        "claim": "The Court will affirm the Sixth Circuit, resolving the 2-2 split for the narrow (audiovisual-only) side.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The majority rests on ordinary meaning of unqualified 'goods or services' plus meaningful variation from (a)(3); it rejects the 'hyperliteral' objection and the verb-association argument, and cites none of Duguid, Fischer or Dubin.",
+        "claim": "The majority will rest on the interlocking-definitions argument ((a)(1)/(a)(4) verb parallel, (a)(3), consent provisions) in the Duguid/Fischer/Dubin anti-literal-breadth line.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The categorical rule announced is the opposite one. The reservation alone held: the provider and knowing-disclosure defenses 'may remain available on remand'.",
+        "claim": "The holding will be categorical while expressly reserving the 'video tape service provider' and PII questions.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json: 9-0, Gorsuch wrote the opinion of the Court on plain-meaning grounds; the only separate writing is Barrett's concurrence on Article III standing.",
+        "claim": "The vote will be 6-3 to affirm (Roberts, Thomas, Alito, Kagan, Kavanaugh, Barrett; Gorsuch, Sotomayor, Jackson dissenting), with Kagan or Barrett writing and a plain-meaning dissent by Gorsuch or Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json resolved_at 2026-12-09; opinion.json date_decided 2026-12-09.",
+        "claim": "The decision will come between February and June 2027.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:48:46.442100Z"
+  },
+  "reasoning_quality": 0.42,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Majority (Gorsuch, J.), Part II: 'goods or services' takes its ordinary public meaning, which 'encompasses a broad range of economic offerings'; to reach Paramount's result 'we would have to pencil the word \"video\" into the statute ourselves'; \u00a72710(a)(3)'s 'specific video materials or services' shows 'Congress knew exactly how to narrow the law's attention to video goods or services when it wished', applying the meaningful-variation presumption (Stanley v. City of Sanford). The opinion addresses the ground axis and holds the opposite of the proposition: it uses (a)(3) as a contrast that defeats the video-only reading rather than as confirmation of it, rejects the verb-parallel argument, and cites neither Facebook v. Duguid nor that line of cases.",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Majority: a consumer is one who rents, purchases, or subscribes to 'goods or services,' with no further qualification' (the candy-buyer and Blockbuster hypotheticals: 'He is a consumer because he purchased a good'); closing section: 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer under the Act', with the video-tape-service-provider and knowing-disclosure defenses left 'available on remand'; judgment 'reversed and the case is remanded'. The opinion addresses breadth: the rule is categorical but with the opposite content, and the Court reverses and remands rather than affirming outright. Only the proposition's reservation of the provider and PII questions matches the text.",
+        "claim_id": "ground-breadth",
+        "grade": "unsupported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.666667
+}

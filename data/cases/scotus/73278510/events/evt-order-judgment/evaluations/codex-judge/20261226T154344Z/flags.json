@@ -1,0 +1,21 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/73278510",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-order-judgment",
+      "message": "The complete nine-vote outcome uses capitalized surnames. Exact matching in vote_accuracy leaves codex-baseline (full names) and gemini-baseline (lowercase surnames) with null cell values. The separate bench_vote_accuracy function resolves all nine names for both and returns 6/9 for each.",
+      "severity": "info"
+    },
+    {
+      "category": "capture-gap",
+      "event_id": "evt-order-judgment",
+      "message": "The codex-baseline log contains nine local review calls after draft creation. The pre-grant Sixth Circuit search reported as rate-limited in retrieval.md is absent from that log. Its result cannot be checked independently. The run preceded argument and judgment.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0"
+}
