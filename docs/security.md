@@ -1744,22 +1744,23 @@ an OpenAI key, so an environment that does not hold all three fails its
 Codex steps at the sign-in.
 
 codex-action never hands the CLI a credential: it starts a localhost proxy
-that adds the credential to each Responses API request. Under federation the
-`codex-federation` composite starts that proxy first, from the pinned Codex
-CLI (`codex responses-api-proxy --github-oidc`), and the proxy does the
-sign-in: it requests the job's GitHub OIDC token under the provider's
-audience, exchanges it at OpenAI's token endpoint for an access token for the
-mapped service account, and exchanges again whenever that token is due. An
+that adds the credential to each Responses API request. The sign-in is the
+action's own (`github-oidc`, with the three variables as its
+`oidc-audience`, `identity-provider-id` and `service-account-id` inputs): the
+action starts the proxy of the pinned Codex release
+(`codex-responses-api-proxy --github-oidc`), and the proxy does the sign-in.
+It requests the job's GitHub OIDC token under the provider's audience,
+exchanges it at OpenAI's token endpoint for an access token for the mapped
+service account, and exchanges again whenever that token is due. An
 exchanged token never outlives the GitHub token behind it, which is minutes,
 so the proxy's own renewal is what carries a cell that runs for most of an
-hour. The action finds the proxy already announced in its server-info file,
-starts none of its own, and is passed a placeholder where the key would go.
-A proxy that does not start fails the job before the engine step: there is
-no key for the step to fall back to. The proxy reports a refused
-exchange as a status code alone, so the failed step then mints one more OIDC
-token, prints the claims a provider and a mapping match on (issuer, audience,
-subject, repository, environment and workflow: identifiers, never the token)
-and makes the documented exchange itself to print OpenAI's own error.
+hour. No step passes the action a key or an endpoint, and the action refuses
+either beside `github-oidc`. A proxy that does not start fails the engine
+step: there is no key for it to fall back to. The proxy reports a refused
+exchange as a status code alone; the claims a provider and a mapping match
+on are the ones the setup below names, and OpenAI's own reason comes from
+making the documented exchange by hand with a token minted for that
+audience.
 
 Federation changes how the proxy obtains its credential and nothing in the
 request: the endpoint, model, prompt, config, engine pin and process digest
@@ -1788,8 +1789,7 @@ settings → Security → Workload Identity Provider*):
    be the subject GitHub issues for this repository, which carries the owner's
    and the repository's ids:
    `repo:ModelMirrorAI@273827419/fedcourtsai@1279067239:environment:<env>`.
-   A row that does not match refuses the exchange, and the failed sign-in
-   step prints the token's claims to compare against.
+   A row that does not match refuses the exchange.
    A mapping row matches a value exactly or by one trailing wildcard, so it
    cannot name several workflow files; to admit only the workflows that run a
    Codex step, give the provider an attribute transformation that is true for
@@ -1806,7 +1806,12 @@ step, and the proxy holds no credential that outlives the job. What the proxy
 holds instead is the job's OIDC request credential, on stdin and out of its
 environment, as codex-action passes a key: it runs as the runner user, and
 the agent runs as the separate `codexcell` account, which can call the
-proxy's port (model spend) and cannot read its memory. The job's
+proxy's port (model spend) and cannot read its memory. The action starts
+the proxy with its shutdown endpoint, so a process that can call the port
+can also stop the proxy: that ends the sign-in of the job it runs in, whose
+later model calls then fail, and reaches nothing else. The action installs the proxy and the
+CLI with npm at the exact version `engines/codex/` pins, not from the
+lockfile beside that pin. The job's
 OIDC request pair, the residual SECURITY.md states for every cell job, also
 reaches this mapping: any job that binds the environment and holds
 `id-token: write` (the plan jobs, the Claude and Gemini cells and every
@@ -1821,10 +1826,21 @@ runner can read: they are identifiers, and no credential is on it.
 
 **The bare-CLI callers.** `run-backtest`'s replays and `integration-test`'s
 engine-smoke cascade run `codex exec` through the runner seam
-(`pipeline/runner.py`), not the action, so nothing writes the proxy into a
-config for them. The same composite starts the same proxy, from the CLI
-`engine-cli` installed, keeps the server-info file in its own directory under
-the runner's temp directory, and reports the proxy's port. The step that runs
+(`pipeline/runner.py`), not the action, so the action launches nothing for
+them. They take the same sign-in by calling the action with no prompt, which
+is its setup-only form: it starts the same proxy and stops there. The call
+names a home of its own under the runner's temp directory, where the action
+keeps the server-info file and the provider config it writes and which no
+cell reads, and `safety-strategy: unsafe`, because a prompt-less call under
+the default strategy drops the runner user's sudo for the rest of the job;
+the strategy governs how the action would launch an agent, and here it
+launches none. The call still runs the action's write-access check, on the
+job's own token at `contents: read`, and sets the two user-namespace knobs
+these jobs set for themselves. The next step reads the proxy's port from the
+server-info file. The call comes ahead of the `engine-cli` install of the lockfile's
+CLI, which then replaces the copy the action installed on the job's PATH, so
+the cells run the hash-checked binary and only the proxy is the action's
+install. The step that runs
 the cells is given that port and no key, and the seam points each
 `codex exec` at the port as a model provider of its own, by command-line
 overrides that carry the provider table codex-action writes and no
@@ -1841,7 +1857,8 @@ proxy's memory carries away the job's OIDC request credential, which every
 step of a job that mints OIDC tokens holds, the cell's own parent process
 among them, and which dies with the job. And any process on the runner can
 call the proxy's port, the back-test's Claude and Gemini cells included:
-that is OpenAI spend on the mapped service account and nothing else.
+that is OpenAI spend on the mapped service account, and the means to stop
+the proxy, which fails that job's later Codex cells, and nothing else.
 
 **What holds a key.** No workflow reads one, so no environment needs one. The runner seam
 keeps its key path for a run outside the workflows, where a developer

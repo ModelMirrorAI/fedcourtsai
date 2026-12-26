@@ -540,34 +540,6 @@ jobs:
         with:
           restore-cache: "false"
 
-      # The real-engine replay shells out to the agent CLIs through the tested
-      # runner seam — the same binaries the devcontainer ships. Installed only
-      # when a real engine will run; the stub backend needs nothing. All three
-      # engines are routable (each has a registered runner), so all three CLIs
-      # are installed at the versions `engines/<engine>/` pins for
-      # every cell — and the report names what actually ran. A
-      # `--skip-engines` opt-out (or a missing binary, dropped loudly at run
-      # time) is what leaves an engine out. These steps deliberately run BEFORE
-      # the corpus composite assumes the read-only role: the one script they
-      # execute on purpose must see a credential-free environment.
-      - name: Install the pinned Claude Code CLI
-        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate'
-        uses: ./.github/actions/engine-cli
-        with:
-          engine: claude-code
-      - name: Install the pinned Codex CLI
-        id: codex-cli
-        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate'
-        uses: ./.github/actions/engine-cli
-        with:
-          engine: codex
-          install-codex: "true"
-      - name: Install the pinned Gemini CLI
-        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate'
-        uses: ./.github/actions/engine-cli
-        with:
-          engine: gemini
-
       # data/qp-topics membership encodes cert outcomes (docs/qp-topic.md), so
       # the prompts forbid cells from reading it. Replay cells are the ones the
       # oracle would actually inform, and they inherit this checkout as their
@@ -660,6 +632,88 @@ jobs:
       - name: Remove the merits-cuts fit from the replay's tree
         run: rm -f metrics/merits-cuts.json
 
+      # The codex lane signs in through codex-action's own sign-in, called
+      # with no prompt: the action then starts its Responses API proxy, which
+      # exchanges the job's GitHub OIDC token under the bound environment's
+      # three OpenAI federation variables and renews the exchange itself for
+      # as long as the job runs, and launches nothing. An environment that
+      # does not hold all three fails the step. The action keeps its
+      # server-info file and the provider config it writes in a home of its
+      # own that no cell reads; the step after it reads the proxy's port from
+      # that file, the cell step is given the port and no key, and the runner
+      # seam points each `codex exec` at it. `safety-strategy: unsafe` is what
+      # keeps a prompt-less call from dropping the runner's sudo for the rest
+      # of the job: the action runs no agent here, and the posture of the
+      # cells is the runner seam's (*The bare-CLI callers* in
+      # docs/security.md). The action installs the pinned release's CLI and
+      # proxy globally, so these steps come ahead of the `engine-cli` install,
+      # which then links the lockfile's CLI over the action's copy: npm
+      # refuses to install over a link it did not make. A replay
+      # that leaves the codex lane out, or runs the stub, starts no sign-in.
+      - name: Resolve the pinned Codex version for the sign-in
+        id: codex-pin
+        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate' && !contains(env.BT_SKIP_ENGINES, 'codex')
+        uses: ./.github/actions/engine-cli
+        with:
+          engine: codex
+      - name: Sign Codex in by workload identity
+        id: codex-sign-in
+        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate' && !contains(env.BT_SKIP_ENGINES, 'codex')
+        timeout-minutes: 10
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
+        with:
+          allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
+          github-oidc: "true"
+          oidc-audience: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          identity-provider-id: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          service-account-id: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          codex-version: ${{ steps.codex-pin.outputs.version }}
+          codex-home: ${{ runner.temp }}/codex-sign-in
+          safety-strategy: unsafe
+      - name: Read the sign-in proxy's port
+        id: codex-proxy
+        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate' && !contains(env.BT_SKIP_ENGINES, 'codex')
+        run: |
+          set -euo pipefail
+          # The file the action's proxy announces itself in. A port that does
+          # not parse is a sign-in that did not start, and the job stops here
+          # rather than at a cell's first model call.
+          port="$(jq -er '.port | select(type == "number" and . >= 1 and . <= 65535 and . == floor)' \
+            "$RUNNER_TEMP/codex-sign-in/${GITHUB_RUN_ID}.json")" || {
+            echo "::error::codex-action's proxy announced no usable port; the codex cells would have no sign-in"
+            exit 1
+          }
+          echo "port=$port" >> "$GITHUB_OUTPUT"
+          echo "Codex signed in by workload identity through codex-action's proxy"
+
+      # The real-engine replay shells out to the agent CLIs through the tested
+      # runner seam — the same binaries the devcontainer ships. Installed only
+      # when a real engine will run; the stub backend needs nothing. All three
+      # engines are routable (each has a registered runner), so all three CLIs
+      # are installed at the versions `engines/<engine>/` pins for
+      # every cell — and the report names what actually ran. A
+      # `--skip-engines` opt-out (or a missing binary, dropped loudly at run
+      # time) is what leaves an engine out. These steps deliberately run BEFORE
+      # the corpus composite assumes the read-only role: the one script they
+      # execute on purpose must see a credential-free environment.
+      - name: Install the pinned Claude Code CLI
+        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate'
+        uses: ./.github/actions/engine-cli
+        with:
+          engine: claude-code
+      - name: Install the pinned Codex CLI
+        id: codex-cli
+        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate'
+        uses: ./.github/actions/engine-cli
+        with:
+          engine: codex
+          install-codex: "true"
+      - name: Install the pinned Gemini CLI
+        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate'
+        uses: ./.github/actions/engine-cli
+        with:
+          engine: gemini
+
       # The replay provisions redacted snapshots from the corpus, so it must be
       # on disk; without a pointer there is nothing to back-test.
       - uses: ./.github/actions/corpus-readonly
@@ -751,23 +805,6 @@ jobs:
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
 
-      # The codex lane signs in through the `codex-federation` action's proxy,
-      # which reads `prod`'s three OpenAI federation variables: the proxy
-      # exchanges the job's OIDC token and renews the exchange itself for as
-      # long as the replay runs, the replay steps are given its port and no
-      # key, and the runner seam points each `codex exec` at it. A replay
-      # that leaves the codex lane out, or runs the stub, starts no sign-in.
-      - name: Sign Codex in by workload identity for the replay cells
-        id: codex-federation
-        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate' && !contains(env.BT_SKIP_ENGINES, 'codex')
-        uses: ./.github/actions/codex-federation
-        env:
-          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
-          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
-          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
-        with:
-          cli-prefix: ${{ steps.codex-cli.outputs.prefix }}
-
       - name: Run the cert back-test
         if: env.BT_REPLAY == 'cert'
         env:
@@ -784,7 +821,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-proxy.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # The corpus estate's base URL: the pulled corpus.db is a payload-free
           # index, and the replay's snapshot reads come from the per-case
@@ -875,7 +912,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-proxy.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
           UV_CACHE_DIR: /tmp/fedcourts-backtest-uv-cache
@@ -919,7 +956,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-proxy.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
           UV_CACHE_DIR: /tmp/fedcourts-backtest-uv-cache

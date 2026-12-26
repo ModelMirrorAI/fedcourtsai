@@ -3027,7 +3027,9 @@ Gemini CLI — are pinned once each, in `engines/<engine>/` (an exact
 version and its lockfile), and installed from there by the `engine-cli` action
 with `npm ci` into a prefix outside the checkout. The claude cells hand
 `claude-code-action` that binary (`path_to_claude_code_executable`) and
-`codex-action` takes its `codex-version` from the same pin, so an engine
+`codex-action` takes its `codex-version` from the same pin (it installs that
+version with npm itself, CLI and sign-in proxy, outside the lockfile:
+*Codex cells sign in by workload identity federation* in `docs/security.md`), so an engine
 action's own bump changes the wrapper and never the engine a cell runs. One
 skew follows from that: a Claude Code bump can run ahead of the agent SDK the
 pinned `claude-code-action` bundles until the action itself is bumped, and the

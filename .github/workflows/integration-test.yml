@@ -1058,6 +1058,59 @@ jobs:
 
       # --- engine-smoke: one real agent cell over the service sidecar --------
 
+      # The codex cascade cell signs in through codex-action's own sign-in, called
+      # with no prompt: the action then starts its Responses API proxy, which
+      # exchanges the job's GitHub OIDC token under the bound environment's
+      # three OpenAI federation variables and renews the exchange itself for
+      # as long as the job runs, and launches nothing. An environment that
+      # does not hold all three fails the step. The action keeps its
+      # server-info file and the provider config it writes in a home of its
+      # own that no cell reads; the step after it reads the proxy's port from
+      # that file, the cell step is given the port and no key, and the runner
+      # seam points each `codex exec` at it. `safety-strategy: unsafe` is what
+      # keeps a prompt-less call from dropping the runner's sudo for the rest
+      # of the job: the action runs no agent here, and the posture of the
+      # cells is the runner seam's (*The bare-CLI callers* in
+      # docs/security.md). The action installs the pinned release's CLI and
+      # proxy globally, so these steps come ahead of the `engine-cli` install,
+      # which then links the lockfile's CLI over the action's copy: npm
+      # refuses to install over a link it did not make.
+      - name: Resolve the pinned Codex version for the sign-in
+        id: cascade-codex-pin
+        if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
+        uses: ./.github/actions/engine-cli
+        with:
+          engine: codex
+      - name: Sign Codex in by workload identity
+        id: cascade-codex-sign-in
+        if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
+        timeout-minutes: 10
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
+        with:
+          allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
+          github-oidc: "true"
+          oidc-audience: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          identity-provider-id: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          service-account-id: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          codex-version: ${{ steps.cascade-codex-pin.outputs.version }}
+          codex-home: ${{ runner.temp }}/codex-sign-in
+          safety-strategy: unsafe
+      - name: Read the sign-in proxy's port
+        id: cascade-codex-proxy
+        if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
+        run: |
+          set -euo pipefail
+          # The file the action's proxy announces itself in. A port that does
+          # not parse is a sign-in that did not start, and the job stops here
+          # rather than at a cell's first model call.
+          port="$(jq -er '.port | select(type == "number" and . >= 1 and . <= 65535 and . == floor)' \
+            "$RUNNER_TEMP/codex-sign-in/${GITHUB_RUN_ID}.json")" || {
+            echo "::error::codex-action's proxy announced no usable port; the codex cells would have no sign-in"
+            exit 1
+          }
+          echo "port=$port" >> "$GITHUB_OUTPUT"
+          echo "Codex signed in by workload identity through codex-action's proxy"
+
       # The one scenario that spends model tokens: a single real-engine
       # predictor cell driven through the tested local-cascade seam, with the
       # agent's corpus retrieval on the service sidecar — the full production
@@ -1265,22 +1318,6 @@ jobs:
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
 
-      # The Codex cell signs in the way the cells' codex-action steps do,
-      # through the `codex-federation` action's proxy, which reads the bound
-      # environment's three federation variables: the cascade step is given
-      # the proxy's port and no key, and the runner seam points `codex exec`
-      # at it. An environment that does not hold all three fails the sign-in.
-      - name: Sign Codex in by workload identity for the cascade cell
-        id: cascade-codex-federation
-        if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
-        uses: ./.github/actions/codex-federation
-        env:
-          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
-          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
-          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
-        with:
-          cli-prefix: ${{ steps.engine-cli.outputs.prefix }}
-
       - name: Run one real-engine cascade cell over the service sidecar
         if: ${{ matrix.scenario == 'engine-smoke' }}
         env:
@@ -1308,7 +1345,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.cascade-codex-federation.outputs.port }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.cascade-codex-proxy.outputs.port }}
           GEMINI_API_KEY: ${{ matrix.engine == 'gemini' && secrets.GEMINI_API_KEY || '' }}
           # Pin codex's home to the workspace dir the MCP config was written
           # into, exactly as the live codex cell step does: unset, the cascade
@@ -1750,28 +1787,13 @@ jobs:
           require-rules: "true"
           codex-output-dir: data/cases/${{ steps.repro.outputs.court }}/${{ steps.repro.outputs.docket }}/events/${{ steps.repro.outputs.event }}/evaluations/${{ steps.repro.outputs.evaluator }}
 
-      # The cells' federated sign-in, which reads the bound environment's
-      # OpenAI federation variables (the predict cell's step carries the
-      # rationale in full).
-      - name: Sign Codex in by workload identity
-        id: repro-codex-federation
-        if: ${{ matrix.scenario == 'codex-application-repro' }}
-        uses: ./.github/actions/codex-federation
-        env:
-          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
-          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
-          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
-        with:
-          codex-user: codexcell
-          cli-prefix: ${{ steps.repro-codex-user.outputs.cli-prefix }}
-
       - name: Evaluate the pinned application-lane record with Codex
         id: repro_codex
         if: ${{ matrix.scenario == 'codex-application-repro' }}
         # The cells' engine deadline; the watchdog armed above fires ahead of
         # it and is what ends a step the runner cannot.
         timeout-minutes: ${{ fromJSON(env.ENGINE_DEADLINE_MINUTES) }}
-        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
         env:
           COURT_ID: ${{ steps.repro.outputs.court }}
           DOCKET_ID: ${{ steps.repro.outputs.docket }}
@@ -1795,11 +1817,17 @@ jobs:
           # reads; that step keeps `CODEX_HOME` there.
         with:
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          # A placeholder, never a key: the proxy the `codex-federation` step
-          # started is already signed in, the action finds it and starts none
-          # of its own, and this value only switches on the steps that point
-          # codex at that proxy.
-          openai-api-key: workload-identity
+          # The action's own sign-in, by workload identity federation and
+          # never a key: it starts the Responses API proxy, which exchanges
+          # the job's GitHub OIDC token under the bound environment's three
+          # OpenAI federation variables and renews the exchange itself. An
+          # environment that does not hold all three fails the step (*Codex
+          # cells sign in by workload identity federation* in
+          # docs/security.md).
+          github-oidc: "true"
+          oidc-audience: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          identity-provider-id: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          service-account-id: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
           prompt: |
             Read ${{ steps.repro.outputs.prompt }}, then score every predictor's
             prediction for this cell against its outcome.json:
@@ -2241,21 +2269,6 @@ jobs:
           grant-workspace-read: "true"
           require-rules: "true"
 
-      # The cells' federated sign-in, which reads the bound environment's
-      # OpenAI federation variables (the predict cell's step carries the
-      # rationale in full).
-      - name: Sign Codex in by workload identity
-        id: codex-federation
-        if: ${{ contains(fromJSON('["engine-actions-smoke", "engine-tool-smoke"]'), matrix.scenario) && matrix.engine == 'codex' }}
-        uses: ./.github/actions/codex-federation
-        env:
-          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
-          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
-          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
-        with:
-          codex-user: codexcell
-          cli-prefix: ${{ steps.codex-user.outputs.cli-prefix }}
-
       # What the invocation is asked. Two probes share every step of this
       # leg, because the claim of each is about the same blocks: the boot probe
       # (engine-actions-smoke) asks for one word, so it proves the invocation
@@ -2452,7 +2465,7 @@ jobs:
         id: actions_smoke_codex
         if: ${{ contains(fromJSON('["engine-actions-smoke", "engine-tool-smoke"]'), matrix.scenario) && matrix.engine == 'codex' }}
         timeout-minutes: ${{ fromJSON(env.ENGINE_DEADLINE_MINUTES) }}
-        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
         # No `CODEX_HOME` env: as on the cells, the `sudo -u` hop cannot carry
         # it, so the action derives codexcell's own `~/.codex`; the teardown step
         # surfaces the rollout into the workspace `.codex/sessions` the assertion
@@ -2466,11 +2479,17 @@ jobs:
           UV_NO_SYNC: "1"
         with:
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          # A placeholder, never a key: the proxy the `codex-federation` step
-          # started is already signed in, the action finds it and starts none
-          # of its own, and this value only switches on the steps that point
-          # codex at that proxy.
-          openai-api-key: workload-identity
+          # The action's own sign-in, by workload identity federation and
+          # never a key: it starts the Responses API proxy, which exchanges
+          # the job's GitHub OIDC token under the bound environment's three
+          # OpenAI federation variables and renews the exchange itself. An
+          # environment that does not hold all three fails the step (*Codex
+          # cells sign in by workload identity federation* in
+          # docs/security.md).
+          github-oidc: "true"
+          oidc-audience: ${{ vars.OPENAI_WIF_AUDIENCE }}
+          identity-provider-id: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          service-account-id: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
           # DEVIATION, as on the claude leg above: a probe, not a cell.
           prompt: ${{ steps.probe.outputs.prompt }}
           model: ${{ steps.cell.outputs.model }}

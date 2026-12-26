@@ -17,7 +17,10 @@ runbook, [docs/security.md](docs/security.md).
   that has drifted from `pyproject.toml` rather than re-resolving. Dependabot
   bumps it. The packages `uvx` resolves at run time are *not* in that lock and
   are pinned by version alone: the CourtListener MCP server named in
-  `config/predictors.yaml` / `config/evaluators.yaml`, and the workflow linters.
+  `config/predictors.yaml` / `config/evaluators.yaml`, the workflow linters,
+  and the Codex CLI and Responses API proxy that `openai/codex-action`
+  installs with npm at the version `engines/codex/` pins (the proxy is the
+  process that holds a Codex job's OIDC request credential).
   A third class is pinned by neither: the OS packages four steps install with
   `apt-get` — the labeler's sandbox on `run-analytics`, the same sandbox on
   `integration-test`'s labeler smoke, and the OCR recovery's two binaries in

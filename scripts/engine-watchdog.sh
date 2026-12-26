@@ -370,7 +370,7 @@ signalable() {
 # watchdog was armed for, rather than some other step of the same job? The
 # guarded step began just after the arming and has been running ever since,
 # which nothing else on the runner has done — anything older predates the
-# arming (the sidecars, the model proxy, an orphan of an earlier step) and
+# arming (the sidecars, an orphan of an earlier step) and
 # anything younger began after the trigger's own reference moment, which is what
 # a tail step is. Both bounds matter: the steps that salvage the cell are
 # children of the same worker, and killing one would destroy the evidence this
