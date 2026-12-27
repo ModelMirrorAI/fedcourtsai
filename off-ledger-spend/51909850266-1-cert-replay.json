@@ -1,0 +1,40 @@
+{
+  "conclusion": "success",
+  "environment": "prod",
+  "estimated_cost_usd": 14.3987634,
+  "lane": "cert-replay",
+  "leg": "cert-replay",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 692856,
+      "cache_read_input_tokens": 5371129,
+      "engine": "claude-code",
+      "estimated_cost_usd": 10.7044178,
+      "input_tokens": 184,
+      "model": "claude-fable-5-2",
+      "output_tokens": 67504,
+      "priced_as": null,
+      "records": null,
+      "source": "claude-transcripts"
+    },
+    {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1888104,
+      "engine": "codex",
+      "estimated_cost_usd": 3.6943456,
+      "input_tokens": 282888,
+      "model": "gpt-6.3-astra",
+      "output_tokens": 16900,
+      "priced_as": null,
+      "records": null,
+      "source": "codex-sessions"
+    }
+  ],
+  "recorded_at": "2026-12-26T14:44:01.291236Z",
+  "ref": "main",
+  "run_attempt": 1,
+  "run_id": "51909850266",
+  "schema_version": "1.0",
+  "selection": "cert",
+  "workflow": "run-backtest"
+}
