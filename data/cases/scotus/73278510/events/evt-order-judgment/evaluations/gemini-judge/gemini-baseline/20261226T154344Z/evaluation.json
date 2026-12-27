@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.56,
+    "notes": "First Supreme Court merits interpretation of the Video Privacy Protection Act (18 U.S.C. \u00a7 2710), resolving a four-circuit split with substantial nationwide exposure across digital-media and retail pixel-tracking class actions (reflected in heavy business and privacy amicus briefing and Justice Barrett's Article III standing concurrence), but confined to a single statutory definition decided unanimously on narrow textual grounds while leaving provider-status and knowing-PII-disclosure defenses open on remand."
+  },
+  "brier_score": 0.42250000000000004,
+  "brier_skill_score": -3.8260859637878566,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.35,
+        "score": -0.3349549369467941
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.3349549369467941,
+    "total": -0.3349549369467941
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T16:04:44.925848Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-08-16, nearly four months before the 2026-12-09 decision and prior to the October 2026 oral argument. All tool calls in retrieval_log.json carry the engine's standing unobserved capture shape, covering local file inspections and one web search for '\"Salazar v. Paramount\" Supreme Court VPPA'; because the case was unresolved at prediction time and no decided disposition appears anywhere, no outcome leakage occurred.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.08,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment 'reversed' (actual_granted = 1), and majority-opinion.txt reverses the Sixth Circuit's judgment and remands.",
+        "claim": "The Court affirms the Sixth Circuit, leaving the judgment below undisturbed (while avoiding a DIG given the clean circuit split).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II of majority-opinion.txt rejects that reading, holding that 'goods or services' bears its broad ordinary meaning without an audiovisual limit, that \u00a7 2710(a)(3) shows Congress knew how to write 'specific video materials or services' when it wished, and that the Act's title and video focus cannot limit plain text.",
+        "claim": "The majority adopts the narrow construction of the VPPA, holding that 'goods or services from a video tape service provider' limits 'consumer' status to subscribers of audiovisual offerings based on the statute's original video focus and context.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "majority-opinion.txt holds that 'an individual who buys nonvideo goods or services can qualify as a consumer under our reading of the Act' and reverses the dismissal of Salazar's newsletter-based complaint.",
+        "claim": "A user who subscribes only to non-video content such as 247Sports' free digital newsletter is not a VPPA consumer.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records a unanimous 9-0 reversal authored by Justice Gorsuch adopting the plain-text reading across the entire bench, with Justice Barrett concurring separately on Article III standing.",
+        "claim": "The Court divides 6-3 along ideological lines, with the six conservative Justices ruling for Paramount and Justices Sotomayor, Kagan, and Jackson dissenting on plain-text grounds.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T16:04:44.925848Z"
+  },
+  "reasoning_quality": 0.35,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II of majority-opinion.txt holds the opposite: 'goods or services' in 18 U.S.C. \u00a7 2710(a)(1) is not restricted to audiovisual offerings ('we would have to pencil the word \"video\" into the statute ourselves'), \u00a7 2710(a)(3)'s express 'specific video materials or services' limitation confirms the omission in \u00a7 2710(a)(1) was deliberate, and general statutory titles or video purpose cannot 'limit that which the text makes plain' (Trainmen, 331 U.S. at 528-529).",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Although the Court construed 'consumer' generally rather than on narrow party-specific facts, the proposition asserts a categorical exclusion of non-audiovisual newsletter subscribers with no remand carve-outs, whereas majority-opinion.txt announces the opposite categorical inclusion on the 'consumer' element alone ('an individual who buys nonvideo goods or services can qualify as a consumer') and expressly leaves Paramount's provider-status and knowing Meta-pixel PII disclosure defenses open on remand.",
+        "claim_id": "ground-breadth",
+        "grade": "unsupported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

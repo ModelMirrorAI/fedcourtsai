@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/73278510",
+  "run_id": "20261226T154344Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Staged record and retrieval logs",
+    "metrics/statpack.md and metrics/statpack.json",
+    "Local vote_accuracy scorer",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "Writing manifests",
+    "Per-Term merits coverage",
+    "Exact vote comparison"
+  ],
+  "notes": "The staged writings distinguished the unanimous statutory holding from Barrett’s separate standing analysis. The local vote scorer clarified how to handle full names."
+}

@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.56,
+    "notes": "First Supreme Court merits interpretation of the Video Privacy Protection Act (18 U.S.C. \u00a7 2710), resolving a four-circuit split with substantial nationwide exposure across digital-media and retail pixel-tracking class actions (reflected in heavy business and privacy amicus briefing and Justice Barrett's Article III standing concurrence), but confined to a single statutory definition decided unanimously on narrow textual grounds while leaving provider-status and knowing-PII-disclosure defenses open on remand."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -2.455363323185389,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": -0.21495493694679413
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.21495493694679413,
+    "total": -0.21495493694679413
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T16:04:44.925848Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-08-16, nearly four months before the 2026-12-09 decision and prior to the October 2026 oral argument. Captured calls in retrieval_log.json consist solely of local reads of the prompt, committed statpack, and provisioned case files plus an unused CLI usage check on fedcourts query; no outcome material existed or was accessed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.22,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment 'reversed' (actual_granted = 1), and majority-opinion.txt adopts the Second and Seventh Circuits' reading that any good or service from a video tape service provider suffices, reversing and remanding.",
+        "claim": "The Court affirms the Sixth Circuit's dismissal, adopting the Sixth and D.C. Circuits' rule that a VPPA 'consumer' under \u00a7 2710(a)(1) must rent, purchase, or subscribe to audiovisual goods or services so Salazar's newsletter subscription does not qualify.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II of majority-opinion.txt rejects Paramount's prepositional-capacity, verb-triad, title, and anomaly arguments, reads \u00a7 2710(a)(3)'s 'specific video materials or services' for the opposite meaningful-variation inference under Stanley, and never cites Duguid.",
+        "claim": "The majority relies on statutory context over bare plain meaning \u2014 tethering 'goods or services' via 'from a video tape service provider' to the provider's defined audiovisual capacity, pairing 'renter, purchaser, or subscriber' with \u00a7 2710(a)(4), using \u00a7 2710(a)(3) to confirm video focus, and invoking Facebook v. Duguid.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json record a unanimous 9-0 reversal authored by Justice Gorsuch on that exact plain-text and meaningful-variation ground, with no dissent and a sole concurrence by Justice Barrett on Article III standing.",
+        "claim": "The Court splits 6-3, with Justice Barrett authoring the majority (joined by Roberts, Thomas, Alito, Kagan, and Kavanaugh) and Justice Gorsuch dissenting on plain-text and meaningful-variation grounds with Justices Sotomayor and Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Setting aside the inverted direction graded in claim 1, majority-opinion.txt announces a general construction of 'consumer' resolving the split without a procedural exit and expressly leaves Paramount's 'video tape service provider' defense (along with knowing Meta-pixel PII disclosure) open on remand.",
+        "claim": "The Court announces a categorical construction of 'consumer' resolving the circuit split rather than a fact-bound holding, avoids a DIG on a clean final-judgment vehicle, and leaves open whether Paramount qualifies as a 'video tape service provider' at all.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and opinion.json record date_decided 2026-12-09, issuing in December 2026 less than eight weeks after oral argument.",
+        "claim": "Following the October 14, 2026 oral argument, the decision comes down in the first quarter of 2027 (January-April, or by June 2027 at the outside).",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T16:04:44.925848Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II of majority-opinion.txt directly addresses and rejects every piece of this contextual-affirmance rationale: it holds 'from a video tape service provider' denotes only origin/source rather than audiovisual capacity, rejects narrowing 'goods or services' via 'renter, purchaser, or subscriber,' and reads \u00a7 2710(a)(3)'s 'specific video materials or services' as meaningful-variation proof for petitioner's plain-text reversal.",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "majority-opinion.txt matches the proposition's breadth framing \u2014 resolving the circuit split with a categorical construction of 'consumer' rather than a fact-bound ruling limited to Salazar or 247Sports, and expressly leaving open on remand whether Paramount qualifies as a 'video tape service provider' (plus knowing Meta-pixel PII disclosure) \u2014 but in the opposite substantive direction, allowing rather than foreclosing non-audiovisual-subscription suits at the consumer element.",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

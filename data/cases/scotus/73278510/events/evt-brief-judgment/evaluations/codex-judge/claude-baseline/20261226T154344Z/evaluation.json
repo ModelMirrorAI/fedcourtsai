@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.61,
+    "notes": "The decision resolves a four-circuit split and opens a route to VPPA suits by people who buy or subscribe to nonvideo offerings. The Meta pixel allegations and $2,500 liquidated damages make that consequential for publishers and their customers. The Court leaves provider status and knowing disclosure open, limiting what this resolves about online tracking."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -2.455363323185389,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": -0.21495493694679413
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.21495493694679413,
+    "total": -0.21495493694679413
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:49:12.182426Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The August 16 forward log shows captured searches concerning Ninth Circuit VPPA law and the separate NBA petition, No. 24-994. The reference to a disposition concerns that petition. The rationale treats this grant as known and October argument as forthcoming. Neither the log nor the prose shows the December 9 judgment in No. 25-459 reaching the forecast. I found no indication of leakage.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.13,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Part II adopts the broader side of the split and the judgment reverses and remands.",
+        "claim": "The Court will affirm on the Sixth and D.C. Circuits\u2019 audiovisual-only reading.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court reverses for a legal error about the scope of goods or services, without relying on how Salazar used the newsletter.",
+        "claim": "If the judgment is disturbed, the Court will most likely reverse outright on the unqualified reading rather than order a pleading-specific vacatur.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Gorsuch wrote for a unanimous Court. Barrett alone wrote separately on Article III standing.",
+        "claim": "Kagan or Barrett will write for a 6\u20133 majority, with a plain-meaning dissent by Gorsuch or Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II relies on meaningful variation and explains why Congress could rationally protect a candy buyer\u2019s request for a movie.",
+        "claim": "The statutory definitions, consent provisions and damages consequences will persuade the majority to require a video transaction.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The final paragraph specifically identifies the short-clip and Meta pixel defenses as potentially available on remand.",
+        "claim": "The Court will leave provider status and the disputed disclosure of personally identifiable information open.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:49:12.182426Z"
+  },
+  "reasoning_quality": 0.61,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II adopts ordinary meaning and draws the opposite inference from \u00a72710(a)(3). Congress narrowed the information definition expressly. The Court explains that a transaction of some kind can offer an occasion for consent without requiring an audiovisual purchase.",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Part II sets a categorical rule extending beyond Salazar, and the conclusion leaves provider status and knowing disclosure open. But the rule includes nonvideo purchases, defeating the forecast\u2019s nationwide bar to those theories. The Court sends the case back.",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

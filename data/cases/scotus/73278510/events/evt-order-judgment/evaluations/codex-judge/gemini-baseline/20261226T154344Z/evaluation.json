@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "The ruling settles a four-circuit split affecting online publishers and consumers nationwide. A nonvideo purchase or subscription can open the door to a viewing-privacy suit with $2,500 in liquidated damages per violation. The unresolved status of short-clip websites and the proof needed for pixel disclosures limit its immediate reach. The majority gives no new rule on standing."
+  },
+  "brier_score": 0.42250000000000004,
+  "brier_skill_score": -3.8260859637878566,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.35,
+        "score": -0.3349549369467941
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.3349549369467941,
+    "total": -0.3349549369467941
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:53:47.022806Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All August 16 results are marked unobserved, including the web search for \u201cSalazar v. Paramount\u201d Supreme Court VPPA. The query and prose concern the lower judgment and split. The search results themselves are unknown. The docket confirms that argument took place October 14 and judgment followed December 9.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 9 judgment reverses and remands.",
+        "claim": "The Court will affirm the Sixth Circuit's dismissal.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II rejects an audiovisual condition on the goods or services to which a consumer subscribes.",
+        "claim": "The Court will exclude newsletter-only subscribers because a consumer must subscribe to an audiovisual offering.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II explains how buying candy can establish consumer status while only the request for a specific video generates protected information in its example.",
+        "claim": "The majority will reject the broader reading as extending liability beyond the statute's video focus.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "All nine joined Gorsuch's reading of the text. Barrett wrote the only concurrence and there was no dissent.",
+        "claim": "Sotomayor, Kagan and Jackson will dissent on plain-text grounds from a 6\u20133 defense victory.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:53:47.022806Z"
+  },
+  "reasoning_quality": 0.36,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II, lines 156\u2013188 and 265\u2013276, treats the express video modifier in \u00a72710(a)(3) as evidence against implying it in \u00a72710(a)(1). The Act's title cannot narrow plain language.",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Lines 249\u2013264 apply the unqualified phrase to subscribers generally, and lines 288\u2013319 explain how a nonvideo transaction suffices. The forecast's categorical exclusion of people subscribing only to nonvideo services reverses the boundary the Court drew.",
+        "claim_id": "ground-breadth",
+        "grade": "unsupported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": null
+}

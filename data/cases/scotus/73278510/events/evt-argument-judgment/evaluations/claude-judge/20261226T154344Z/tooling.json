@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261226T154344Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "shell",
+    "file-read",
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "The staged majority opinion and writings made the semantic claims and the forecast documents gradeable directly.",
+    "statpack-at confirmed two candidates' base-rate counts exactly against the build in force when they ran; the committed pack had since been refreshed."
+  ],
+  "gaps": [
+    "statpack-at was run for one alias only; a per-run (not per-alias) form would make clear that one build serves every candidate from the same run."
+  ],
+  "notes": "No flags raised. One candidate's disclosed web search does not appear in its captured log rows; graded on the disclosure."
+}

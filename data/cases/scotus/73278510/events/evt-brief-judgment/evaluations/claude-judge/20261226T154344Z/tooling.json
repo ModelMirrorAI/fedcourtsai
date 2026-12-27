@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261226T154344Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "shell",
+    "file-read",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "Staged majority opinion and separate writings under record/opinion/ with writings.json made both the semantic grades and the forecast-document check direct.",
+    "The retrieval log's result_capture marker."
+  ],
+  "gaps": [
+    "The prompt does not say whether the cell-level vote_accuracy should read Justice names through normalize_justice_name as the leaderboard's bench figure does."
+  ],
+  "notes": "All three candidates were forward cells predating the judgment by about four months; leakage grading was straightforward."
+}

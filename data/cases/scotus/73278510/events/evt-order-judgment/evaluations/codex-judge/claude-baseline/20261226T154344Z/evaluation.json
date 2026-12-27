@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "The ruling settles a four-circuit split affecting online publishers and consumers nationwide. A nonvideo purchase or subscription can open the door to a viewing-privacy suit with $2,500 in liquidated damages per violation. The unresolved status of short-clip websites and the proof needed for pixel disclosures limit its immediate reach. The majority gives no new rule on standing."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -2.455363323185389,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": -0.21495493694679413
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.21495493694679413,
+    "total": -0.21495493694679413
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:53:47.022806Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The August 16 log shows staged filings, docket and statpack reads, a topical VPPA corpus query and a help call. The retrieval note reports a usage error. The rationale describes October argument as prospective and identifies only cert-stage background knowledge. The docket confirms argument on October 14 and resolution on December 9.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.14,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The Court reversed and remanded because the Sixth Circuit imposed a video condition absent from \u00a72710(a)(1).",
+        "claim": "The Court will affirm and categorically foreclose claims based on subscriptions to nonvideo offerings.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The writing manifest shows Gorsuch for the Court and Barrett concurring on standing. All nine joined the judgment.",
+        "claim": "Barrett will write for six and Gorsuch will dissent with Sotomayor and Jackson on the unmodified text.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II reads \u201cfrom\u201d as identifying source, observes that people subscribe to many things and draws the opposite inference from \u00a72710(a)(3).",
+        "claim": "The provider phrase, parallel transaction terms and video-specific information definition will confine covered transactions to audiovisual offerings.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The final paragraph says the short-clip provider defense may remain available on remand.",
+        "claim": "The Court will leave Paramount's own status as a video tape service provider open.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Gorsuch wrote the unanimous opinion grounding reversal in ordinary meaning and the adjacent statutory definitions.",
+        "claim": "If Salazar wins, a cross-ideological textual coalition led by Gorsuch or Kagan will likely produce the reversal.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:53:47.022806Z"
+  },
+  "reasoning_quality": 0.7,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II, lines 171\u2013188 and 220\u2013264, treats \u201cfrom\u201d as identifying source and rejects a unique association between the transaction terms and video. The express video limit in the information definition confirms the breadth of the consumer definition.",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Lines 249\u2013264 and 288\u2013319 announce a general rule extending beyond this newsletter. Lines 361\u2013379 expressly leave provider status open. Those limits on what the Court decided were forecast correctly, but the rule allows nonvideo transactions to qualify, defeating the predicted nationwide foreclosure.",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

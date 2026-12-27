@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261226T154344Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths"
+  ],
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "helpful": [
+    "fedcourts statpack-at rebuilt the exact prediction-time statpack (ab6fb84c09a6, 359/515 = 69.7%), confirming all three candidates' base-rate arithmetic despite post-prediction statpack growth (376/534 = 70.4%).",
+    "Staged record/opinion/majority-opinion.txt and record/opinion/writings/ provided complete texts of both Justice Gorsuch's opinion of the Court and Justice Barrett's concurrence for semantic-v1 and predicted_reasoning_quality grading."
+  ],
+  "gaps": [],
+  "notes": "No external MCP or web queries were needed because the staged record carried the full majority opinion, concurrence, docket snapshot, and prediction-time statpack."
+}

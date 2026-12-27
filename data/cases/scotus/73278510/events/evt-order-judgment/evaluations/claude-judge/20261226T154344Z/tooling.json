@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261226T154344Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "file reads",
+    "shell",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "Staged majority opinion and writings.json made the semantic and forecast-document grades checkable against the Court's text",
+    "result_capture markers in the blinded retrieval logs"
+  ],
+  "gaps": [
+    "Candidates spell Justice names three different ways; a staged normalized vote table would remove hand matching for vote_accuracy",
+    "Literal majority/dissent label matching credits a predictor whose 'majority' was for the opposite judgment; a with-judgment axis would be clearer"
+  ],
+  "notes": "Candidates' quoted baseline (359/515) differs from the committed pack because of a later refresh; statpack-at was not needed since no base-rate figure was marked wrong."
+}

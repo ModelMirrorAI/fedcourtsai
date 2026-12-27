@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.56,
+    "notes": "First Supreme Court merits interpretation of the Video Privacy Protection Act (18 U.S.C. \u00a7 2710), resolving a four-circuit split with substantial nationwide exposure across digital-media and retail pixel-tracking class actions (reflected in heavy business and privacy amicus briefing and Justice Barrett's Article III standing concurrence), but confined to a single statutory definition decided unanimously on narrow textual grounds while leaving provider-status and knowing-PII-disclosure defenses open on remand."
+  },
+  "brier_score": 0.11559999999999998,
+  "brier_skill_score": -0.32046281044704394,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.66,
+        "score": -0.02805493694679405
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.02805493694679405,
+    "total": -0.02805493694679405
+  },
+  "correct": 1,
+  "created_at": "2026-12-26T16:04:44.925848Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-08-16, nearly four months before the 2026-12-09 decision and prior to the October 2026 oral argument. Captured calls in retrieval_log.json inspect only local prompt, statpack, and provisioned case files plus one CourtListener MCP search for the Sixth Circuit opinion below (which returned HTTP 429); no outcome material existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment 'reversed' on an argued-signed 9-0 decision, and majority-opinion.txt concludes by reversing the Sixth Circuit's judgment and remanding for further proceedings.",
+        "claim": "The Court reverses the Sixth Circuit and remands rather than taking a procedural exit such as a DIG or equally divided affirmance.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Part II of majority-opinion.txt gives 'goods or services' its broad ordinary meaning, invokes \u00a7 2710(a)(3)'s 'specific video materials or services' under Stanley v. City of Sanford to show Congress knew how to limit to video offerings, and holds 'from' denotes origin or source rather than nature.",
+        "claim": "The majority holds on textual and meaningful-variation grounds that unmodified 'goods or services' in \u00a7 2710(a)(1) contrasts with 'specific video materials or services' in \u00a7 2710(a)(3), and that 'from a video tape service provider' identifies the offering's source rather than limiting it to audiovisual material.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "majority-opinion.txt explains that \u00a7 2710(a)(3)'s PII limit restricts actionable disclosures to video requests and states 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer,' expressly leaving Paramount's provider-status and knowing Meta-pixel PII disclosure defenses for remand.",
+        "claim": "The majority confines its holding to 'consumer' status \u2014 noting VPPA liability still requires a covered provider, a qualifying relationship, knowing disclosure, and video-tied PII \u2014 and leaves Paramount's preserved Meta Pixel defenses for remand.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json record a unanimous 9-0 decision authored by Justice Gorsuch with no dissent and a sole concurrence by Justice Barrett addressing Article III standing.",
+        "claim": "The decision splits 6-3, with Justice Barrett writing for Thomas, Sotomayor, Kagan, Gorsuch, and Jackson, and Justice Kavanaugh dissenting with Chief Justice Roberts and Justice Alito on whole-statute video-context grounds.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and opinion.json record date_decided 2026-12-09, in the first half of OT2026 less than two months after the October 14, 2026 argument.",
+        "claim": "The decision issues in the second half of the Term following the October 2026 oral argument.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T16:04:44.925848Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II of Justice Gorsuch's majority opinion holds that unmodified 'goods or services' in 18 U.S.C. \u00a7 2710(a)(1) encompasses 'a broad range of economic offerings' without an audiovisual limit ('we would have to pencil the word \"video\" into the statute ourselves'), holds that 'from a video tape service provider' specifies only the source, and relies on \u00a7 2710(a)(3)'s express limitation to 'specific video materials or services' to confirm Congress omitted a video restriction from the consumer definition.",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Part II announces a general statutory rule across the VPPA that renting, purchasing, or subscribing to any video or nonvideo good or service from a covered provider satisfies 'consumer' status, while the closing paragraph expressly cabins the decision to that element ('All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer under the Act') and leaves Paramount's preserved 'video tape service provider' and knowing Meta-pixel PII disclosure defenses available on remand.",
+        "claim_id": "ground-breadth",
+        "grade": "supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

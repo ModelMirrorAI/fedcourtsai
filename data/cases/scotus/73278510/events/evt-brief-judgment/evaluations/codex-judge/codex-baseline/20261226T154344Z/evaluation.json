@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.61,
+    "notes": "The decision resolves a four-circuit split and opens a route to VPPA suits by people who buy or subscribe to nonvideo offerings. The Meta pixel allegations and $2,500 liquidated damages make that consequential for publishers and their customers. The Court leaves provider status and knowing disclosure open, limiting what this resolves about online tracking."
+  },
+  "brier_score": 0.3364000000000001,
+  "brier_skill_score": -2.8425924691555866,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.42,
+        "score": -0.24885493694679417
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.24885493694679417,
+    "total": -0.24885493694679417
+  },
+  "correct": 0,
+  "created_at": "2026-12-26T15:49:12.182426Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The August 16 forward run preceded October argument and the December 9 decision. The 12 captured calls show review of the draft, docket and statistical inputs. The retrieval note reports rate-limited searches for circuit precedents that do not appear in those calls. Neither the visible queries nor the analysis shows access to this Court\u2019s disposition. I found no indication of leakage.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.1,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The final paragraph reverses and remands.",
+        "claim": "The Court will affirm the Sixth Circuit.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II treats \u201cfrom\u201d as identifying the source and rejects the proposed restriction on what one can rent, purchase or subscribe to.",
+        "claim": "The majority will treat the consumer and provider terms as opposite sides of one required audiovisual transaction.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The closing paragraph preserves potential provider and knowing-disclosure defenses on remand.",
+        "claim": "The Court will leave the other elements of Paramount\u2019s liability open.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "All nine joined Gorsuch, who made the modifier comparison in Part II. Barrett\u2019s sole separate opinion discusses standing.",
+        "claim": "Sotomayor, Kagan and Barrett will dissent in a 6\u20133 decision, arguing that Congress limited the information definition alone to video.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+    "label": "proc-v31",
+    "pipeline_sha": "bab6c9fd1ec650a21a967eb80a2dddaae455405d",
+    "stamped_at": "2026-12-26T15:49:12.182426Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261226T154344Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Part II says Paramount\u2019s reading would require the Court to \u201cpencil the word \u2018video\u2019 into the statute ourselves.\u201d Renting, purchasing and subscribing apply to many things. The video modifier in \u00a72710(a)(3) reinforces its omission from (a)(1).",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "Part II supplies a rule beyond this newsletter and the closing paragraph reserves other defenses. The predicted exclusion runs backward. Even a candy buyer can qualify as a consumer, while the statute separately limits which disclosures it protects.",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": null
+}
