@@ -57,6 +57,14 @@ updates:
       python:
         patterns:
           - "*"
+        # The web search sidecar's server library is the `websearch` manifest
+        # entry's `package`, an input of every SCOTUS process digest, so a
+        # bump is a registration under a new process label rather than a lock
+        # refresh (docs/process-version.md). Kept out of the group, it arrives
+        # as a pull request of its own: the rest of the group stays mergeable
+        # on green, and that one waits for the label that carries it.
+        exclude-patterns:
+          - "fastmcp"
 
   # Dev container Features, resolved into .devcontainer/devcontainer-lock.json so
   # a rebuild's inputs are a tracked diff. This ecosystem covers Features only —

@@ -400,3 +400,21 @@ def test_the_locked_server_library_is_the_one_the_manifest_records() -> None:
         ours.command,
         ours.tools,
     )
+
+
+def test_dependabot_proposes_the_server_library_apart_from_the_python_group() -> None:
+    """The pinned library is a process-digest input, so its bump is a
+    registration: grouped with the lock-only updates it turns the whole group's
+    pull request red on the pin test above, and the other updates wait with it."""
+    import tomllib  # noqa: PLC0415
+
+    import yaml  # noqa: PLC0415
+
+    pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+    (pin,) = pyproject["dependency-groups"][WEB_SEARCH_DEPENDENCY_GROUP]
+    name = pin.split("==")[0]
+    config = yaml.safe_load(Path(".github/dependabot.yml").read_text(encoding="utf-8"))
+    (entry,) = [e for e in config["updates"] if e["package-ecosystem"] == "uv"]
+    assert name in entry["groups"]["python"]["exclude-patterns"]
+    ignored = [i["dependency-name"] for i in entry.get("ignore", [])]
+    assert name not in ignored, "an ignored library's releases are never proposed at all"
