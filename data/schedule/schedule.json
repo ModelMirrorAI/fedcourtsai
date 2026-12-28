@@ -4238,9 +4238,9 @@
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
-        "set_for": "2027-01-21",
+        "set_for": "2027-02-22",
         "stale_reason": null,
-        "upcoming": "2027-01-21"
+        "upcoming": "2027-02-22"
       },
       "stale_reason": null
     },
@@ -4327,9 +4327,9 @@
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
-        "set_for": "2027-01-04",
+        "set_for": "2027-01-07",
         "stale_reason": null,
-        "upcoming": "2027-01-04"
+        "upcoming": "2027-01-07"
       },
       "stale_reason": null
     },
