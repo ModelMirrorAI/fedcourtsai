@@ -536,7 +536,11 @@ enforces "judgment set ⇒ votes non-empty" on the artifact, and the `validate`
 gate enforces "merits-stage event ⇒ the scored prediction carries a judgment"
 from the committed `event.yaml`, the two halves meeting because a prediction
 does not carry its event's stage. Per cell, `vote_accuracy` is the
-descriptive figure: the fraction matched over the Justices both lists name.
+descriptive figure: the fraction matched over the Justices both lists name,
+each of them once and each name read to its roster surname, so a full or
+lower-case spelling names the same Justice; a Justice the prediction names
+twice with different votes is a miss, and a name no roster surname can be read
+from is outside the intersection unless both lists spell it identically.
 The published figure is the merits block's `mean_vote_accuracy`, which
 averages a recomputation over the whole sitting bench instead (below); the
 block enters no other aggregate and no ranked total anywhere. The merits outcome

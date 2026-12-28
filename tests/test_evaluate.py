@@ -1201,6 +1201,64 @@ def test_vote_accuracy_scores_only_a_complete_vote_record() -> None:
     assert vote_accuracy(prediction, outcome.model_copy(update={"vote_provenance": None})) is None
 
 
+def test_vote_accuracy_reads_a_predicted_name_however_it_is_spelled() -> None:
+    """A full or lower-case name is the Justice the outcome spells by surname.
+
+    The field is written by the judges matching this function, so a literal
+    comparison would leave it null wherever a predictor spells its vote block
+    differently from the outcome, and judge-dependent wherever a judge resolved
+    the names anyway. Compare the strings literally in
+    `pipeline.evaluate.vote_accuracy` and the first two assertions read None.
+    """
+    prediction, outcome = _voting_pair(moments_for(Stage.merits)[0].event_id)
+    full = [
+        JusticeVote(justice=name, vote=VoteValue.majority)
+        for name in (
+            "John G. Roberts, Jr.",
+            "Justice Thomas",
+            "Samuel A. Alito, Jr.",
+            "Sonia Sotomayor",
+            "Elena Kagan",
+            "Neil M. Gorsuch",
+        )
+    ]
+    assert vote_accuracy(prediction.model_copy(update={"votes": full}), outcome) == 1.0
+    lower = [v.model_copy(update={"justice": v.justice.lower()}) for v in _VOTES]
+    assert vote_accuracy(prediction.model_copy(update={"votes": lower}), outcome) == 1.0
+    wrong = [
+        JusticeVote(justice="elena kagan", vote=VoteValue.dissent),
+        JusticeVote(justice="Clarence Thomas", vote=VoteValue.majority),
+    ]
+    assert vote_accuracy(prediction.model_copy(update={"votes": wrong}), outcome) == 0.5
+    spelled = outcome.model_copy(
+        update={"votes": [v.model_copy(update={"justice": v.justice.upper()}) for v in _VOTES]}
+    )
+    assert vote_accuracy(prediction, spelled) == 1.0
+
+
+def test_vote_accuracy_counts_each_justice_once_and_no_unreadable_name() -> None:
+    """The denominator is the Justices both lists name, each of them once.
+
+    A name no roster surname can be read from stands as written, so it is
+    outside the intersection unless the outcome spells it the same way, never
+    a miss; a Justice called twice the same way is one call, and called both
+    ways has no single call and misses.
+    """
+    prediction, outcome = _voting_pair(moments_for(Stage.merits)[0].event_id)
+    votes = [
+        JusticeVote(justice="Kagan", vote=VoteValue.majority),
+        JusticeVote(justice="Justice Kagan", vote=VoteValue.majority),
+        JusticeVote(justice="Thomas", vote=VoteValue.majority),
+        JusticeVote(justice="Clarence Thomas", vote=VoteValue.dissent),
+        JusticeVote(justice="the Chief", vote=VoteValue.majority),
+    ]
+    assert vote_accuracy(prediction.model_copy(update={"votes": votes}), outcome) == 0.5
+    unreadable = [JusticeVote(justice="the Chief", vote=VoteValue.majority)]
+    assert vote_accuracy(prediction.model_copy(update={"votes": unreadable}), outcome) is None
+    as_written = outcome.model_copy(update={"votes": unreadable})
+    assert vote_accuracy(prediction.model_copy(update={"votes": unreadable}), as_written) == 1.0
+
+
 def test_vote_accuracy_is_not_scored_at_the_interim_stage() -> None:
     """Declared, and still unscored — for a plainer reason than the cert rule.
 

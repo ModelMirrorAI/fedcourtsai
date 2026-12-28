@@ -402,7 +402,7 @@ def bench_vote_accuracy(prediction: Prediction, outcome: Outcome) -> float | Non
 
 
 def vote_accuracy(prediction: Prediction, outcome: Outcome) -> float | None:
-    """Fraction of predicted votes that matched, over the Justices both name.
+    """Fraction of the Justices both lists name whose vote the prediction called.
 
     ``None`` on every event the moments table does not declare a **merits**
     moment — :func:`fedcourtsai.pipeline.moments.scores_votes` is the gate, and
@@ -421,7 +421,15 @@ def vote_accuracy(prediction: Prediction, outcome: Outcome) -> float | None:
     nothing about how much of the bench it holds. Either is null here.
 
     Where both gates open, scoring is over the Justices both lists name, as the
-    evaluate prompt defines the field. That leaves the denominator partly the
+    evaluate prompt defines the field. A name on either list is read through
+    :func:`fedcourtsai.pipeline.justices.normalize_justice_name`, as
+    :func:`bench_vote_accuracy` reads a predicted one, so "Samuel A. Alito,
+    Jr.", "alito" and "Alito" all name one Justice; a name no single roster
+    surname can be read from stands as written, so it names a Justice only
+    where both lists spell it identically, and otherwise is outside the
+    intersection rather than a miss. Each Justice counts once: one the
+    prediction names twice with different votes has no single call and is a
+    miss. Scoring over the intersection leaves the denominator partly the
     predictor's choice, which is why the leaderboard does not average this
     field: it recomputes :func:`bench_vote_accuracy`, whose denominator is the
     participating bench.
@@ -432,9 +440,13 @@ def vote_accuracy(prediction: Prediction, outcome: Outcome) -> float | None:
         return None
     if not prediction.votes or not outcome.votes:
         return None
-    actual = {v.justice: v.vote for v in outcome.votes}
-    scored = [v for v in prediction.votes if v.justice in actual]
-    if not scored:
+    actual = {normalize_justice_name(v.justice) or v.justice: v.vote for v in outcome.votes}
+    calls: dict[str, VoteValue | None] = {}
+    for vote in prediction.votes:
+        name = normalize_justice_name(vote.justice) or vote.justice
+        if name in actual:
+            calls[name] = vote.vote if calls.get(name, vote.vote) == vote.vote else None
+    if not calls:
         return None
-    hits = sum(1 for v in scored if actual[v.justice] == v.vote)
-    return hits / len(scored)
+    hits = sum(1 for justice, call in calls.items() if actual[justice] == call)
+    return hits / len(calls)
