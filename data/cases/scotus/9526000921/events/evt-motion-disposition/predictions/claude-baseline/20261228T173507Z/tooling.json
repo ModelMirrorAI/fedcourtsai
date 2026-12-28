@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9526000921",
+  "run_id": "20261228T173507Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "courtlistener search", "websearch web_search"],
+  "helpful": ["statpack applicant-class table", "provisioned application text"],
+  "gaps": ["the application's appendix (decision below) was not staged", "corpus query cannot filter applications by ask or applicant class, so granted rows are mostly extensions"],
+  "notes": "The CourtListener search court field takes one id; a space-separated pair returns a very large validation error."
+}

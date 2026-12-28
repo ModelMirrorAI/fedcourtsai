@@ -1,0 +1,13 @@
+case_id: scotus/9526000921
+decision_target: disposition
+description: null
+docket_entry_id: null
+event_id: evt-motion-disposition
+kind: motion
+moment: arrival
+opened_at: '2026-12-28'
+resolved: false
+schema_version: '1.0'
+stage: interim
+title: Department of Housing and Urban Development, et al. v. National Alliance to
+  End Homelessness, et al.
