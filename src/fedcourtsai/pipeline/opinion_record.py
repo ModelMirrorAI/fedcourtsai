@@ -54,7 +54,8 @@ sentence to the next opinion's header or the end of the document:
   digit); ellipsis dots and stray punctuation are not words;
 - **reference marks**: a footnote's own number at the head of the note is not
   a word, whether the text layer sets it off from the note's first word or
-  runs it into it (``2Although``), nor is a reference mark the text layer separates from its word
+  runs it into a word, an opening quote or a bracket (``2Although``), nor is
+  a reference mark the text layer separates from its word
   (``… 75. 1 Smith``) where it is the next expected number after punctuation;
   a mark printed against its word ("realms.2") adds nothing either way.
 
@@ -159,10 +160,11 @@ WORD_RULE: Final = "scotus-opinion-words"
 #: plain-mode text layer that splits fewer words at kerning and sets fewer
 #: stray spaces before punctuation; each split piece counts as a word, so the
 #: same print counts up to about 2% fewer words than under version 1. Version 3
-#: reads a note's number as its mark where the text layer runs it into the
-#: note's first word, as the layout-mode layer it assumes does for most notes,
-#: so a note's mark never counts whichever way the layer sets it; an opinion
-#: counts at most a few words fewer than under version 2.
+#: assumes the slip opinion's layout-mode layer as the locked extractor sets
+#: it, which runs most notes' numbers into the note's first word, and reads a
+#: number fused to a word, an opening quote or a bracket as the note's mark.
+#: The notes after it are then numbered as expected and lose their marks too,
+#: so a slip opinion counts a few words fewer than under version 2.
 WORD_RULE_VERSION: Final = 3
 #: The text rule's name, stamped on every stored document's writings: each
 #: writing's body lines and footnote lines as the splitter cut them, each line's
@@ -171,9 +173,10 @@ TEXT_RULE: Final = "scotus-opinion-text"
 #: Bump whenever the same document could yield other text (stored objects keep theirs),
 #: an extractor upgrade that changes the text layer included. Version 2 is cut
 #: from the same plain-mode text layer as version 2 of the word rule. Version 3
-#: is cut from the layout-mode layer version 3 of the word rule assumes, which
-#: sets a slip opinion's nested quotation marks without the space between them,
-#: and drops a note's mark where that layer runs it into the note's first word.
+#: is cut from the slip opinion's layout-mode layer as version 3 of the word
+#: rule assumes it, which sets more nested quotation marks without the space
+#: between them, and drops a note's mark where it is run into the note's first
+#: word.
 TEXT_RULE_VERSION: Final = 3
 #: The opinion-header reader's stamp, on a per curiam's writings.
 HEADER_READER: Final = "scotus-opinion-headers"
@@ -404,10 +407,16 @@ def _text_lines(lines: Iterable[str]) -> str:
 _FRONT_NOTE_RE = re.compile(r"\bamic(?:us|i)\b|\btogether\s+with\b", re.I)
 _SYMBOL_MARK_RE = re.compile(r"^\s*([*†‡]+)\s*(?=\S)")
 # A numbered note's mark, set off from the note's first word or, where the text
-# layer closes the superscript up to it, run into it (``2Although``): the fused
-# form is read only before a capital or an opening quote or bracket, so an
-# ordinal or a citation's lowercase suffix (``2d``, ``4th``) is never a mark.
-_NUMBER_MARK_RE = re.compile(r"^\s*(\d{1,3})(?:\s+(?=\S)|(?=[A-Z\u201c\u2018\[]))")
+# layer closes the superscript up to it, run into it (``2Although``). The fused
+# form is read only before an opening quote or bracket or a capital, so an
+# ordinal or a citation's lowercase suffix (``2d``, ``4th``) is never a mark,
+# and not before a lone capital an initial follows, which is a treatise's
+# volume letter (``2A N. Singer``) on a continuation line. A note may open on
+# an author's initial (``7E. Espey``), so a capital before a period is read. A
+# mark fused to anything else (``§``, a parenthesis, a digit) stays in the
+# note's text, and the notes after it on that opinion keep their numbers too,
+# since each is read only as the next expected number.
+_NUMBER_MARK_RE = re.compile(r"^\s*(\d{1,3})(?:\s+(?=\S)|(?=[\u201c\u2018\[]|[A-Z](?!\s+[A-Z]\.)))")
 
 
 @dataclass

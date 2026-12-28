@@ -29914,3 +29914,50 @@ freeze commit is recorded here.
   event has resolved since the instant. When one does, a `proc-v30`
   window's graded figure
   spans at least two digests of each judge and says so.
+- **The Court's writing is cut under text rule 3 from the carrying
+  promotion; recorded 2026-12-28.** A change to **the bytes of what a judge
+  grades a semantic claim against**, under unchanged digests. It is recorded
+  ahead of the promotion that carries it.
+
+  **What moves.** The 2026-12-24 entry names the rule that cuts the Court's
+  own writing as `scotus-opinion-text/2`. The extractor the lock pins moves
+  from pypdf 7.3.1 to 7.4.2, whose layout-mode text of a slip opinion runs
+  more footnote numbers into the note's first word and sets more nested
+  quotation marks without the space between them. The footnote reader now
+  takes a number run into a word, an opening quote or a bracket as the
+  note's mark, and the rule becomes `scotus-opinion-text/3`, with the word
+  rule at `scotus-opinion-words/3`. A slip opinion the record first reads
+  after the carrying promotion is cut under them: its notes lose their
+  numbers where version 2 kept most of them, some nested quotation marks
+  close up, and it counts a few words fewer. The sentences a judge reads
+  are the same.
+
+  **Measured.** On 14 slip opinions of October Terms 2023 to 2025 fetched
+  from the Court's site on 2026-12-28 (37 writings), the earlier reader
+  under pypdf 7.3.1 against this one under 7.4.2: the same writings, kinds
+  and reader problems; 14 writings count 1 to 3 words fewer, at most 0.08%
+  of a writing; 13 change body text and 18 footnote text; and a note's
+  number is read as its mark 144 times against 36. On 24 preliminary prints
+  (52 writings), which are read in plain mode, the two readings are
+  identical. Plain-mode text of 14 filings from two dockets (899 pages) and
+  of all 40 opinion documents is byte-identical between the two extractor
+  versions, so what a predict cell is provisioned does not move.
+
+  **What stays.** The record is fill-only: a stored document keeps the text
+  and the stamps it was read under. In the blob the `staging` checkout's
+  pointer names (sha256 `4f78403504c2…`, latest pull stamp 2026-12-28, not
+  re-read under `main`'s pointer), 556 documents are recorded, each with a
+  text row, 524 cut under `scotus-opinion-text/1` and 32 under
+  `scotus-opinion-text/2`, and no signed decision lacks a bench row, so no
+  stored document is owed a re-read that this reader could read differently.
+  No grading already committed moves.
+
+  **What cannot be split.** As with the source of the body, the text rule a
+  grading read is named in `opinion.json` on the runner and is not
+  committed. A census of semantic grades pools gradings read under text
+  rules 1, 2 and 3 and cannot split them by rule, and says so.
+
+  **How it is registered.** Under the rule for what the pipeline provisions
+  (`docs/process-version.md`): an evaluate cell's input whose bytes move
+  under an unchanged digest, with nothing in the committed artifact to say
+  so, is dated here. No digest moves and no label is registered.
