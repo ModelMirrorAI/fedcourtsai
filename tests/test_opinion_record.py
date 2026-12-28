@@ -323,6 +323,28 @@ def test_the_print_splits_mid_page_and_drops_the_amicus_note() -> None:
     assert all(_recounts(section) for section in sections)
 
 
+def test_a_note_s_mark_run_into_its_first_word_is_still_its_mark() -> None:
+    """The layout-mode layer closes most superscript marks up to the note's first
+    word; the mark is dropped either way, and an ordinal opening a continuation
+    line is not one."""
+    pages = [
+        _SYLLABUS,
+        _caption("Opinion of the Court", "  JUSTICE KAGAN delivered the opinion of the Court.")
+        + "\n  The question is simple.1 We answer it.2 So ordered.3\n\n——————\n"
+        + "  1A fused note.\n"
+        + "  2 A spaced note, citing 5 F.\n"
+        + "  3d 12.\n"
+        + "  3\u201cQuoted,\u201d a fused note.",
+    ]
+    sections, problems = split_slip(pages, bench=BENCH)
+    assert problems == []
+    (lead,) = sections
+    assert lead.footnotes == (
+        "A fused note.\nA spaced note, citing 5 F.\n3d 12.\n\u201cQuoted,\u201d a fused note."
+    )
+    assert lead.footnote_words == 3 + 6 + 2 + 4
+
+
 def test_footnote_1_on_an_opening_page_is_assigned_by_count() -> None:
     """Numbering restarts per opinion, so a page's 1s go to the opinions by count."""
     pages = [
@@ -567,7 +589,7 @@ def test_apply_inserts_fill_only_and_a_rerun_fetches_nothing(_corpus: Path) -> N
         ).fetchone()
         assert row["author"] == "Alito" and row["kind"] == "dissent"
         assert json.loads(row["joins"]) == [{"justice": "Thomas", "qualifier": "as to Part I"}]
-        assert row["word_rule"] == "scotus-opinion-words/2"
+        assert row["word_rule"] == "scotus-opinion-words/3"
         assert row["case_id"] == "scotus/1"
 
         fetcher.fetched.clear()
@@ -1368,7 +1390,7 @@ def test_each_read_document_s_writings_are_stored_and_pointed_at(
     done = _build(_corpus, _Fetcher([_listing("1", "25-1")]))
     assert (done.texts, done.texts_inserted) == (1, 1)
     row = _texts(_corpus)["1"]
-    assert row["text_rule"] == "scotus-opinion-text/2"
+    assert row["text_rule"] == "scotus-opinion-text/3"
     assert row["object_key"].startswith("scotus/opinions/OT2025/1-")
     body = casestore.read_pinned(_store, row["object_key"], row["digest"])
     assert body is not None and len(body) == row["bytes"]
