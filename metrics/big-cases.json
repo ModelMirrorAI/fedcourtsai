@@ -1,6 +1,6 @@
 {
   "cases": 505,
-  "cases_at_court_next_conference": 68,
+  "cases_at_court_next_conference": 69,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
@@ -47955,8 +47955,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.54,
       "score_min": 0.25,
       "score_range": 0.29,
@@ -56731,7 +56739,12 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-01-20",
+          "kind": "response_due"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.46,
       "score_min": 0.18,
