@@ -252,7 +252,7 @@ each fetching in a job that holds no credential
   applications decided without argument, which leaves the 66 the published
   end-of-Term count reports. That match is a reading of the listing, not the
   stat pack's stated definition.
-- **The word count** (rule `scotus-opinion-words`, version 2). An opinion's
+- **The word count** (rule `scotus-opinion-words`, version 3). An opinion's
   text runs from its header sentence to the next opinion's header or the end
   of the document.
   - **Footnotes are in.** Each opinion's footnotes count toward it, and the
@@ -272,7 +272,10 @@ each fetching in a job that holds no credential
     words, and "§1983" and "§ 1983" are one each, since a bare "§" holds no
     letter or digit. Ellipsis dots and stray punctuation are not words.
   - **Reference marks.** A footnote's own number at the head of the note is
-    not a word. A reference mark the text layer separates from its word
+    not a word, whether the text layer sets it off from the note's first
+    word or runs it into a word, an opening quote or a bracket
+    ("2Although"); a number run into anything else stays in the note. A
+    reference mark the text layer separates from its word
     ("… 75. 1 Smith") is dropped where it is the next expected number after
     punctuation; one printed against its word ("realms.2") adds nothing.
   - **Which opinion a footnote belongs to.** In the slip, the opinion on its
@@ -290,7 +293,7 @@ each fetching in a job that holds no credential
     kerning ("pr esent"), with footnotes below the em-dash rule; the
     preliminary print in plain mode, since its layout mode letter-spaces,
     with footnotes told from body text by their smaller type.
-- **The text** (rule `scotus-opinion-text`, version 2). Each read document's
+- **The text** (rule `scotus-opinion-text`, version 3). Each read document's
   writings are also stored as text, for grading a merits forecast against
   what the Court wrote: each writing's body from its header sentence on, and
   its footnotes, exactly the lines the word count is taken over, with each
