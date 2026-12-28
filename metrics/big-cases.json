@@ -1920,6 +1920,182 @@
       "status": "resolved"
     },
     {
+      "asking_declined": null,
+      "asking_party": "Department of Health and Human Services",
+      "caption": "Department of Health and Human Services, et al. v. Texas Medical Association, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000491",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Whether APA section 706(2) authorizes universal vacatur of agency rules governs the remedy in most administrative-law litigation nationwide; the sequel to Trump v. CASA.",
+          "big_case_score": 0.85,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261226T141616Z"
+        },
+        {
+          "big_case_rationale": "A ruling would determine when one lawsuit can invalidate a federal rule for everyone, affecting challenges across the administrative state and access to relief for people regulated indirectly.",
+          "big_case_score": 0.96,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261226T141616Z"
+        },
+        {
+          "big_case_rationale": "If decided, resolves Trump v. CASA's reserved question whether APA Section 706(2) authorizes universal vacatur of unlawful federal agency rules across all administrative-law litigation.",
+          "big_case_score": 0.92,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261226T141616Z"
+        }
+      ],
+      "docket_id": 9026000491,
+      "docket_number": "26-491",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-491.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Whether APA 706(2) authorizes universal vacatur governs the remedy in essentially every APA challenge to a federal rule; it is the question Trump v. CASA left open.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261015T142602Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261015T142602Z",
+              "confidence": 0.6,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.72,
+              "run_id": "20261015T142602Z"
+            },
+            {
+              "big_case_rationale": "The question concerns the availability and scope of universal vacatur under the APA across federal regulatory litigation, far beyond the immediate medical-payment rules. A decision could substantially alter remedies against federal agencies.",
+              "big_case_score": 0.9,
+              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261015T142602Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261015T142602Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.86,
+              "run_id": "20261015T142602Z"
+            },
+            {
+              "big_case_rationale": null,
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261015T142602Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261015T142602Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.9,
+              "run_id": "20261015T142602Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Health and Human Services, et al. v. Texas Medical Association, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Whether APA section 706(2) authorizes universal vacatur of agency rules governs the remedy in most administrative-law litigation nationwide; the sequel to Trump v. CASA.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-disposition/predictions/claude-baseline/20261226T141616Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-disposition/predictions/claude-baseline/20261226T141616Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.6,
+              "run_id": "20261226T141616Z"
+            },
+            {
+              "big_case_rationale": "A ruling would determine when one lawsuit can invalidate a federal rule for everyone, affecting challenges across the administrative state and access to relief for people regulated indirectly.",
+              "big_case_score": 0.96,
+              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-disposition/predictions/codex-baseline/20261226T141616Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-disposition/predictions/codex-baseline/20261226T141616Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.87,
+              "run_id": "20261226T141616Z"
+            },
+            {
+              "big_case_rationale": "If decided, resolves Trump v. CASA's reserved question whether APA Section 706(2) authorizes universal vacatur of unlawful federal agency rules across all administrative-law litigation.",
+              "big_case_score": 0.92,
+              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-disposition/predictions/gemini-baseline/20261226T141616Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-disposition/predictions/gemini-baseline/20261226T141616Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.75,
+              "run_id": "20261226T141616Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Health and Human Services, et al. v. Texas Medical Association, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.91,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-14",
+      "n": 3,
+      "other_party": "Texas Medical Association",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up the Department of Health and Human Services' case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "The Department of Health and Human Services' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.96,
+      "score_min": 0.85,
+      "score_range": 0.11,
+      "short_caption": "Department of Health and Human Services v. Texas Medical Association",
+      "status": "pending"
+    },
+    {
       "asking_declined": "short_form",
       "asking_party": null,
       "caption": "Markwayne Mullin, Secretary of Homeland Security, et al. v. Refugee and Immigrant Center for Education and Legal Services, et al.",
@@ -2175,132 +2351,6 @@
       "score_range": 0.08,
       "short_caption": null,
       "status": "partly_resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Department of Health and Human Services",
-      "caption": "Department of Health and Human Services, et al. v. Texas Medical Association, et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000491",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Whether APA 706(2) authorizes universal vacatur governs the remedy in essentially every APA challenge to a federal rule; it is the question Trump v. CASA left open.",
-          "big_case_score": 0.85,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261015T142602Z"
-        },
-        {
-          "big_case_rationale": "The question concerns the availability and scope of universal vacatur under the APA across federal regulatory litigation, far beyond the immediate medical-payment rules. A decision could substantially alter remedies against federal agencies.",
-          "big_case_score": 0.9,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261015T142602Z"
-        },
-        {
-          "big_case_rationale": null,
-          "big_case_score": 0.95,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261015T142602Z"
-        }
-      ],
-      "docket_id": 9026000491,
-      "docket_number": "26-491",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-491.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Whether APA 706(2) authorizes universal vacatur governs the remedy in essentially every APA challenge to a federal rule; it is the question Trump v. CASA left open.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261015T142602Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261015T142602Z",
-              "confidence": 0.6,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.72,
-              "run_id": "20261015T142602Z"
-            },
-            {
-              "big_case_rationale": "The question concerns the availability and scope of universal vacatur under the APA across federal regulatory litigation, far beyond the immediate medical-payment rules. A decision could substantially alter remedies against federal agencies.",
-              "big_case_score": 0.9,
-              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261015T142602Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261015T142602Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.86,
-              "run_id": "20261015T142602Z"
-            },
-            {
-              "big_case_rationale": null,
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261015T142602Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000491/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261015T142602Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.9,
-              "run_id": "20261015T142602Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Department of Health and Human Services, et al. v. Texas Medical Association, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.9,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-10-14",
-      "n": 3,
-      "other_party": "Texas Medical Association",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up the Department of Health and Human Services' case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "The Department of Health and Human Services' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-08",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2027-01-08",
-        "kind": "conference"
-      },
-      "score_max": 0.95,
-      "score_min": 0.85,
-      "score_range": 0.1,
-      "short_caption": "Department of Health and Human Services v. Texas Medical Association",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -20763,9 +20813,9 @@
         }
       ],
       "docket_id": 73548979,
-      "docket_number": null,
-      "docket_number_source": null,
-      "docket_url": null,
+      "docket_number": "25-1426",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1426.html",
       "events": [
         {
           "actual_disposition": "denied",
@@ -27588,9 +27638,9 @@
         }
       ],
       "docket_id": 73500228,
-      "docket_number": null,
-      "docket_number_source": null,
-      "docket_url": null,
+      "docket_number": "25-1323",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1323.html",
       "events": [
         {
           "actual_disposition": null,
@@ -37980,132 +38030,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Aubol",
-      "caption": "Sharon Aubol, et al. v. Andeavor Logistics, L.P., et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000388",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A recurring federal Indian-law question (whether ~38,000 individual allottees in the Eighth Circuit alone can sue trespassers themselves) with a crude-oil pipeline and a nine-figure damages history behind it; consequential for Indian country and pipeline operators, but doctrinally technical and unlikely to draw broad public attention.",
-          "big_case_score": 0.38,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        },
-        {
-          "big_case_rationale": "Independent enforcement of individual Indian trust-allotment property rights has substantial consequences beyond this pipeline dispute, but the question concerns a specialized federal common-law remedy rather than a generally applicable property rule.",
-          "big_case_score": 0.65,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        },
-        {
-          "big_case_rationale": "A clean circuit split on Indian law rights of action, but concerns private allottees rather than a major tribal sovereignty clash.",
-          "big_case_score": 0.4,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        }
-      ],
-      "docket_id": 9026000388,
-      "docket_number": "26-388",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-388.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A recurring federal Indian-law question (whether ~38,000 individual allottees in the Eighth Circuit alone can sue trespassers themselves) with a crude-oil pipeline and a nine-figure damages history behind it; consequential for Indian country and pipeline operators, but doctrinally technical and unlikely to draw broad public attention.",
-              "big_case_score": 0.38,
-              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "confidence": 0.55,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.24,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "Independent enforcement of individual Indian trust-allotment property rights has substantial consequences beyond this pipeline dispute, but the question concerns a specialized federal common-law remedy rather than a generally applicable property rule.",
-              "big_case_score": 0.65,
-              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.28,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "A clean circuit split on Indian law rights of action, but concerns private allottees rather than a major tribal sovereignty clash.",
-              "big_case_score": 0.4,
-              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.09,
-              "run_id": "20260927T182226Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Sharon Aubol, et al. v. Andeavor Logistics, L.P., et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.4767,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-09-22",
-      "n": 3,
-      "other_party": "Andeavor Logistics",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Aubol's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Aubol's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-08",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2027-01-08",
-        "kind": "conference"
-      },
-      "score_max": 0.65,
-      "score_min": 0.38,
-      "score_range": 0.27,
-      "short_caption": "Aubol v. Andeavor Logistics",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Buenrostro-Mendez",
       "caption": "Victor Buenrostro-Mendez, et al. v. Todd Blanche, Attorney General, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -40450,6 +40374,182 @@
       "score_min": 0.3,
       "score_range": 0.33,
       "short_caption": null,
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Aubol",
+      "caption": "Sharon Aubol, et al. v. Andeavor Logistics, L.P., et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000388",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Significant within federal Indian law (whether ~120,000 trust allotments' owners can sue trespassers in their own names; pipeline rights-of-way), but a specialised cause-of-action question with limited general public salience.",
+          "big_case_score": 0.35,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261226T141616Z"
+        },
+        {
+          "big_case_rationale": "A ruling could determine whether individual Native landholders across the country can sue in their own names to protect trust land, with immediate implications for expired pipeline rights-of-way.",
+          "big_case_score": 0.62,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261226T141616Z"
+        },
+        {
+          "big_case_rationale": "A merits decision would clarify whether individual Indian allottees hold a federal common-law trespass remedy across millions of acres of western trust allotments traversed by energy infrastructure, a meaningful Indian-law and federal-courts precedent though short of a national headline blockbuster.",
+          "big_case_score": 0.38,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261226T141616Z"
+        }
+      ],
+      "docket_id": 9026000388,
+      "docket_number": "26-388",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-388.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A recurring federal Indian-law question (whether ~38,000 individual allottees in the Eighth Circuit alone can sue trespassers themselves) with a crude-oil pipeline and a nine-figure damages history behind it; consequential for Indian country and pipeline operators, but doctrinally technical and unlikely to draw broad public attention.",
+              "big_case_score": 0.38,
+              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "confidence": 0.55,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.24,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "Independent enforcement of individual Indian trust-allotment property rights has substantial consequences beyond this pipeline dispute, but the question concerns a specialized federal common-law remedy rather than a generally applicable property rule.",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.28,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "A clean circuit split on Indian law rights of action, but concerns private allottees rather than a major tribal sovereignty clash.",
+              "big_case_score": 0.4,
+              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.09,
+              "run_id": "20260927T182226Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Sharon Aubol, et al. v. Andeavor Logistics, L.P., et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Significant within federal Indian law (whether ~120,000 trust allotments' owners can sue trespassers in their own names; pipeline rights-of-way), but a specialised cause-of-action question with limited general public salience.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-disposition/predictions/claude-baseline/20261226T141616Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-disposition/predictions/claude-baseline/20261226T141616Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.18,
+              "run_id": "20261226T141616Z"
+            },
+            {
+              "big_case_rationale": "A ruling could determine whether individual Native landholders across the country can sue in their own names to protect trust land, with immediate implications for expired pipeline rights-of-way.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-disposition/predictions/codex-baseline/20261226T141616Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-disposition/predictions/codex-baseline/20261226T141616Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.17,
+              "run_id": "20261226T141616Z"
+            },
+            {
+              "big_case_rationale": "A merits decision would clarify whether individual Indian allottees hold a federal common-law trespass remedy across millions of acres of western trust allotments traversed by energy infrastructure, a meaningful Indian-law and federal-courts precedent though short of a national headline blockbuster.",
+              "big_case_score": 0.38,
+              "cell_path": "data/cases/scotus/9026000388/events/evt-petition-disposition/predictions/gemini-baseline/20261226T141616Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000388/events/evt-petition-disposition/predictions/gemini-baseline/20261226T141616Z",
+              "confidence": 0.78,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.11,
+              "run_id": "20261226T141616Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Sharon Aubol, et al. v. Andeavor Logistics, L.P., et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.45,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-22",
+      "n": 3,
+      "other_party": "Andeavor Logistics",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Aubol's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Aubol's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.62,
+      "score_min": 0.35,
+      "score_range": 0.27,
+      "short_caption": "Aubol v. Andeavor Logistics",
       "status": "pending"
     },
     {
@@ -45751,9 +45851,9 @@
         }
       ],
       "docket_id": 73292081,
-      "docket_number": null,
-      "docket_number_source": null,
-      "docket_url": null,
+      "docket_number": "25-1246",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1246.html",
       "events": [
         {
           "actual_disposition": null,

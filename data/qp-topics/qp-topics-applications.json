@@ -13,19 +13,19 @@
         "rate": null
       },
       {
-        "agree": 2,
+        "agree": 1,
         "label": "business-and-financial-regulation",
         "n": 2,
         "rate": null
       },
       {
-        "agree": 21,
+        "agree": 23,
         "label": "civil-procedure",
         "n": 24,
-        "rate": 0.875
+        "rate": 0.9583333333333334
       },
       {
-        "agree": 6,
+        "agree": 7,
         "label": "constitutional-rights",
         "n": 7,
         "rate": null
@@ -43,13 +43,13 @@
         "rate": 1.0
       },
       {
-        "agree": 6,
+        "agree": 3,
         "label": "employment-and-antidiscrimination",
         "n": 6,
         "rate": null
       },
       {
-        "agree": 4,
+        "agree": 3,
         "label": "environment-energy-and-property",
         "n": 4,
         "rate": null
@@ -91,18 +91,18 @@
         "rate": null
       },
       {
-        "agree": 87,
+        "agree": 89,
         "label": "unclassifiable",
         "n": 92,
-        "rate": 0.9456521739130435
+        "rate": 0.967391304347826
       }
     ],
     "triangle": [
       {
         "counts": [
-          6,
+          7,
           0,
-          1
+          0
         ],
         "n": 7,
         "other": 0,
@@ -122,10 +122,10 @@
         "counts": [
           0,
           0,
-          21
+          23
         ],
         "n": 24,
-        "other": 3,
+        "other": 1,
         "reference": "civil-procedure"
       }
     ],
@@ -331,9 +331,29 @@
       "policy_published": null,
       "published": 5,
       "superseded": 0
+    },
+    {
+      "agree": 224,
+      "batch": 11,
+      "disagreements": 2,
+      "fired": 2,
+      "floor": 0.3817427385892116,
+      "frame_rows": 2271,
+      "labeler": "claude-code/claude-opus-5-5",
+      "labeler_rows": 6,
+      "measured": 247,
+      "n": 241,
+      "policy_agree": null,
+      "policy_gate_passed": null,
+      "policy_gate_rule": null,
+      "policy_n": null,
+      "policy_prompt_sha256": null,
+      "policy_published": null,
+      "published": 6,
+      "superseded": 0
     }
   ],
-  "cases": 2265,
+  "cases": 2271,
   "entries": [
     {
       "batch": 2,
@@ -29779,6 +29799,84 @@
       "secondary": null,
       "source": "labeler",
       "vehicle": false
+    },
+    {
+      "batch": 11,
+      "case_id": "scotus/9526000886",
+      "docket_number": "26A886",
+      "input_kind": "application-text",
+      "label": "civil-procedure",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 11,
+      "case_id": "scotus/9526000890",
+      "docket_number": "26A890",
+      "input_kind": "application-text",
+      "label": "constitutional-rights",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 11,
+      "case_id": "scotus/9526000891",
+      "docket_number": "26A891",
+      "input_kind": "docket-only",
+      "label": "unclassifiable",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 11,
+      "case_id": "scotus/9526000894",
+      "docket_number": "26A894",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 11,
+      "case_id": "scotus/9526000895",
+      "docket_number": "26A895",
+      "input_kind": "application-text",
+      "label": "constitutional-rights",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 11,
+      "case_id": "scotus/9526000919",
+      "docket_number": "26A919",
+      "input_kind": "application-text",
+      "label": "civil-procedure",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
     }
   ],
   "extract_rule": "application-extract-v1",
@@ -29872,9 +29970,9 @@
   },
   "schema_version": "1.0",
   "shadow": {
-    "disagreements": 1,
+    "disagreements": 2,
     "fired": 2,
-    "texts": 246
+    "texts": 247
   },
   "vocabulary": "qp-topic-v1"
 }

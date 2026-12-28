@@ -32,8 +32,8 @@ Which cases the predictors think matter, and where they disagree. One row per pr
 | 6 | `scotus/73274882` | Virginia Duncan, et al. v. Rob Bonta, Attorney General of California | `evt-petition-disposition` | 0.923 | 3 | 0.050 | 0.92 | 0.90 | 0.95 | pending | — |
 | 7 | `scotus/73274859` | Suncor Energy (U.S.A.) Inc., et al. v. County Commissioners of Boulder County, et al. | `evt-argument-judgment` | 0.920 | 3 | 0.060 | 0.95 | 0.89 | 0.92 | pending | — |
 | 8 | `scotus/9026000257` | Mara Nathan, Individually and on Behalf of Her Minor Child, M. N., et al. v. Alamo Heights Independent School District, et al. | `evt-petition-disposition` | 0.917 | 3 | 0.050 | 0.90 | 0.95 | 0.90 | resolved | — |
-| 9 | `scotus/9026000239` | Markwayne Mullin, Secretary of Homeland Security, et al. v. Refugee and Immigrant Center for Education and Legal Services, et al. | `evt-order-judgment` | 0.900 | 3 | 0.080 | 0.90 | 0.94 | 0.86 | partly_resolved | — |
-| 10 | `scotus/9026000491` | Department of Health and Human Services, et al. v. Texas Medical Association, et al. | `evt-petition-arrival-disposition` | 0.900 | 3 | 0.100 | 0.85 | 0.90 | 0.95 | pending | — |
+| 9 | `scotus/9026000491` | Department of Health and Human Services, et al. v. Texas Medical Association, et al. | `evt-petition-disposition` | 0.910 | 3 | 0.110 | 0.85 | 0.96 | 0.92 | pending | — |
+| 10 | `scotus/9026000239` | Markwayne Mullin, Secretary of Homeland Security, et al. v. Refugee and Immigrant Center for Education and Legal Services, et al. | `evt-order-judgment` | 0.900 | 3 | 0.080 | 0.90 | 0.94 | 0.86 | partly_resolved | — |
 | 11 | `scotus/9026000141` | Donald J. Trump v. E. Jean Carroll | `evt-order-relist-disposition` | 0.897 | 3 | 0.090 | 0.90 | 0.94 | 0.85 | pending | — |
 | 12 | `scotus/9026000272` | United States, et al. v. Nicolas Talbott, et al. | `evt-order-relist-disposition` | 0.897 | 3 | 0.090 | 0.85 | 0.94 | 0.90 | pending | — |
 | 13 | `scotus/9026000452` | Jennifer Davenport, Attorney General of New Jersey, et al. v. Association of New Jersey Rifle and Pistol Clubs, Inc., et al. | `evt-order-judgment` | 0.897 | 3 | 0.030 | 0.90 | 0.91 | 0.88 | pending | — |
@@ -252,22 +252,22 @@ Which cases the predictors think matter, and where they disagree. One row per pr
 | 226 | `scotus/73279035` | Jerry Aldridge, et al. v. Regions Bank | `evt-order-cvsg-disposition` | 0.477 | 3 | 0.230 | 0.35 | 0.58 | 0.50 | resolved | — |
 | 227 | `scotus/73280982` | Robinhood Markets, Inc., et al. v. Vinod Sodha, et al. | `evt-order-judgment` | 0.477 | 3 | 0.180 | 0.40 | 0.58 | 0.45 | partly_resolved | — |
 | 228 | `scotus/9026000183` | United Airlines, Incorporated v. Genise Kincannon, Individually and on Behalf of All Others Similarly Situated, et al. | `evt-petition-disposition` | 0.477 | 3 | 0.150 | 0.55 | 0.48 | 0.40 | resolved | — |
-| 229 | `scotus/9026000388` | Sharon Aubol, et al. v. Andeavor Logistics, L.P., et al. | `evt-petition-arrival-disposition` | 0.477 | 3 | 0.270 | 0.38 | 0.65 | 0.40 | pending | — |
-| 230 | `scotus/9026000043` | Victor Buenrostro-Mendez, et al. v. Todd Blanche, Attorney General, et al. | `evt-petition-disposition` | 0.475 | 2 | 0.550 | 0.75 | — | 0.20 | pending | — |
-| 231 | `scotus/73274853` | Leonard W. Hoffmann, et al. v. WBI Energy Transmission, Inc. | `evt-argument-judgment` | 0.473 | 3 | 0.200 | 0.40 | 0.60 | 0.42 | pending | — |
-| 232 | `scotus/73281394` | Utah v. Morris Thomas Mullins | `evt-petition-disposition` | 0.473 | 3 | 0.220 | 0.35 | 0.57 | 0.50 | resolved | — |
-| 233 | `scotus/9026000091` | Richard Stuart Ross v. United States | `evt-order-call-for-response-disposition` | 0.473 | 3 | 0.200 | 0.40 | 0.60 | 0.42 | pending | — |
-| 234 | `scotus/73281656` | Marion Alexander Lindsey v. South Carolina | `evt-petition-disposition` | 0.470 | 3 | 0.310 | 0.35 | 0.66 | 0.40 | resolved | — |
-| 235 | `scotus/9026000436` | Radiall USA, Inc. v. Gary T. Ramadei | `evt-petition-disposition` | 0.470 | 3 | 0.210 | 0.35 | 0.56 | 0.50 | resolved | — |
-| 236 | `scotus/73500238` | Ramesh Sunny Balwani v. United States | `evt-petition-disposition` | 0.467 | 3 | 0.350 | 0.45 | 0.65 | 0.30 | resolved | — |
-| 237 | `scotus/9026000267` | The Capital Group Companies, Inc., et al. v. Cathy Pover | `evt-order-call-for-response-disposition` | 0.467 | 3 | 0.250 | 0.35 | 0.60 | 0.45 | pending | — |
-| 238 | `scotus/9026000341` | Spartan Securities Group, Ltd., et al. v. Securities and Exchange Commission | `evt-order-call-for-response-disposition` | 0.467 | 3 | 0.150 | 0.40 | 0.55 | 0.45 | pending | — |
-| 239 | `scotus/73500275` | ON24, Inc., et al. v. Leadersel Innotech ESG | `evt-order-relist-disposition` | 0.463 | 3 | 0.200 | 0.35 | 0.49 | 0.55 | pending | — |
-| 240 | `scotus/73539054` | Sprint Corporation, nka Sprint LLC, et al. v. Federal Communications Commission, et al. | `evt-order-relist-disposition` | 0.463 | 3 | 0.340 | 0.30 | 0.64 | 0.45 | resolved | — |
-| 241 | `scotus/9026000004` | Samsung Electronics America, Inc. v. Jordan Brewer | `evt-order-call-for-response-disposition` | 0.460 | 3 | 0.260 | 0.35 | 0.61 | 0.42 | resolved | — |
-| 242 | `scotus/9026000396` | Raul Rivera-Perez v. Caryn Flowers, Warden | `evt-order-call-for-response-disposition` | 0.453 | 3 | 0.210 | 0.45 | 0.56 | 0.35 | pending | — |
-| 243 | `scotus/9026000669` | United States v. Jorge Felix Ibarra-Perez | `evt-petition-arrival-disposition` | 0.453 | 3 | 0.410 | 0.30 | 0.71 | 0.35 | pending | — |
-| 244 | `scotus/9026000355` | Julio del Rio, et al. v. CrowdStrike, Incorporated, et al. | `evt-order-call-for-response-disposition` | 0.450 | 3 | 0.330 | 0.30 | 0.63 | 0.42 | pending | — |
+| 229 | `scotus/9026000043` | Victor Buenrostro-Mendez, et al. v. Todd Blanche, Attorney General, et al. | `evt-petition-disposition` | 0.475 | 2 | 0.550 | 0.75 | — | 0.20 | pending | — |
+| 230 | `scotus/73274853` | Leonard W. Hoffmann, et al. v. WBI Energy Transmission, Inc. | `evt-argument-judgment` | 0.473 | 3 | 0.200 | 0.40 | 0.60 | 0.42 | pending | — |
+| 231 | `scotus/73281394` | Utah v. Morris Thomas Mullins | `evt-petition-disposition` | 0.473 | 3 | 0.220 | 0.35 | 0.57 | 0.50 | resolved | — |
+| 232 | `scotus/9026000091` | Richard Stuart Ross v. United States | `evt-order-call-for-response-disposition` | 0.473 | 3 | 0.200 | 0.40 | 0.60 | 0.42 | pending | — |
+| 233 | `scotus/73281656` | Marion Alexander Lindsey v. South Carolina | `evt-petition-disposition` | 0.470 | 3 | 0.310 | 0.35 | 0.66 | 0.40 | resolved | — |
+| 234 | `scotus/9026000436` | Radiall USA, Inc. v. Gary T. Ramadei | `evt-petition-disposition` | 0.470 | 3 | 0.210 | 0.35 | 0.56 | 0.50 | resolved | — |
+| 235 | `scotus/73500238` | Ramesh Sunny Balwani v. United States | `evt-petition-disposition` | 0.467 | 3 | 0.350 | 0.45 | 0.65 | 0.30 | resolved | — |
+| 236 | `scotus/9026000267` | The Capital Group Companies, Inc., et al. v. Cathy Pover | `evt-order-call-for-response-disposition` | 0.467 | 3 | 0.250 | 0.35 | 0.60 | 0.45 | pending | — |
+| 237 | `scotus/9026000341` | Spartan Securities Group, Ltd., et al. v. Securities and Exchange Commission | `evt-order-call-for-response-disposition` | 0.467 | 3 | 0.150 | 0.40 | 0.55 | 0.45 | pending | — |
+| 238 | `scotus/73500275` | ON24, Inc., et al. v. Leadersel Innotech ESG | `evt-order-relist-disposition` | 0.463 | 3 | 0.200 | 0.35 | 0.49 | 0.55 | pending | — |
+| 239 | `scotus/73539054` | Sprint Corporation, nka Sprint LLC, et al. v. Federal Communications Commission, et al. | `evt-order-relist-disposition` | 0.463 | 3 | 0.340 | 0.30 | 0.64 | 0.45 | resolved | — |
+| 240 | `scotus/9026000004` | Samsung Electronics America, Inc. v. Jordan Brewer | `evt-order-call-for-response-disposition` | 0.460 | 3 | 0.260 | 0.35 | 0.61 | 0.42 | resolved | — |
+| 241 | `scotus/9026000396` | Raul Rivera-Perez v. Caryn Flowers, Warden | `evt-order-call-for-response-disposition` | 0.453 | 3 | 0.210 | 0.45 | 0.56 | 0.35 | pending | — |
+| 242 | `scotus/9026000669` | United States v. Jorge Felix Ibarra-Perez | `evt-petition-arrival-disposition` | 0.453 | 3 | 0.410 | 0.30 | 0.71 | 0.35 | pending | — |
+| 243 | `scotus/9026000355` | Julio del Rio, et al. v. CrowdStrike, Incorporated, et al. | `evt-order-call-for-response-disposition` | 0.450 | 3 | 0.330 | 0.30 | 0.63 | 0.42 | pending | — |
+| 244 | `scotus/9026000388` | Sharon Aubol, et al. v. Andeavor Logistics, L.P., et al. | `evt-petition-disposition` | 0.450 | 3 | 0.270 | 0.35 | 0.62 | 0.38 | pending | — |
 | 245 | `scotus/9026000393` | Daryl L. Davis v. Deborah Pullum, City Attorney, Tyler, Texas, et al. | `evt-petition-disposition` | 0.447 | 3 | 0.220 | 0.35 | 0.57 | 0.42 | pending | — |
 | 246 | `scotus/73281102` | William Maxwell v. Sandra Dinis, Acting Warden | `evt-argument-judgment` | 0.443 | 3 | 0.080 | 0.40 | 0.48 | 0.45 | pending | — |
 | 247 | `scotus/9026000195` | Moises Jimenez v. Alexandre Ansari | `evt-petition-disposition` | 0.443 | 3 | 0.350 | 0.30 | 0.65 | 0.38 | pending | — |
