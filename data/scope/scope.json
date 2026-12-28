@@ -1,6 +1,6 @@
 {
-  "cases": 14612,
-  "eligible": 14585,
+  "cases": 14621,
+  "eligible": 14594,
   "entries": [
     {
       "case_id": "arwd/73729630",
@@ -138387,7 +138387,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0337,
+      "salience_score": 0.1037,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -139747,7 +139747,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.1037,
+      "salience_score": 0.4197,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143503,6 +143503,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000463",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000464",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -144503,6 +144513,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000596",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0337,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000597",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -144858,6 +144878,26 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.024,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000775",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.026600000000000002,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000782",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -146084,6 +146124,56 @@
     },
     {
       "case_id": "scotus/9526000861",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000886",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000890",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000891",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000895",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000919",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
