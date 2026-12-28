@@ -5359,7 +5359,7 @@
           "within_predictor_tau_b": null
         },
         {
-          "cases": 2,
+          "cases": 4,
           "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
           "evaluator_id": "claude-judge",
           "labels": [
@@ -5367,23 +5367,23 @@
             "proc-v29",
             "proc-v30"
           ],
-          "tau_b": 0.5940401295066863,
-          "units": 12,
+          "tau_b": 0.7060759400253678,
+          "units": 18,
           "within_predictor": [
             {
               "predictor_id": "claude-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             },
             {
               "predictor_id": "codex-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             },
             {
               "predictor_id": "gemini-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             }
           ],
           "within_predictor_tau_b": null
@@ -5501,7 +5501,7 @@
           "within_predictor_tau_b": null
         },
         {
-          "cases": 2,
+          "cases": 4,
           "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
           "evaluator_id": "codex-judge",
           "labels": [
@@ -5509,23 +5509,23 @@
             "proc-v29",
             "proc-v30"
           ],
-          "tau_b": 0.6666666666666666,
-          "units": 12,
+          "tau_b": 0.7189787465447568,
+          "units": 18,
           "within_predictor": [
             {
               "predictor_id": "claude-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             },
             {
               "predictor_id": "codex-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             },
             {
               "predictor_id": "gemini-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             }
           ],
           "within_predictor_tau_b": null
@@ -5732,7 +5732,7 @@
           "within_predictor_tau_b": null
         },
         {
-          "cases": 2,
+          "cases": 4,
           "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
           "evaluator_id": "gemini-judge",
           "labels": [
@@ -5740,23 +5740,23 @@
             "proc-v29",
             "proc-v30"
           ],
-          "tau_b": 0.8702543635872544,
-          "units": 12,
+          "tau_b": 0.877081252324326,
+          "units": 18,
           "within_predictor": [
             {
               "predictor_id": "claude-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             },
             {
               "predictor_id": "codex-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             },
             {
               "predictor_id": "gemini-baseline",
               "tau_b": null,
-              "units": 4
+              "units": 6
             }
           ],
           "within_predictor_tau_b": null
@@ -5965,9 +5965,9 @@
           "unscored_n": 0
         },
         {
-          "correct_mean": 0.6863636363636364,
-          "correct_n": 11,
-          "correct_spread": 0.10244934245076949,
+          "correct_mean": 0.7382352941176471,
+          "correct_n": 17,
+          "correct_spread": 0.11051937781209374,
           "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
           "evaluator_id": "claude-judge",
           "incorrect_mean": null,
@@ -6037,9 +6037,9 @@
           "unscored_n": 0
         },
         {
-          "correct_mean": 0.799090909090909,
-          "correct_n": 11,
-          "correct_spread": 0.13734194522197277,
+          "correct_mean": 0.8611764705882353,
+          "correct_n": 17,
+          "correct_spread": 0.14041461097684438,
           "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
           "evaluator_id": "codex-judge",
           "incorrect_mean": null,
@@ -6156,9 +6156,9 @@
           "unscored_n": 0
         },
         {
-          "correct_mean": 0.7345454545454545,
-          "correct_n": 11,
-          "correct_spread": 0.08835503138049317,
+          "correct_mean": 0.7888235294117647,
+          "correct_n": 17,
+          "correct_spread": 0.10397298025370519,
           "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
           "evaluator_id": "gemini-judge",
           "incorrect_mean": null,
@@ -6244,8 +6244,8 @@
           "unscored_n": 3
         }
       ],
-      "cases": 19,
-      "cells": 75,
+      "cases": 21,
+      "cells": 81,
       "family": [
         {
           "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
@@ -6307,10 +6307,10 @@
             "proc-v29",
             "proc-v30"
           ],
-          "other_mean": null,
-          "other_n": 8,
+          "other_mean": 0.6625,
+          "other_n": 12,
           "own_mean": null,
-          "own_n": 4
+          "own_n": 6
         },
         {
           "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
@@ -6369,10 +6369,10 @@
             "proc-v29",
             "proc-v30"
           ],
-          "other_mean": null,
-          "other_n": 8,
+          "other_mean": 0.7983333333333333,
+          "other_n": 12,
           "own_mean": null,
-          "own_n": 4
+          "own_n": 6
         },
         {
           "digest": "sha256:5c7cc4e6cce5add4d77984ca6f6413bd3e54f43d88549e373589c63d7c5e319a",
@@ -6472,10 +6472,10 @@
             "proc-v29",
             "proc-v30"
           ],
-          "other_mean": null,
-          "other_n": 8,
+          "other_mean": 0.7933333333333333,
+          "other_n": 12,
           "own_mean": null,
-          "own_n": 4
+          "own_n": 6
         },
         {
           "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
@@ -6540,14 +6540,14 @@
           "own_n": 2
         }
       ],
-      "graded_by_all": 75,
+      "graded_by_all": 81,
       "missing_judge": 0,
       "null_by_all": 0,
       "reads_not_asked": 189,
       "series": [
         {
-          "cells": 25,
-          "graded_by_all": 25,
+          "cells": 27,
+          "graded_by_all": 27,
           "null_by_all": 0,
           "predictor_id": "claude-baseline",
           "process_window": null,
@@ -6600,7 +6600,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
@@ -6647,7 +6647,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:5c7cc4e6cce5add4d77984ca6f6413bd3e54f43d88549e373589c63d7c5e319a",
@@ -6726,7 +6726,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
@@ -6776,7 +6776,7 @@
               "n": 2
             }
           ],
-          "reads_graded": 75,
+          "reads_graded": 81,
           "reads_null": 0,
           "split_on_mask": 0
         },
@@ -7177,11 +7177,56 @@
           "split_on_mask": 0
         },
         {
+          "cells": 2,
+          "graded_by_all": 2,
+          "null_by_all": 0,
+          "predictor_id": "claude-baseline",
+          "process_window": "proc-v27",
+          "readings": [
+            {
+              "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 2
+            },
+            {
+              "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 2
+            },
+            {
+              "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 2
+            }
+          ],
+          "reads_graded": 6,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
           "cells": 1,
           "graded_by_all": 1,
           "null_by_all": 0,
           "predictor_id": "claude-baseline",
-          "process_window": "proc-v27",
+          "process_window": "proc-v30",
           "readings": [
             {
               "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
@@ -7312,8 +7357,8 @@
           "split_on_mask": 0
         },
         {
-          "cells": 25,
-          "graded_by_all": 25,
+          "cells": 27,
+          "graded_by_all": 27,
           "null_by_all": 0,
           "predictor_id": "codex-baseline",
           "process_window": null,
@@ -7366,7 +7411,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
@@ -7413,7 +7458,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:5c7cc4e6cce5add4d77984ca6f6413bd3e54f43d88549e373589c63d7c5e319a",
@@ -7492,7 +7537,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
@@ -7542,7 +7587,7 @@
               "n": 2
             }
           ],
-          "reads_graded": 75,
+          "reads_graded": 81,
           "reads_null": 0,
           "split_on_mask": 0
         },
@@ -7948,6 +7993,96 @@
           "null_by_all": 0,
           "predictor_id": "codex-baseline",
           "process_window": "proc-v27",
+          "readings": [
+            {
+              "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "codex-baseline",
+          "process_window": "proc-v28",
+          "readings": [
+            {
+              "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "codex-baseline",
+          "process_window": "proc-v30",
           "readings": [
             {
               "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
@@ -8033,8 +8168,8 @@
           "split_on_mask": 0
         },
         {
-          "cells": 25,
-          "graded_by_all": 25,
+          "cells": 27,
+          "graded_by_all": 27,
           "null_by_all": 0,
           "predictor_id": "gemini-baseline",
           "process_window": null,
@@ -8087,7 +8222,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
@@ -8134,7 +8269,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:5c7cc4e6cce5add4d77984ca6f6413bd3e54f43d88549e373589c63d7c5e319a",
@@ -8213,7 +8348,7 @@
                 "proc-v30"
               ],
               "mean": null,
-              "n": 4
+              "n": 6
             },
             {
               "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
@@ -8263,7 +8398,7 @@
               "n": 2
             }
           ],
-          "reads_graded": 75,
+          "reads_graded": 81,
           "reads_null": 0,
           "split_on_mask": 0
         },
@@ -8664,11 +8799,56 @@
           "split_on_mask": 0
         },
         {
+          "cells": 2,
+          "graded_by_all": 2,
+          "null_by_all": 0,
+          "predictor_id": "gemini-baseline",
+          "process_window": "proc-v27",
+          "readings": [
+            {
+              "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 2
+            },
+            {
+              "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 2
+            },
+            {
+              "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v28",
+                "proc-v29",
+                "proc-v30"
+              ],
+              "mean": null,
+              "n": 2
+            }
+          ],
+          "reads_graded": 6,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
           "cells": 1,
           "graded_by_all": 1,
           "null_by_all": 0,
           "predictor_id": "gemini-baseline",
-          "process_window": "proc-v27",
+          "process_window": "proc-v30",
           "readings": [
             {
               "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
@@ -8756,6 +8936,420 @@
       ],
       "split_on_mask": 0,
       "stage": "interim"
+    },
+    {
+      "agreement": [
+        {
+          "cases": 1,
+          "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+          "evaluator_id": "claude-judge",
+          "labels": [
+            "proc-v31"
+          ],
+          "tau_b": null,
+          "units": 3,
+          "within_predictor": [
+            {
+              "predictor_id": "claude-baseline",
+              "tau_b": null,
+              "units": 1
+            },
+            {
+              "predictor_id": "codex-baseline",
+              "tau_b": null,
+              "units": 1
+            },
+            {
+              "predictor_id": "gemini-baseline",
+              "tau_b": null,
+              "units": 1
+            }
+          ],
+          "within_predictor_tau_b": null
+        },
+        {
+          "cases": 1,
+          "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+          "evaluator_id": "codex-judge",
+          "labels": [
+            "proc-v31"
+          ],
+          "tau_b": null,
+          "units": 3,
+          "within_predictor": [
+            {
+              "predictor_id": "claude-baseline",
+              "tau_b": null,
+              "units": 1
+            },
+            {
+              "predictor_id": "codex-baseline",
+              "tau_b": null,
+              "units": 1
+            },
+            {
+              "predictor_id": "gemini-baseline",
+              "tau_b": null,
+              "units": 1
+            }
+          ],
+          "within_predictor_tau_b": null
+        },
+        {
+          "cases": 1,
+          "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+          "evaluator_id": "gemini-judge",
+          "labels": [
+            "proc-v31"
+          ],
+          "tau_b": null,
+          "units": 3,
+          "within_predictor": [
+            {
+              "predictor_id": "claude-baseline",
+              "tau_b": null,
+              "units": 1
+            },
+            {
+              "predictor_id": "codex-baseline",
+              "tau_b": null,
+              "units": 1
+            },
+            {
+              "predictor_id": "gemini-baseline",
+              "tau_b": null,
+              "units": 1
+            }
+          ],
+          "within_predictor_tau_b": null
+        }
+      ],
+      "by_call": [
+        {
+          "correct_mean": null,
+          "correct_n": 1,
+          "correct_spread": null,
+          "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+          "evaluator_id": "claude-judge",
+          "incorrect_mean": null,
+          "incorrect_n": 2,
+          "incorrect_spread": null,
+          "labels": [
+            "proc-v31"
+          ],
+          "unscored_n": 0
+        },
+        {
+          "correct_mean": null,
+          "correct_n": 1,
+          "correct_spread": null,
+          "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+          "evaluator_id": "codex-judge",
+          "incorrect_mean": null,
+          "incorrect_n": 2,
+          "incorrect_spread": null,
+          "labels": [
+            "proc-v31"
+          ],
+          "unscored_n": 0
+        },
+        {
+          "correct_mean": null,
+          "correct_n": 1,
+          "correct_spread": null,
+          "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+          "evaluator_id": "gemini-judge",
+          "incorrect_mean": null,
+          "incorrect_n": 2,
+          "incorrect_spread": null,
+          "labels": [
+            "proc-v31"
+          ],
+          "unscored_n": 0
+        }
+      ],
+      "cases": 1,
+      "cells": 3,
+      "family": [
+        {
+          "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+          "engine": "claude-code",
+          "evaluator_id": "claude-judge",
+          "labels": [
+            "proc-v31"
+          ],
+          "other_mean": null,
+          "other_n": 2,
+          "own_mean": null,
+          "own_n": 1
+        },
+        {
+          "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+          "engine": "codex",
+          "evaluator_id": "codex-judge",
+          "labels": [
+            "proc-v31"
+          ],
+          "other_mean": null,
+          "other_n": 2,
+          "own_mean": null,
+          "own_n": 1
+        },
+        {
+          "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+          "engine": "gemini",
+          "evaluator_id": "gemini-judge",
+          "labels": [
+            "proc-v31"
+          ],
+          "other_mean": null,
+          "other_n": 2,
+          "own_mean": null,
+          "own_n": 1
+        }
+      ],
+      "graded_by_all": 3,
+      "missing_judge": 0,
+      "null_by_all": 0,
+      "reads_not_asked": 0,
+      "series": [
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "readings": [
+            {
+              "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "claude-baseline",
+          "process_window": "proc-v13",
+          "readings": [
+            {
+              "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "readings": [
+            {
+              "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "codex-baseline",
+          "process_window": "proc-v13",
+          "readings": [
+            {
+              "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "readings": [
+            {
+              "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        },
+        {
+          "cells": 1,
+          "graded_by_all": 1,
+          "null_by_all": 0,
+          "predictor_id": "gemini-baseline",
+          "process_window": "proc-v13",
+          "readings": [
+            {
+              "digest": "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+              "evaluator_id": "claude-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+              "evaluator_id": "codex-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            },
+            {
+              "digest": "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+              "evaluator_id": "gemini-judge",
+              "labels": [
+                "proc-v31"
+              ],
+              "mean": null,
+              "n": 1
+            }
+          ],
+          "reads_graded": 3,
+          "reads_null": 0,
+          "split_on_mask": 0
+        }
+      ],
+      "split_on_mask": 0,
+      "stage": "merits"
     }
   ]
 }

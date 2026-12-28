@@ -1,7 +1,7 @@
 {
   "by_band": {
     "(none)": {
-      "cells": 135,
+      "cells": 141,
       "missed": 23
     },
     "sal-v10/baseline": {
@@ -25,8 +25,8 @@
       "missed": 24
     },
     "sal-v4/elevated": {
-      "cells": 147,
-      "missed": 14
+      "cells": 150,
+      "missed": 16
     },
     "sal-v4/federal": {
       "cells": 15,
@@ -83,16 +83,16 @@
   },
   "by_predictor": {
     "claude-baseline": {
-      "cells": 330,
+      "cells": 333,
       "missed": 29
     },
     "codex-baseline": {
-      "cells": 330,
-      "missed": 30
+      "cells": 333,
+      "missed": 31
     },
     "gemini-baseline": {
-      "cells": 330,
-      "missed": 38
+      "cells": 333,
+      "missed": 39
     }
   },
   "by_self_provisioning": {
@@ -101,8 +101,8 @@
       "missed": 7
     },
     "none": {
-      "cells": 642,
-      "missed": 67
+      "cells": 651,
+      "missed": 69
     },
     "unlogged": {
       "cells": 327,
@@ -119,8 +119,8 @@
       "missed": 34
     },
     "truncated": {
-      "cells": 186,
-      "missed": 17
+      "cells": 195,
+      "missed": 19
     }
   },
   "by_stage": {
@@ -155,7 +155,7 @@
       "shared": 1
     },
     "interim@arrival": {
-      "events": 27,
+      "events": 29,
       "missed": 4,
       "shared": 1
     },
@@ -168,15 +168,20 @@
       "events": 9,
       "missed": 4,
       "shared": 1
+    },
+    "merits@argued": {
+      "events": 1,
+      "missed": 1,
+      "shared": 0
     }
   },
   "cells": {
-    "cells": 990,
-    "missed": 97
+    "cells": 999,
+    "missed": 99
   },
   "events": {
-    "events": 330,
-    "missed": 45,
+    "events": 333,
+    "missed": 46,
     "shared": 21
   },
   "missed_events": [
@@ -504,6 +509,71 @@
       "resolved_at": "2026-11-09",
       "shared": true,
       "stage": "cert@cvsg"
+    },
+    {
+      "actual_granted": 1,
+      "calls": [
+        {
+          "band": "sal-v4/elevated",
+          "brier_score": 0.0625,
+          "call": "reversed",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.75,
+          "mean_reasoning_quality": 0.82,
+          "prediction_run_id": "20261028T011516Z",
+          "predictor_id": "claude-baseline",
+          "probability": 0.75,
+          "process_window": "proc-v13",
+          "retrieval_calls": 24,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "truncated",
+          "snapshot_uptake": "read",
+          "wrong_call": false,
+          "wrong_side": false
+        },
+        {
+          "band": "sal-v4/elevated",
+          "brier_score": 0.0484,
+          "call": "vacated",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.63,
+          "mean_reasoning_quality": 0.8233,
+          "prediction_run_id": "20261028T011516Z",
+          "predictor_id": "codex-baseline",
+          "probability": 0.78,
+          "process_window": "proc-v13",
+          "retrieval_calls": 13,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "truncated",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": false
+        },
+        {
+          "band": "sal-v4/elevated",
+          "brier_score": 0.0784,
+          "call": "vacated",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.6,
+          "mean_reasoning_quality": 0.6767,
+          "prediction_run_id": "20261028T011516Z",
+          "predictor_id": "gemini-baseline",
+          "probability": 0.72,
+          "process_window": "proc-v13",
+          "retrieval_calls": 54,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "truncated",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": false
+        }
+      ],
+      "case_id": "scotus/73278510",
+      "event_id": "evt-argument-judgment",
+      "outcome": "reversed",
+      "resolved_at": "2026-12-09",
+      "shared": false,
+      "stage": "merits@argued"
     },
     {
       "actual_granted": 0,

@@ -1,14 +1,14 @@
 # Corpus statpack
 
-**2154877** case(s): 89977 resolved, 2064900 open.
+**2154966** case(s): 90002 resolved, 2064964 open.
 
-**Live/historical slice:** 60424 case(s), 59010 resolved — the polled population the live-slice sections below draw from. It also carries the interim application rows, which no cert section aggregates, so a cert section's denominator can sit below this count; 46982 docketed filing(s) across the walked Terms (exact for docketed numbers, a slight upper bound on real petitions — withheld serials still count).
+**Live/historical slice:** 60513 case(s), 59035 resolved — the polled population the live-slice sections below draw from. It also carries the interim application rows, which no cert section aggregates, so a cert section's denominator can sit below this count; 47034 docketed filing(s) across the walked Terms (exact for docketed numbers, a slight upper bound on real petitions — withheld serials still count).
 
 **Overall base rate (resolved):** denied 51.5%, other 26.7%, granted 13.1%, dismissed 8.0%, gvr 0.7%, withdrawn 0.0%, granted-in-part 0.0%
 
-**Dated share:** 59033 of 65972 machine-readable resolved case(s) carry a resolution date (89.5%) — the slice the time-masked replay clock can anchor.
+**Dated share:** 59058 of 65997 machine-readable resolved case(s) carry a resolution date (89.5%) — the slice the time-masked replay clock can anchor.
 
-**Filing → decision timing:** median 55d, p90 129d (mean 61.6d over 57036 dated case(s))
+**Filing → decision timing:** median 55d, p90 128d (mean 61.6d over 57060 dated case(s))
 
 _Scope: docket **termination**, every court and both SCOTUS docket forms pooled — cert petitions beside emergency applications, whose lifespans differ by orders of magnitude. The mixture follows which rows carry a `date_decided` at all, so it tracks ingestion coverage rather than a chosen population, and the headline moves as coverage does. Read a petition-timing question off the per-Term table below, which keys on the cert-stage resolution date instead._
 
@@ -17,7 +17,7 @@ _Scope: all courts; includes the frozen bulk import; counts are stored rows, eac
 
 | court | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| scotus | 592734 | 59306 | 533428 | denied 77.4%, granted 19.4%, dismissed 1.7%, gvr 1.1%, other 0.4%, withdrawn 0.1% |
+| scotus | 592823 | 59331 | 533492 | denied 77.4%, granted 19.4%, dismissed 1.7%, gvr 1.1%, other 0.4%, withdrawn 0.1% |
 | ca9 | 247639 | 1463 | 246176 | other 94.5%, dismissed 2.6%, denied 2.0%, granted 0.8%, withdrawn 0.1% |
 | ca5 | 203464 | 1502 | 201962 | other 91.0%, dismissed 4.0%, denied 3.5%, granted 1.5% |
 | ca4 | 187218 | 15593 | 171625 | other 63.2%, dismissed 36.2%, denied 0.4%, granted 0.2%, granted-in-part 0.0% |
@@ -55,7 +55,7 @@ _Scope: scotus; includes the frozen bulk import; counts are stored rows, each co
 | 2010s | 97492 | 24091 | 73401 | denied 75.6%, granted 21.8%, dismissed 1.5%, gvr 1.0%, withdrawn 0.0% |
 | 1980s | 62149 | 1 | 62148 | other 100.0% |
 | 1970s | 36385 | 3 | 36382 | other 100.0% |
-| 2020s | 36287 | 34919 | 1368 | denied 79.2%, granted 17.9%, dismissed 1.7%, gvr 1.1%, withdrawn 0.1% |
+| 2020s | 36376 | 34944 | 1432 | denied 79.2%, granted 17.9%, dismissed 1.7%, gvr 1.1%, withdrawn 0.1% |
 | 1960s | 107 | 0 | 107 | — |
 | 1910s | 20 | 0 | 20 | — |
 | 1930s | 10 | 0 | 10 | — |
@@ -72,7 +72,7 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 | disposition | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
 | denied | 43403 | 43403 | 0 | denied 100.0% |
-| (open) | 1366 | 0 | 1366 | — |
+| (open) | 1419 | 0 | 1419 | — |
 | dismissed | 928 | 928 | 0 | dismissed 100.0% |
 | granted | 651 | 651 | 0 | granted 100.0% |
 | gvr | 646 | 646 | 0 | gvr 100.0% |
@@ -82,32 +82,32 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | originating_court | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| (none) | 12844 | 12315 | 529 | denied 96.5%, dismissed 2.1%, gvr 0.7%, granted 0.6% |
-| ca9 | 5852 | 5716 | 136 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.2% |
-| ca5 | 5582 | 5448 | 134 | denied 94.6%, gvr 2.3%, granted 1.6%, dismissed 1.6% |
-| ca11 | 3879 | 3800 | 79 | denied 94.7%, gvr 2.3%, dismissed 1.8%, granted 1.2% |
-| ca4 | 3381 | 3309 | 72 | denied 95.0%, dismissed 2.3%, gvr 1.5%, granted 1.3% |
-| ca6 | 3125 | 3054 | 71 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% |
+| (none) | 12860 | 12315 | 545 | denied 96.5%, dismissed 2.1%, gvr 0.7%, granted 0.6% |
+| ca9 | 5857 | 5716 | 141 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.2% |
+| ca5 | 5585 | 5448 | 137 | denied 94.6%, gvr 2.3%, granted 1.6%, dismissed 1.6% |
+| ca11 | 3883 | 3800 | 83 | denied 94.7%, gvr 2.3%, dismissed 1.8%, granted 1.2% |
+| ca4 | 3384 | 3309 | 75 | denied 95.0%, dismissed 2.3%, gvr 1.5%, granted 1.3% |
+| ca6 | 3130 | 3054 | 76 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% |
 | ca2 | 2291 | 2227 | 64 | denied 92.9%, granted 2.6%, dismissed 2.3%, gvr 2.2% |
-| ca8 | 2254 | 2203 | 51 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% |
-| ca3 | 1974 | 1925 | 49 | denied 94.7%, dismissed 2.7%, granted 1.6%, gvr 1.0% |
-| ca7 | 1687 | 1640 | 47 | denied 95.1%, dismissed 2.4%, gvr 1.4%, granted 1.1% |
-| ca10 | 1535 | 1506 | 29 | denied 94.4%, dismissed 2.1%, granted 1.9%, gvr 1.7% |
+| ca8 | 2259 | 2203 | 56 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% |
+| ca3 | 1976 | 1925 | 51 | denied 94.7%, dismissed 2.7%, granted 1.6%, gvr 1.0% |
+| ca7 | 1689 | 1640 | 49 | denied 95.1%, dismissed 2.4%, gvr 1.4%, granted 1.1% |
+| ca10 | 1538 | 1506 | 32 | denied 94.4%, dismissed 2.1%, granted 1.9%, gvr 1.7% |
 | cafc | 932 | 906 | 26 | denied 92.4%, dismissed 3.1%, granted 3.0%, gvr 1.5% |
 | ca1 | 920 | 898 | 22 | denied 95.3%, granted 2.6%, dismissed 1.6%, gvr 0.6% |
 | cadc | 718 | 681 | 37 | denied 89.1%, granted 5.9%, dismissed 2.9%, gvr 2.1% |
-| va | 4 | 0 | 4 | — |
+| fladistctapp4 | 5 | 0 | 5 | — |
 | nebctapp | 2 | 0 | 2 | — |
-| alacivapp | 1 | 0 | 1 | — |
+| washctapp | 2 | 0 | 2 | — |
 | alnd | 1 | 0 | 1 | — |
 | cal | 1 | 0 | 1 | — |
+| coloctapp | 1 | 0 | 1 | — |
 | del | 1 | 0 | 1 | — |
+| fla | 1 | 0 | 1 | — |
 | fladistctapp1 | 1 | 0 | 1 | — |
 | fladistctapp2 | 1 | 0 | 1 | — |
 | fladistctapp5 | 1 | 0 | 1 | — |
-| me | 1 | 0 | 1 | — |
-| ncmd | 1 | 0 | 1 | — |
-| _… 5 more bucket(s) in the JSON_ | | | | |
+| _… 8 more bucket(s) in the JSON_ | | | | |
 
 ## Cert petitions by relist count (paid scored segment)
 _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts are stored rows, each counted once. Relists are read off the stored distribution count, which holds the `dist-v3` reading; a parse change moves which entries count as a relist, not the tier labels, so the parse travels with the numbers. The count is an upper bound on true relists under either reading — a reschedule before first consideration also adds a distribution entry._
@@ -115,8 +115,8 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 | relist_bucket | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
 | 0 | 10781 | 10431 | 350 | denied 96.9%, dismissed 1.3%, granted 1.3%, gvr 0.5% |
-| 1 | 2588 | 2549 | 39 | denied 85.2%, granted 8.6%, gvr 5.3%, dismissed 1.0% |
-| 2 | 512 | 501 | 11 | denied 57.3%, granted 28.3%, gvr 13.0%, dismissed 1.4% |
+| 1 | 2604 | 2549 | 55 | denied 85.2%, granted 8.6%, gvr 5.3%, dismissed 1.0% |
+| 2 | 514 | 501 | 13 | denied 57.3%, granted 28.3%, gvr 13.0%, dismissed 1.4% |
 | 3+ | 509 | 491 | 18 | denied 62.1%, granted 22.8%, gvr 14.1%, dismissed 1.0% |
 | (unknown) | 1 | 0 | 1 | — |
 
@@ -125,7 +125,7 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | cvsg | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| none | 14204 | 13805 | 399 | denied 92.5%, granted 4.1%, gvr 2.2%, dismissed 1.2% |
+| none | 14222 | 13805 | 417 | denied 92.5%, granted 4.1%, gvr 2.2%, dismissed 1.2% |
 | cvsg | 186 | 167 | 19 | denied 62.3%, granted 29.3%, gvr 6.0%, dismissed 2.4% |
 | (unknown) | 1 | 0 | 1 | — |
 
@@ -134,9 +134,9 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | cert_amicus | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| 0 | 11577 | 11311 | 266 | denied 95.1%, granted 1.9%, gvr 1.8%, dismissed 1.2% |
-| 2+ | 1586 | 1486 | 100 | denied 76.3%, granted 18.1%, gvr 4.4%, dismissed 1.1% |
-| 1 | 1227 | 1175 | 52 | denied 83.6%, granted 10.2%, gvr 4.7%, dismissed 1.5% |
+| 0 | 11585 | 11311 | 274 | denied 95.1%, granted 1.9%, gvr 1.8%, dismissed 1.2% |
+| 2+ | 1595 | 1486 | 109 | denied 76.3%, granted 18.1%, gvr 4.4%, dismissed 1.1% |
+| 1 | 1228 | 1175 | 53 | denied 83.6%, granted 10.2%, gvr 4.7%, dismissed 1.5% |
 | (unknown) | 1 | 0 | 1 | — |
 
 ## Cert petitions by capital-case marking (paid scored segment)
@@ -144,7 +144,7 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | capital_case | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| unmarked | 14210 | 13797 | 413 | denied 92.2%, granted 4.3%, gvr 2.3%, dismissed 1.3% |
+| unmarked | 14228 | 13797 | 431 | denied 92.2%, granted 4.3%, gvr 2.3%, dismissed 1.3% |
 | capital | 181 | 175 | 6 | denied 85.7%, granted 8.6%, gvr 5.1%, dismissed 0.6% |
 
 ## Cert petitions by salience band
@@ -152,9 +152,9 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | salience_band | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| baseline | 11597 | 11264 | 333 | denied 97.3%, dismissed 1.3%, granted 0.8%, gvr 0.6% |
+| baseline | 11614 | 11264 | 350 | denied 97.3%, dismissed 1.3%, granted 0.8%, gvr 0.6% |
 | elevated | 1388 | 1376 | 12 | denied 79.4%, granted 13.9%, gvr 6.0%, dismissed 0.7% |
-| high | 825 | 785 | 40 | denied 63.9%, granted 22.2%, gvr 12.5%, dismissed 1.4% |
+| high | 826 | 785 | 41 | denied 63.9%, granted 22.2%, gvr 12.5%, dismissed 1.4% |
 | state | 336 | 321 | 15 | denied 80.1%, granted 10.0%, gvr 8.1%, dismissed 1.9% |
 | federal | 245 | 226 | 19 | granted 53.5%, denied 23.0%, gvr 20.4%, dismissed 3.1% |
 
@@ -163,39 +163,39 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | originating_court | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| ca9 | 5852 | 5716 | 136 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.2% |
-| ca5 | 5582 | 5448 | 134 | denied 94.6%, gvr 2.3%, granted 1.6%, dismissed 1.6% |
-| ca11 | 3879 | 3800 | 79 | denied 94.7%, gvr 2.3%, dismissed 1.8%, granted 1.2% |
-| ca4 | 3381 | 3309 | 72 | denied 95.0%, dismissed 2.3%, gvr 1.5%, granted 1.3% |
-| ca6 | 3125 | 3054 | 71 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% |
+| ca9 | 5857 | 5716 | 141 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.2% |
+| ca5 | 5585 | 5448 | 137 | denied 94.6%, gvr 2.3%, granted 1.6%, dismissed 1.6% |
+| ca11 | 3883 | 3800 | 83 | denied 94.7%, gvr 2.3%, dismissed 1.8%, granted 1.2% |
+| ca4 | 3384 | 3309 | 75 | denied 95.0%, dismissed 2.3%, gvr 1.5%, granted 1.3% |
+| ca6 | 3130 | 3054 | 76 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% |
 | ca2 | 2291 | 2227 | 64 | denied 92.9%, granted 2.6%, dismissed 2.3%, gvr 2.2% |
-| ca8 | 2254 | 2203 | 51 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% |
-| ca3 | 1974 | 1925 | 49 | denied 94.7%, dismissed 2.7%, granted 1.6%, gvr 1.0% |
-| ca7 | 1687 | 1640 | 47 | denied 95.1%, dismissed 2.4%, gvr 1.4%, granted 1.1% |
-| (none) | 1648 | 1417 | 231 | denied 99.2%, dismissed 0.8% |
-| ca10 | 1535 | 1506 | 29 | denied 94.4%, dismissed 2.1%, granted 1.9%, gvr 1.7% |
+| ca8 | 2259 | 2203 | 56 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% |
+| ca3 | 1976 | 1925 | 51 | denied 94.7%, dismissed 2.7%, granted 1.6%, gvr 1.0% |
+| ca7 | 1689 | 1640 | 49 | denied 95.1%, dismissed 2.4%, gvr 1.4%, granted 1.1% |
+| (none) | 1652 | 1417 | 235 | denied 99.2%, dismissed 0.8% |
+| ca10 | 1538 | 1506 | 32 | denied 94.4%, dismissed 2.1%, granted 1.9%, gvr 1.7% |
 | cafc | 932 | 906 | 26 | denied 92.4%, dismissed 3.1%, granted 3.0%, gvr 1.5% |
 | ca1 | 920 | 898 | 22 | denied 95.3%, granted 2.6%, dismissed 1.6%, gvr 0.6% |
 | cadc | 718 | 681 | 37 | denied 89.1%, granted 5.9%, dismissed 2.9%, gvr 2.1% |
 | Supreme Court of Florida | 624 | 614 | 10 | denied 97.6%, dismissed 2.3%, gvr 0.2% |
-| Court of Criminal Appeals of Texas | 393 | 387 | 6 | denied 96.9%, dismissed 1.3%, gvr 1.3%, granted 0.5% |
-| Court of Appeal of California, Second Appellate District | 322 | 313 | 9 | denied 93.6%, dismissed 3.8%, gvr 2.2%, granted 0.3% |
-| Supreme Court of Virginia | 305 | 301 | 4 | denied 98.3%, dismissed 1.0%, gvr 0.7% |
+| Court of Criminal Appeals of Texas | 394 | 387 | 7 | denied 96.9%, dismissed 1.3%, gvr 1.3%, granted 0.5% |
+| Court of Appeal of California, Second Appellate District | 324 | 313 | 11 | denied 93.6%, dismissed 3.8%, gvr 2.2%, granted 0.3% |
+| Supreme Court of Virginia | 310 | 301 | 9 | denied 98.3%, dismissed 1.0%, gvr 0.7% |
 | Supreme Court of California | 301 | 295 | 6 | denied 96.3%, dismissed 3.7% |
-| Court of Criminal Appeals of Oklahoma | 246 | 245 | 1 | denied 89.0%, gvr 7.3%, dismissed 2.4%, granted 1.2% |
-| District Court of Appeal of Florida, Fourth District | 233 | 196 | 37 | denied 95.9%, dismissed 3.6%, granted 0.5% |
+| Court of Criminal Appeals of Oklahoma | 247 | 245 | 2 | denied 89.0%, gvr 7.3%, dismissed 2.4%, granted 1.2% |
+| District Court of Appeal of Florida, Fourth District | 230 | 196 | 34 | denied 95.9%, dismissed 3.6%, granted 0.5% |
 | Appellate Court of Illinois, First District | 223 | 220 | 3 | denied 99.1%, dismissed 0.9% |
-| Court of Appeals of Michigan | 223 | 215 | 8 | denied 98.6%, dismissed 1.4% |
+| Court of Appeals of Michigan | 222 | 215 | 7 | denied 98.6%, dismissed 1.4% |
 | District of Columbia Court of Appeals | 184 | 183 | 1 | denied 96.7%, dismissed 2.2%, granted 0.5%, gvr 0.5% |
-| District Court of Appeal of Florida, First District | 156 | 150 | 6 | denied 96.7%, dismissed 3.3% |
-| _… 348 more bucket(s) in the JSON_ | | | | |
+| District Court of Appeal of Florida, First District | 157 | 150 | 7 | denied 96.7%, dismissed 3.3% |
+| _… 351 more bucket(s) in the JSON_ | | | | |
 
 ## SCOTUS cert petitions by Term
 _Live/historical slice; counts of stored rows, each counted once. Most recent 10 of 10 Term(s); the JSON artifact carries every Term and the per-fee-class detail. The filings column is exact for docketed numbers and a slight upper bound on real petitions — withheld serials still count — and is not nested with `ingested`, which can exceed it._
 
 | Term | filings (paid/IFP) | ingested | resolved | base rate | grant rate | grants | median days | complete |
 | --- | --- | --: | --: | --- | --- | --: | --: | --- |
-| 2026 | 773/1469 | 2241 | 1336 | denied 96.8%, dismissed 1.4%, granted 1.0%, gvr 0.8% | 1.8% | 24 | 61 | ✓/✓ |
+| 2026 | 791/1503 | 2294 | 1336 | denied 96.8%, dismissed 1.4%, granted 1.0%, gvr 0.8% | 1.8% | 24 | 61 | ✓/✓ |
 | 2025 | 1432/2702 | 4134 | 4036 | denied 95.2%, dismissed 2.0%, granted 1.4%, gvr 1.4% | 2.8% | 112 | 64 | ✓/✓ |
 | 2024 | 1329/2529 | 3859 | 3809 | denied 94.9%, dismissed 1.9%, granted 1.8%, gvr 1.3% | 3.2% | 120 | 63 | ✓/✓ |
 | 2023 | 1375/2848 | 4223 | 4166 | denied 94.7%, dismissed 2.0%, granted 1.7%, gvr 1.6% | 3.3% | 139 | 63 | ✓/✓ |
@@ -229,13 +229,13 @@ _Replay/backtest cells: your anchoring clock is `record/context.json`'s `decided
 ## The interim docket (applications)
 _SCOTUS application dockets (`YYAnnn` — stays, injunctions, vacaturs, and the time-extension requests that dominate the docket), split by application-Term year; raw counts of application **numbers**: a number the corpus stores under two case ids counts once, at its lowest-docket-id row among those the live channel observed (parsed or live-polled), or among all of them where none was. The rows below **ground the interim stage's scored base rate**: an application cell is scored against the grant rate pooled over the resolved substantive slice of application-Terms strictly before its own, unweighted, and only where that pooled sample clears the pre-registered per-pool floor (`INTERIM_BASE_RATE_MIN_RESOLVED` = 50); below it there is no baseline and no substitute — not this table's pack-level rate, which contains the case's own Term, and not one Term's alone (docs/salience.md). Extensions are counted so their dominance stays visible, but they never pool into any rate. Five caveats travel with the number wherever it is quoted: resolved means a machine-matched interim disposition, so the resolved slice is selected for machine-matchable resolution text and an unmatched resolution stays visibly unresolved rather than entering any denominator; withdrawn/dismissed resolutions count as ungranted; a mixed partial disposition reads denial-first; **parse coverage is uneven across Terms** (`unparsed` below), so a pooled rate blends a Term the poller covered fully with one it reached only in part; and the **scored population is narrower than the pooled one** — the interim reserve fills its slots in escalation-ladder order, so a predicted application sits systematically higher on those rungs than this cohort, and interim skill against this rate is not by itself evidence of forecast skill (docs/salience.md). This is not a salience-band product and carries no salience version. The escalation-signal columns count over **all** substantive applications in the slice, pending ones included — so their denominator is not the resolved count beside them, and they are right-censored rather than terminal. They also read each row **as at its last poll**: the columns max-latch, the application rotation re-polls only unresolved applications, and a resolved row's values are final — so a Term's columns are only as uniform as the poll recency of the rows behind them. No rate here conditions on them; the as-at-prediction values a conditioned rate would need live on the cells' own frozen contexts. Replay/backtest cells: the cert Term tables' self-selection rule applies here too — anchor only on Term rows strictly preceding `record/context.json`'s `decided_before`, an October Term._
 
-**28188** application(s): 11159 extension, 1638 substantive, 627 unknown ask, 14764 never parsed.
+**28224** application(s): 11189 extension, 1643 substantive, 628 unknown ask, 14764 never parsed.
 
-**Substantive slice:** 1619 resolved, 182 granted — grant rate 11.2% (n=1619). Escalation signals: response requested 314, referred to the Court 886, with amicus 143.
+**Substantive slice:** 1623 resolved, 182 granted — grant rate 11.2% (n=1623). Escalation signals: response requested 314, referred to the Court 886, with amicus 143.
 
 | Term | applications | extension | substantive | unknown | unparsed | resolved (subst.) | granted | grant rate | resp. requested | referred | amicus |
 | --- | --: | --: | --: | --: | --: | --: | --: | --- | --: | --: | --: |
-| 2026 | 881 | 703 | 142 | 36 | 0 | 139 | 11 | 7.9% (n=139) | 21 | 45 | 22 |
+| 2026 | 917 | 733 | 147 | 37 | 0 | 143 | 11 | 7.7% (n=143) | 21 | 45 | 22 |
 | 2025 | 1467 | 1181 | 227 | 59 | 0 | 226 | 17 | 7.5% (n=226) | 27 | 107 | 27 |
 | 2024 | 1295 | 1040 | 194 | 61 | 0 | 194 | 16 | 8.2% (n=194) | 47 | 123 | 36 |
 | 2023 | 1177 | 996 | 127 | 54 | 0 | 127 | 18 | 14.2% (n=127) | 36 | 89 | 16 |
@@ -294,21 +294,21 @@ _SCOTUS cases whose cert grant opened a merits proceeding — a plain or partial
 ## Per-Justice merits votes (complete lineups)
 _Each Justice's votes on the signed decisions whose writings seat every Justice, by the October Term of the opinions listing (the decision's Term). Per curiams and lineups the record could not seat are counted in `documents` only, and they are not missing at random: summary reversals, which lean toward disturbing, are among them. **With judgment** is of `sat`, and a vote in part on each side is in `sat` and on neither side. **Disturb** is of the whole-side votes on a plain affirmed, reversed or vacated judgment: with the judgment where it was reversed or vacated, in dissent where it was affirmed. A DIG, an equally divided Court and a mixed judgment are left out, so this axis is narrower than the merits section's disturbed rate and not comparable with it. A merits forecast pools only the Terms **strictly before** its case's grant Term. Pairwise agreement counts are in `statpack.json` (`justice_votes.terms[].pairs`). Under each Term's heading, **lineup shapes** counts two shapes among its complete decisions: **unanimous**, every sitting Justice wholly with the judgment, and **ideological split**, the sitting Justices appointed by a Republican president with the judgment and every other sitting Justice in dissent. Every other complete decision is some other division. Complete decisions leave out the documents whose lineup could not be seated in full, divided ones among them, so the unanimous share is of the decisions seated._
 
-### OT2026: 1 of 3 document(s) complete, 1 with a plain judgment
+### OT2026: 25 of 33 document(s) complete, 24 with a plain judgment
 
-Lineup shapes: 1 unanimous (100.0%), 0 ideological split (0.0%), of 1 complete decision(s).
+Lineup shapes: 8 unanimous (32.0%), 8 ideological split (32.0%), of 25 complete decision(s).
 
 | Justice | Sat | With judgment | In part | Disturb |
 | --- | ---: | ---: | ---: | ---: |
-| Alito | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Barrett | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Gorsuch | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Jackson | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Kagan | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Kavanaugh | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Roberts | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Sotomayor | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
-| Thomas | 1 | 1 (100.0%) | 0 | 1 of 1 (100.0%) |
+| Alito | 25 | 20 (80.0%) | 0 | 17 of 24 (70.8%) |
+| Barrett | 25 | 22 (88.0%) | 0 | 17 of 24 (70.8%) |
+| Gorsuch | 25 | 20 (80.0%) | 0 | 17 of 24 (70.8%) |
+| Jackson | 25 | 13 (52.0%) | 2 | 9 of 22 (40.9%) |
+| Kagan | 25 | 15 (60.0%) | 2 | 11 of 22 (50.0%) |
+| Kavanaugh | 25 | 23 (92.0%) | 1 | 18 of 23 (78.3%) |
+| Roberts | 25 | 25 (100.0%) | 0 | 19 of 24 (79.2%) |
+| Sotomayor | 25 | 14 (56.0%) | 1 | 10 of 23 (43.5%) |
+| Thomas | 25 | 20 (80.0%) | 0 | 17 of 24 (70.8%) |
 
 ### OT2025: 54 of 73 document(s) complete, 53 with a plain judgment
 
