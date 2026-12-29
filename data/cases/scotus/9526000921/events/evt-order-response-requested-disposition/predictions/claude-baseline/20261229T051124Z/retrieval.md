@@ -1,0 +1,6 @@
+# Retrieval log
+
+- `metrics/statpack.md` and `metrics/statpack.json` (interim section, per-Term rows and applicant-class table) read for base rates.
+- `uv run fedcourts query --court scotus --disposition granted --include-applications --limit 8` — returned 8 rows, all time-extension applications; nothing usable. stderr: `ranged corpus reads: 4 GET(s), 851968 byte(s)`.
+- CourtListener MCP `search` (type o, court ca1, filed after 2026-01-01, q: "Continuum of Care" HUD "notice of funding opportunity" Washington v. HUD) — 1 result: State of Washington v. HUD, 171 F.4th 473 (1st Cir. Apr. 1, 2026), the earlier FY25-NOFO appeal the application cites. Not read in full; it concerns a different NOFO and posture.
+- `websearch` `web_search` ("Supreme Court HUD Continuum of Care stay application National Alliance to End Homelessness First Circuit December 2026") — 5 results: the Court's docket page for 26A921 (matches snapshot), a Senate press release and a Justia summary on the April 2026 First Circuit ruling, HUD's CoC competition page (September 2026 First Circuit stay), and a prediction-market page on whether HUD awards the grants by Dec 31, 2026 (a different question from this application's disposition; snippet only, not opened, not used).
