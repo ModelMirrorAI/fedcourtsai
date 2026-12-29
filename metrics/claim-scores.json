@@ -3066,24 +3066,24 @@
   },
   "forward_claim": {
     "by_predictor": {
-      "claude-baseline": 6,
-      "codex-baseline": 6,
-      "gemini-baseline": 6
+      "claude-baseline": 9,
+      "codex-baseline": 9,
+      "gemini-baseline": 9
     },
-    "claimed_forward": 3279,
-    "excluded": 18,
+    "claimed_forward": 3315,
+    "excluded": 27,
     "policy": "exclude"
   },
   "frozen_process": {
     "digests": [
-      "sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14",
-      "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
-      "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
-      "sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0",
-      "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
-      "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963"
+      "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e",
+      "sha256:738e95ec4584a818ebe8b3b3fe4ed15b21267683a2517c87d5c037100448cdcc",
+      "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42",
+      "sha256:d35f63ecb00d66bed2bac3ad7c5d531a17cbdbc3ffce07c2463cff8b685b66d0",
+      "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c",
+      "sha256:fc9624d5200b7e781fce6813faa7905fd0c1c92d47dfff1e744b2a2afcb545e4"
     ],
-    "since": "2026-12-20T04:40:32Z",
+    "since": "2026-12-23T22:41:44Z",
     "windows": [
       {
         "closes": "2026-10-11T12:00:00Z",
@@ -3550,7 +3550,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-23T22:41:44Z",
         "digest": "sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14",
         "label": "proc-v30",
         "opens": "2026-12-20T04:40:32Z",
@@ -3558,7 +3558,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-23T22:41:44Z",
         "digest": "sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0",
         "label": "proc-v30",
         "opens": "2026-12-20T04:40:32Z",
@@ -3566,17 +3566,41 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-23T22:41:44Z",
         "digest": "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963",
         "label": "proc-v30",
         "opens": "2026-12-20T04:40:32Z",
+        "predictor_id": "gemini-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:fc9624d5200b7e781fce6813faa7905fd0c1c92d47dfff1e744b2a2afcb545e4",
+        "label": "proc-v31",
+        "opens": "2026-12-23T22:41:44Z",
+        "predictor_id": "claude-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:738e95ec4584a818ebe8b3b3fe4ed15b21267683a2517c87d5c037100448cdcc",
+        "label": "proc-v31",
+        "opens": "2026-12-23T22:41:44Z",
+        "predictor_id": "codex-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:d35f63ecb00d66bed2bac3ad7c5d531a17cbdbc3ffce07c2463cff8b685b66d0",
+        "label": "proc-v31",
+        "opens": "2026-12-23T22:41:44Z",
         "predictor_id": "gemini-baseline",
         "revoked_at": null
       }
     ]
   },
   "leakage_exclusion": {
-    "assessed": 3279,
+    "assessed": 3315,
     "by_predictor": {
       "gemini-baseline": 4
     },

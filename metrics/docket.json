@@ -1,72 +1,72 @@
 {
   "application_topics": {
     "agree": 224,
-    "batches": 10,
-    "docket_only_cases": 2210,
+    "batches": 11,
+    "docket_only_cases": 2212,
     "floor": 0.3817427385892116,
-    "frame_rows": 2265,
-    "labeled_cases": 2265,
+    "frame_rows": 2271,
+    "labeled_cases": 2271,
     "labeler": "claude-code/claude-opus-5-5",
-    "matched_cases": 2265,
+    "matched_cases": 2271,
     "n": 241,
     "reference_rows": 241,
     "section": {
       "buckets": [
         {
-          "cases": 983,
+          "cases": 984,
           "dispositions": [
             {
-              "count": 819,
+              "count": 820,
               "disposition": "denied",
-              "share": 0.8382804503582395
+              "share": 0.8384458077709611
             },
             {
               "count": 144,
               "disposition": "granted",
-              "share": 0.1473899692937564
+              "share": 0.147239263803681
             },
             {
               "count": 13,
               "disposition": "withdrawn",
-              "share": 0.01330603889457523
+              "share": 0.013292433537832311
             },
             {
               "count": 1,
               "disposition": "dismissed",
-              "share": 0.0010235414534288639
+              "share": 0.0010224948875255625
             }
           ],
           "key": "unclassifiable",
           "open": 6,
-          "resolved": 977
+          "resolved": 978
         },
         {
-          "cases": 563,
+          "cases": 564,
           "dispositions": [
             {
-              "count": 500,
+              "count": 501,
               "disposition": "denied",
-              "share": 0.9025270758122743
+              "share": 0.9027027027027027
             },
             {
               "count": 46,
               "disposition": "granted",
-              "share": 0.08303249097472924
+              "share": 0.08288288288288288
             },
             {
               "count": 7,
               "disposition": "withdrawn",
-              "share": 0.01263537906137184
+              "share": 0.012612612612612612
             },
             {
               "count": 1,
               "disposition": "dismissed",
-              "share": 0.0018050541516245488
+              "share": 0.0018018018018018018
             }
           ],
           "key": "habeas-and-postconviction",
           "open": 9,
-          "resolved": 554
+          "resolved": 555
         },
         {
           "cases": 192,
@@ -92,27 +92,27 @@
           "resolved": 190
         },
         {
-          "cases": 136,
+          "cases": 138,
           "dispositions": [
             {
-              "count": 119,
+              "count": 121,
               "disposition": "denied",
-              "share": 0.8947368421052632
+              "share": 0.8962962962962963
             },
             {
               "count": 13,
               "disposition": "granted",
-              "share": 0.09774436090225563
+              "share": 0.0962962962962963
             },
             {
               "count": 1,
               "disposition": "withdrawn",
-              "share": 0.007518796992481203
+              "share": 0.007407407407407408
             }
           ],
           "key": "civil-procedure",
           "open": 3,
-          "resolved": 133
+          "resolved": 135
         },
         {
           "cases": 92,
@@ -256,27 +256,27 @@
           "resolved": 23
         },
         {
-          "cases": 15,
+          "cases": 17,
           "dispositions": [
             {
-              "count": 10,
+              "count": 11,
               "disposition": "denied",
-              "share": 0.7142857142857143
+              "share": 0.7333333333333333
             },
             {
               "count": 3,
               "disposition": "withdrawn",
-              "share": 0.21428571428571427
+              "share": 0.2
             },
             {
               "count": 1,
               "disposition": "granted",
-              "share": 0.07142857142857142
+              "share": 0.06666666666666667
             }
           ],
           "key": "constitutional-rights",
-          "open": 1,
-          "resolved": 14
+          "open": 2,
+          "resolved": 15
         },
         {
           "cases": 13,
@@ -345,7 +345,7 @@
       "court": "scotus",
       "group_by": "qp_topic",
       "live_slice": true,
-      "scope_note": "Labeled applications only \u2014 2265 of 2271 in-frame live-slice applications labeled, 2210 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 10's extract counted 2265 application(s) in the frame it cut from, of which the artifact held 2265 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2024 drawn from the 2024 outside it by no factor \u2014 the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2024 were drawn.",
+      "scope_note": "Labeled applications only \u2014 2271 of 2277 in-frame live-slice applications labeled, 2212 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 11's extract counted 2271 application(s) in the frame it cut from, of which the artifact held 2271 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2030 drawn from the 2030 outside it by no factor \u2014 the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2030 were drawn.",
       "title": "Emergency applications by topic (`qp-topic-v1`)",
       "weighted": true
     },
@@ -353,12 +353,12 @@
       {
         "label": "unclassifiable",
         "reference_rows": 92,
-        "rows": 983
+        "rows": 984
       },
       {
         "label": "habeas-and-postconviction",
         "reference_rows": 43,
-        "rows": 563
+        "rows": 564
       },
       {
         "label": "criminal-law",
@@ -368,7 +368,7 @@
       {
         "label": "civil-procedure",
         "reference_rows": 24,
-        "rows": 136
+        "rows": 138
       },
       {
         "label": "immigration",
@@ -408,7 +408,7 @@
       {
         "label": "constitutional-rights",
         "reference_rows": 7,
-        "rows": 15
+        "rows": 17
       },
       {
         "label": "sovereignty-and-foreign-relations",
@@ -444,14 +444,14 @@
       "tax"
     ]
   },
-  "corpus_rows": 2154877,
-  "corpus_through": "2026-12-21",
+  "corpus_rows": 2154966,
+  "corpus_through": "2026-12-28",
   "coverage": {
-    "census_filings": 46982,
-    "live_slice_resolved": 59010,
-    "live_slice_rows": 60424
+    "census_filings": 47034,
+    "live_slice_resolved": 59035,
+    "live_slice_rows": 60513
   },
-  "open": 2064900,
+  "open": 2064964,
   "petition_docket_topics": {
     "agree": 233,
     "batches": 1,
@@ -459,13 +459,13 @@
     "frame_rows": 7146,
     "labeled_cases": 1200,
     "labeler": "claude-code/claude-opus-5-5",
-    "matched_cases": 1195,
+    "matched_cases": 1192,
     "n": 240,
     "reference_rows": 240,
     "section": {
       "buckets": [
         {
-          "cases": 510,
+          "cases": 507,
           "dispositions": [
             {
               "count": 446,
@@ -489,7 +489,7 @@
             }
           ],
           "key": "unclassifiable",
-          "open": 7,
+          "open": 4,
           "resolved": 503
         },
         {
@@ -787,16 +787,16 @@
       "court": "scotus",
       "group_by": "qp_topic",
       "live_slice": true,
-      "scope_note": "Docket-read petitions only \u2014 1195 of 46994 in-scope ingested rows labeled from caption, court below and docket entries; primaries only; not docket-representative. Those counts are raw rows, and so are the bucket counts, each row counted once. The labeling frame is not the scope: it is the petitions this project keeps a case directory for that held no stored questions-presented text when their docket was read, a selection and not a sample of the docket, so most in-scope rows outside the labeled count were never in the frame and no weighting recovers the docket. The labels are read from different inputs than the question-presented cut, so the two are never pooled. 5 petition(s) labeled from the docket are also labeled in the question-presented labels file; the label read from the questions is the one published, and they are left out here. A row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the petitions are about; how much a docket holds before the Court acts also tracks how the petition fared, so the disposition split across buckets is partly a split on docket thickness and the base-rate column is not comparable to the sections above. Batch 1's extract counted 7146 petition(s) in the frame it cut from, and the artifact held 1200 labeled row(s) once it landed (at most 16.8% of that frame). Both counts are that batch's, at its own corpus vintage rather than this pack's, and the second is not a part of the first: the frame moves both ways between batches, a newly listed petition entering it and one whose questions are stored leaving it while its labeled row stays. Of the labeled rows here, 240 are reference-block members, decided petitions carried in every batch, and 955 were filled newest Term first, so this mix is weighted toward the newest Terms and the reference block and is not the frame's until every petition in it is labeled: a Term the fill has not reached holds only its reference-block rows, or none. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
+      "scope_note": "Docket-read petitions only \u2014 1192 of 47047 in-scope ingested rows labeled from caption, court below and docket entries; primaries only; not docket-representative. Those counts are raw rows, and so are the bucket counts, each row counted once. The labeling frame is not the scope: it is the petitions this project keeps a case directory for that held no stored questions-presented text when their docket was read, a selection and not a sample of the docket, so most in-scope rows outside the labeled count were never in the frame and no weighting recovers the docket. The labels are read from different inputs than the question-presented cut, so the two are never pooled. 8 petition(s) labeled from the docket are also labeled in the question-presented labels file; the label read from the questions is the one published, and they are left out here. A row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the petitions are about; how much a docket holds before the Court acts also tracks how the petition fared, so the disposition split across buckets is partly a split on docket thickness and the base-rate column is not comparable to the sections above. Batch 1's extract counted 7146 petition(s) in the frame it cut from, and the artifact held 1200 labeled row(s) once it landed (at most 16.8% of that frame). Both counts are that batch's, at its own corpus vintage rather than this pack's, and the second is not a part of the first: the frame moves both ways between batches, a newly listed petition entering it and one whose questions are stored leaving it while its labeled row stays. Of the labeled rows here, 240 are reference-block members, decided petitions carried in every batch, and 952 were filled newest Term first, so this mix is weighted toward the newest Terms and the reference block and is not the frame's until every petition in it is labeled: a Term the fill has not reached holds only its reference-block rows, or none. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
       "title": "Cert petitions with no stored questions by topic, read from the docket (`qp-topic-v2`)",
       "weighted": true
     },
-    "superseded_cases": 5,
+    "superseded_cases": 8,
     "support": [
       {
         "label": "unclassifiable",
         "reference_rows": 81,
-        "rows": 510
+        "rows": 507
       },
       {
         "label": "immigration",
@@ -889,446 +889,446 @@
     ]
   },
   "qp_topics": {
-    "agree": 307,
-    "batches": 18,
+    "agree": 311,
+    "batches": 19,
     "floor": 0.23076923076923078,
-    "frame_rows": 16050,
-    "labeled_cases": 15294,
+    "frame_rows": null,
+    "labeled_cases": 16098,
     "labeler": "claude-code/claude-opus-5-5",
-    "matched_cases": 15290,
+    "matched_cases": 16094,
     "n": 351,
     "reference_rows": 353,
     "section": {
       "buckets": [
         {
-          "cases": 5521,
+          "cases": 5930,
           "dispositions": [
             {
-              "count": 5320,
+              "count": 5721,
               "disposition": "denied",
-              "share": 0.9665697674418605
+              "share": 0.9678565386567417
             },
             {
-              "count": 114,
+              "count": 115,
               "disposition": "gvr",
-              "share": 0.02071220930232558
-            },
-            {
-              "count": 45,
-              "disposition": "granted",
-              "share": 0.008175872093023256
-            },
-            {
-              "count": 25,
-              "disposition": "dismissed",
-              "share": 0.004542151162790698
-            }
-          ],
-          "key": "criminal-law",
-          "open": 17,
-          "resolved": 5504
-        },
-        {
-          "cases": 2362,
-          "dispositions": [
-            {
-              "count": 2212,
-              "disposition": "denied",
-              "share": 0.9473233404710921
-            },
-            {
-              "count": 54,
-              "disposition": "dismissed",
-              "share": 0.023126338329764455
+              "share": 0.019455252918287938
             },
             {
               "count": 50,
               "disposition": "granted",
-              "share": 0.021413276231263382
-            },
-            {
-              "count": 19,
-              "disposition": "gvr",
-              "share": 0.008137044967880086
-            }
-          ],
-          "key": "civil-procedure",
-          "open": 27,
-          "resolved": 2335
-        },
-        {
-          "cases": 1637,
-          "dispositions": [
-            {
-              "count": 1580,
-              "disposition": "denied",
-              "share": 0.9663608562691132
-            },
-            {
-              "count": 28,
-              "disposition": "dismissed",
-              "share": 0.01712538226299694
-            },
-            {
-              "count": 17,
-              "disposition": "granted",
-              "share": 0.010397553516819572
-            },
-            {
-              "count": 10,
-              "disposition": "gvr",
-              "share": 0.0061162079510703364
-            }
-          ],
-          "key": "habeas-and-postconviction",
-          "open": 2,
-          "resolved": 1635
-        },
-        {
-          "cases": 1514,
-          "dispositions": [
-            {
-              "count": 1415,
-              "disposition": "denied",
-              "share": 0.9445927903871829
-            },
-            {
-              "count": 37,
-              "disposition": "dismissed",
-              "share": 0.024699599465954607
-            },
-            {
-              "count": 30,
-              "disposition": "granted",
-              "share": 0.020026702269692925
-            },
-            {
-              "count": 16,
-              "disposition": "gvr",
-              "share": 0.010680907877169559
-            }
-          ],
-          "key": "constitutional-rights",
-          "open": 16,
-          "resolved": 1498
-        },
-        {
-          "cases": 666,
-          "dispositions": [
-            {
-              "count": 613,
-              "disposition": "denied",
-              "share": 0.9344512195121951
-            },
-            {
-              "count": 21,
-              "disposition": "granted",
-              "share": 0.03201219512195122
-            },
-            {
-              "count": 18,
-              "disposition": "dismissed",
-              "share": 0.027439024390243903
-            },
-            {
-              "count": 4,
-              "disposition": "gvr",
-              "share": 0.006097560975609756
-            }
-          ],
-          "key": "employment-and-antidiscrimination",
-          "open": 10,
-          "resolved": 656
-        },
-        {
-          "cases": 647,
-          "dispositions": [
-            {
-              "count": 596,
-              "disposition": "denied",
-              "share": 0.9297971918876755
-            },
-            {
-              "count": 34,
-              "disposition": "gvr",
-              "share": 0.0530421216848674
-            },
-            {
-              "count": 10,
-              "disposition": "granted",
-              "share": 0.015600624024960999
-            },
-            {
-              "count": 1,
-              "disposition": "dismissed",
-              "share": 0.0015600624024961
-            }
-          ],
-          "key": "firearms",
-          "open": 6,
-          "resolved": 641
-        },
-        {
-          "cases": 610,
-          "dispositions": [
-            {
-              "count": 509,
-              "disposition": "denied",
-              "share": 0.8627118644067797
-            },
-            {
-              "count": 36,
-              "disposition": "granted",
-              "share": 0.061016949152542375
+              "share": 0.00845880561664693
             },
             {
               "count": 25,
               "disposition": "dismissed",
-              "share": 0.0423728813559322
-            },
-            {
-              "count": 20,
-              "disposition": "gvr",
-              "share": 0.03389830508474576
+              "share": 0.004229402808323465
             }
           ],
-          "key": "business-and-financial-regulation",
-          "open": 20,
-          "resolved": 590
+          "key": "criminal-law",
+          "open": 19,
+          "resolved": 5911
         },
         {
-          "cases": 532,
+          "cases": 2427,
           "dispositions": [
             {
-              "count": 474,
+              "count": 2269,
               "disposition": "denied",
-              "share": 0.92578125
+              "share": 0.9473903966597077
             },
             {
-              "count": 26,
-              "disposition": "granted",
-              "share": 0.05078125
-            },
-            {
-              "count": 8,
-              "disposition": "gvr",
-              "share": 0.015625
-            },
-            {
-              "count": 4,
+              "count": 54,
               "disposition": "dismissed",
-              "share": 0.0078125
-            }
-          ],
-          "key": "first-amendment",
-          "open": 20,
-          "resolved": 512
-        },
-        {
-          "cases": 515,
-          "dispositions": [
-            {
-              "count": 476,
-              "disposition": "denied",
-              "share": 0.9296875
+              "share": 0.02254697286012526
             },
             {
-              "count": 35,
+              "count": 53,
+              "disposition": "granted",
+              "share": 0.022129436325678497
+            },
+            {
+              "count": 19,
+              "disposition": "gvr",
+              "share": 0.007933194154488519
+            }
+          ],
+          "key": "civil-procedure",
+          "open": 32,
+          "resolved": 2395
+        },
+        {
+          "cases": 1770,
+          "dispositions": [
+            {
+              "count": 1710,
+              "disposition": "denied",
+              "share": 0.9682899207248018
+            },
+            {
+              "count": 28,
               "disposition": "dismissed",
-              "share": 0.068359375
-            },
-            {
-              "count": 1,
-              "disposition": "granted",
-              "share": 0.001953125
-            }
-          ],
-          "key": "unclassifiable",
-          "open": 3,
-          "resolved": 512
-        },
-        {
-          "cases": 426,
-          "dispositions": [
-            {
-              "count": 339,
-              "disposition": "denied",
-              "share": 0.8168674698795181
-            },
-            {
-              "count": 52,
-              "disposition": "granted",
-              "share": 0.12530120481927712
-            },
-            {
-              "count": 20,
-              "disposition": "gvr",
-              "share": 0.04819277108433735
-            },
-            {
-              "count": 4,
-              "disposition": "dismissed",
-              "share": 0.00963855421686747
-            }
-          ],
-          "key": "administrative-law-and-benefit-programs",
-          "open": 11,
-          "resolved": 415
-        },
-        {
-          "cases": 262,
-          "dispositions": [
-            {
-              "count": 213,
-              "disposition": "denied",
-              "share": 0.83203125
-            },
-            {
-              "count": 26,
-              "disposition": "granted",
-              "share": 0.1015625
-            },
-            {
-              "count": 15,
-              "disposition": "gvr",
-              "share": 0.05859375
-            },
-            {
-              "count": 2,
-              "disposition": "dismissed",
-              "share": 0.0078125
-            }
-          ],
-          "key": "sovereignty-and-foreign-relations",
-          "open": 6,
-          "resolved": 256
-        },
-        {
-          "cases": 220,
-          "dispositions": [
-            {
-              "count": 207,
-              "disposition": "denied",
-              "share": 0.9452054794520548
-            },
-            {
-              "count": 10,
-              "disposition": "granted",
-              "share": 0.045662100456621
-            },
-            {
-              "count": 2,
-              "disposition": "gvr",
-              "share": 0.0091324200913242
-            }
-          ],
-          "key": "intellectual-property",
-          "open": 1,
-          "resolved": 219
-        },
-        {
-          "cases": 115,
-          "dispositions": [
-            {
-              "count": 109,
-              "disposition": "denied",
-              "share": 0.956140350877193
-            },
-            {
-              "count": 5,
-              "disposition": "granted",
-              "share": 0.043859649122807015
-            }
-          ],
-          "key": "tax",
-          "open": 1,
-          "resolved": 114
-        },
-        {
-          "cases": 102,
-          "dispositions": [
-            {
-              "count": 78,
-              "disposition": "denied",
-              "share": 0.8210526315789474
-            },
-            {
-              "count": 12,
-              "disposition": "granted",
-              "share": 0.12631578947368421
-            },
-            {
-              "count": 5,
-              "disposition": "gvr",
-              "share": 0.05263157894736842
-            }
-          ],
-          "key": "environment-energy-and-property",
-          "open": 7,
-          "resolved": 95
-        },
-        {
-          "cases": 100,
-          "dispositions": [
-            {
-              "count": 73,
-              "disposition": "denied",
-              "share": 0.7934782608695652
-            },
-            {
-              "count": 8,
-              "disposition": "granted",
-              "share": 0.08695652173913043
-            },
-            {
-              "count": 6,
-              "disposition": "gvr",
-              "share": 0.06521739130434782
-            },
-            {
-              "count": 5,
-              "disposition": "dismissed",
-              "share": 0.05434782608695652
-            }
-          ],
-          "key": "election-law",
-          "open": 8,
-          "resolved": 92
-        },
-        {
-          "cases": 61,
-          "dispositions": [
-            {
-              "count": 35,
-              "disposition": "denied",
-              "share": 0.6140350877192983
+              "share": 0.015855039637599093
             },
             {
               "count": 18,
               "disposition": "granted",
-              "share": 0.3157894736842105
+              "share": 0.010192525481313703
             },
             {
-              "count": 3,
+              "count": 10,
               "disposition": "gvr",
-              "share": 0.05263157894736842
+              "share": 0.0056625141562853904
+            }
+          ],
+          "key": "habeas-and-postconviction",
+          "open": 4,
+          "resolved": 1766
+        },
+        {
+          "cases": 1563,
+          "dispositions": [
+            {
+              "count": 1455,
+              "disposition": "denied",
+              "share": 0.9448051948051948
+            },
+            {
+              "count": 37,
+              "disposition": "dismissed",
+              "share": 0.024025974025974027
+            },
+            {
+              "count": 32,
+              "disposition": "granted",
+              "share": 0.02077922077922078
+            },
+            {
+              "count": 16,
+              "disposition": "gvr",
+              "share": 0.01038961038961039
+            }
+          ],
+          "key": "constitutional-rights",
+          "open": 23,
+          "resolved": 1540
+        },
+        {
+          "cases": 694,
+          "dispositions": [
+            {
+              "count": 632,
+              "disposition": "denied",
+              "share": 0.9253294289897511
+            },
+            {
+              "count": 27,
+              "disposition": "granted",
+              "share": 0.03953147877013177
+            },
+            {
+              "count": 19,
+              "disposition": "dismissed",
+              "share": 0.027818448023426062
+            },
+            {
+              "count": 5,
+              "disposition": "gvr",
+              "share": 0.007320644216691069
+            }
+          ],
+          "key": "employment-and-antidiscrimination",
+          "open": 11,
+          "resolved": 683
+        },
+        {
+          "cases": 686,
+          "dispositions": [
+            {
+              "count": 634,
+              "disposition": "denied",
+              "share": 0.9323529411764706
+            },
+            {
+              "count": 34,
+              "disposition": "gvr",
+              "share": 0.05
+            },
+            {
+              "count": 11,
+              "disposition": "granted",
+              "share": 0.016176470588235296
             },
             {
               "count": 1,
               "disposition": "dismissed",
-              "share": 0.017543859649122806
+              "share": 0.0014705882352941176
+            }
+          ],
+          "key": "firearms",
+          "open": 6,
+          "resolved": 680
+        },
+        {
+          "cases": 625,
+          "dispositions": [
+            {
+              "count": 513,
+              "disposition": "denied",
+              "share": 0.8535773710482529
+            },
+            {
+              "count": 42,
+              "disposition": "granted",
+              "share": 0.06988352745424292
+            },
+            {
+              "count": 26,
+              "disposition": "dismissed",
+              "share": 0.04326123128119801
+            },
+            {
+              "count": 20,
+              "disposition": "gvr",
+              "share": 0.033277870216306155
+            }
+          ],
+          "key": "business-and-financial-regulation",
+          "open": 24,
+          "resolved": 601
+        },
+        {
+          "cases": 547,
+          "dispositions": [
+            {
+              "count": 486,
+              "disposition": "denied",
+              "share": 0.9239543726235742
+            },
+            {
+              "count": 28,
+              "disposition": "granted",
+              "share": 0.053231939163498096
+            },
+            {
+              "count": 8,
+              "disposition": "gvr",
+              "share": 0.015209125475285171
+            },
+            {
+              "count": 4,
+              "disposition": "dismissed",
+              "share": 0.0076045627376425855
+            }
+          ],
+          "key": "first-amendment",
+          "open": 21,
+          "resolved": 526
+        },
+        {
+          "cases": 536,
+          "dispositions": [
+            {
+              "count": 497,
+              "disposition": "denied",
+              "share": 0.9324577861163227
+            },
+            {
+              "count": 35,
+              "disposition": "dismissed",
+              "share": 0.06566604127579738
+            },
+            {
+              "count": 1,
+              "disposition": "granted",
+              "share": 0.001876172607879925
+            }
+          ],
+          "key": "unclassifiable",
+          "open": 3,
+          "resolved": 533
+        },
+        {
+          "cases": 437,
+          "dispositions": [
+            {
+              "count": 343,
+              "disposition": "denied",
+              "share": 0.8070588235294117
+            },
+            {
+              "count": 57,
+              "disposition": "granted",
+              "share": 0.13411764705882354
+            },
+            {
+              "count": 21,
+              "disposition": "gvr",
+              "share": 0.04941176470588235
+            },
+            {
+              "count": 4,
+              "disposition": "dismissed",
+              "share": 0.009411764705882352
+            }
+          ],
+          "key": "administrative-law-and-benefit-programs",
+          "open": 12,
+          "resolved": 425
+        },
+        {
+          "cases": 267,
+          "dispositions": [
+            {
+              "count": 218,
+              "disposition": "denied",
+              "share": 0.8352490421455939
+            },
+            {
+              "count": 26,
+              "disposition": "granted",
+              "share": 0.09961685823754789
+            },
+            {
+              "count": 15,
+              "disposition": "gvr",
+              "share": 0.05747126436781609
+            },
+            {
+              "count": 2,
+              "disposition": "dismissed",
+              "share": 0.007662835249042145
+            }
+          ],
+          "key": "sovereignty-and-foreign-relations",
+          "open": 6,
+          "resolved": 261
+        },
+        {
+          "cases": 222,
+          "dispositions": [
+            {
+              "count": 207,
+              "disposition": "denied",
+              "share": 0.9366515837104072
+            },
+            {
+              "count": 12,
+              "disposition": "granted",
+              "share": 0.05429864253393665
+            },
+            {
+              "count": 2,
+              "disposition": "gvr",
+              "share": 0.00904977375565611
+            }
+          ],
+          "key": "intellectual-property",
+          "open": 1,
+          "resolved": 221
+        },
+        {
+          "cases": 120,
+          "dispositions": [
+            {
+              "count": 113,
+              "disposition": "denied",
+              "share": 0.9495798319327731
+            },
+            {
+              "count": 6,
+              "disposition": "granted",
+              "share": 0.05042016806722689
+            }
+          ],
+          "key": "tax",
+          "open": 1,
+          "resolved": 119
+        },
+        {
+          "cases": 104,
+          "dispositions": [
+            {
+              "count": 79,
+              "disposition": "denied",
+              "share": 0.8144329896907216
+            },
+            {
+              "count": 13,
+              "disposition": "granted",
+              "share": 0.13402061855670103
+            },
+            {
+              "count": 5,
+              "disposition": "gvr",
+              "share": 0.05154639175257732
+            }
+          ],
+          "key": "environment-energy-and-property",
+          "open": 7,
+          "resolved": 97
+        },
+        {
+          "cases": 103,
+          "dispositions": [
+            {
+              "count": 74,
+              "disposition": "denied",
+              "share": 0.7789473684210526
+            },
+            {
+              "count": 9,
+              "disposition": "granted",
+              "share": 0.09473684210526316
+            },
+            {
+              "count": 7,
+              "disposition": "gvr",
+              "share": 0.07368421052631578
+            },
+            {
+              "count": 5,
+              "disposition": "dismissed",
+              "share": 0.05263157894736842
+            }
+          ],
+          "key": "election-law",
+          "open": 8,
+          "resolved": 95
+        },
+        {
+          "cases": 63,
+          "dispositions": [
+            {
+              "count": 36,
+              "disposition": "denied",
+              "share": 0.6101694915254238
+            },
+            {
+              "count": 19,
+              "disposition": "granted",
+              "share": 0.3220338983050847
+            },
+            {
+              "count": 3,
+              "disposition": "gvr",
+              "share": 0.05084745762711865
+            },
+            {
+              "count": 1,
+              "disposition": "dismissed",
+              "share": 0.01694915254237288
             }
           ],
           "key": "immigration",
           "open": 4,
-          "resolved": 57
+          "resolved": 59
         }
       ],
       "cert_stage": true,
       "court": "scotus",
       "group_by": "qp_topic",
       "live_slice": true,
-      "scope_note": "QP-bearing rows only \u2014 15290 of 46994 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket \u2014 QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 31704 unlabeled row(s) span two gaps at once \u2014 rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up \u2014 and batch 18's extract sized the second: it counted 16050 QP-bearing row(s) in the frame it cut from, of which the artifact held 15294 labeled (95.3%). Both counts are batch 18's, taken at its own corpus vintage rather than this pack's: the frame grows with every pull while the labeled count moves only when a batch lands, so read that share as a ceiling on the share of the frame as it now stands, not as a reading of this blob. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 14937 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing frame batch 18's extract counted. Both count once here, so the reference block \u2014 grant-enriched by design and carrying no sampling weights \u2014 is over-represented by at least about 1.1x \u2014 row for row, how much likelier a reference row was to be included than a drawn one when batch 18 landed: 353 carried in with certainty against 14941 drawn from the 15697 QP-bearing row(s) outside the block that batch's extract counted. Measured against that frame rather than bounded over rows no batch could reach \u2014 and a floor rather than a ceiling at this pack's vintage, since the frame grows with every pull while the drawn count waits for the next batch. It closes to 1.0x as the frame is labeled, which a bound over unreachable rows never does, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
+      "scope_note": "QP-bearing rows only \u2014 16094 of 47047 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket \u2014 QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 30953 unlabeled row(s) span two gaps at once \u2014 rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up \u2014 and the labels artifact records neither size, so what share of the QP-bearing frame is labeled is not a number this cut can state. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 15741 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing part of the 46694 in-scope row(s) outside that block (the 30953 still unlabeled, plus these). Both count once here, so the reference block \u2014 grant-enriched by design and carrying no sampling weights \u2014 is over-represented by at most about 3.0x \u2014 an upper bound over the whole of that block-outside count, because how many of those rows carry a questions-presented text is unrecorded. A bound taken that way does not converge: when the last QP-bearing row is labeled the distortion has closed while this figure, whose denominator keeps counting rows no batch could reach, still will not read 1.0x, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
       "title": "Cert petitions by question-presented topic (`qp-topic-v0`)",
       "weighted": true
     },
@@ -1336,82 +1336,82 @@
       {
         "label": "criminal-law",
         "reference_rows": 81,
-        "rows": 5521
+        "rows": 5930
       },
       {
         "label": "civil-procedure",
         "reference_rows": 55,
-        "rows": 2362
+        "rows": 2427
       },
       {
         "label": "habeas-and-postconviction",
         "reference_rows": 14,
-        "rows": 1637
+        "rows": 1770
       },
       {
         "label": "constitutional-rights",
         "reference_rows": 36,
-        "rows": 1514
+        "rows": 1563
       },
       {
         "label": "employment-and-antidiscrimination",
         "reference_rows": 18,
-        "rows": 666
+        "rows": 694
       },
       {
         "label": "firearms",
         "reference_rows": 35,
-        "rows": 647
+        "rows": 686
       },
       {
         "label": "business-and-financial-regulation",
         "reference_rows": 21,
-        "rows": 610
+        "rows": 625
       },
       {
         "label": "first-amendment",
         "reference_rows": 13,
-        "rows": 532
+        "rows": 547
       },
       {
         "label": "unclassifiable",
         "reference_rows": 14,
-        "rows": 515
+        "rows": 536
       },
       {
         "label": "administrative-law-and-benefit-programs",
         "reference_rows": 29,
-        "rows": 426
+        "rows": 437
       },
       {
         "label": "sovereignty-and-foreign-relations",
         "reference_rows": 13,
-        "rows": 262
+        "rows": 267
       },
       {
         "label": "intellectual-property",
         "reference_rows": 5,
-        "rows": 220
+        "rows": 222
       },
       {
         "label": "tax",
         "reference_rows": 3,
-        "rows": 115
+        "rows": 120
       },
       {
         "label": "environment-energy-and-property",
         "reference_rows": 6,
-        "rows": 102
+        "rows": 104
       },
       {
         "label": "election-law",
         "reference_rows": 5,
-        "rows": 100
+        "rows": 103
       },
       {
         "label": "immigration",
         "reference_rows": 5,
-        "rows": 61
+        "rows": 63
       }
     ],
     "uncovered": 2,
@@ -1423,48 +1423,48 @@
       "tax"
     ]
   },
-  "resolved": 89977,
+  "resolved": 90002,
   "schema_version": "1.0",
   "sections": [
     {
       "buckets": [
         {
-          "cases": 592734,
+          "cases": 592823,
           "dispositions": [
             {
-              "count": 45900,
+              "count": 45905,
               "disposition": "denied",
-              "share": 0.7739520453242505
+              "share": 0.7737102020865989
             },
             {
-              "count": 11514,
+              "count": 11534,
               "disposition": "granted",
-              "share": 0.19414561764408322
+              "share": 0.19440090340631372
             },
             {
               "count": 981,
               "disposition": "dismissed",
-              "share": 0.016541328027518294
+              "share": 0.016534358092733983
             },
             {
               "count": 646,
               "disposition": "gvr",
-              "share": 0.010892658415674637
+              "share": 0.01088806863191249
             },
             {
               "count": 232,
               "disposition": "other",
-              "share": 0.003911914477455906
+              "share": 0.003910266134061452
             },
             {
               "count": 33,
               "disposition": "withdrawn",
-              "share": 0.000556436111017435
+              "share": 0.0005562016483794306
             }
           ],
           "key": "scotus",
-          "open": 533428,
-          "resolved": 59306
+          "open": 533492,
+          "resolved": 59331
         },
         {
           "cases": 247639,
@@ -2053,37 +2053,37 @@
           "resolved": 3
         },
         {
-          "cases": 36287,
+          "cases": 36376,
           "dispositions": [
             {
-              "count": 27663,
+              "count": 27668,
               "disposition": "denied",
-              "share": 0.7922048168618804
+              "share": 0.7917811355311355
             },
             {
-              "count": 6251,
+              "count": 6271,
               "disposition": "granted",
-              "share": 0.1790142902144964
+              "share": 0.17945856227106227
             },
             {
               "count": 584,
               "disposition": "dismissed",
-              "share": 0.016724419370543257
+              "share": 0.016712454212454212
             },
             {
               "count": 397,
               "disposition": "gvr",
-              "share": 0.011369168647441221
+              "share": 0.011361034798534798
             },
             {
               "count": 24,
               "disposition": "withdrawn",
-              "share": 0.000687304905638764
+              "share": 0.0006868131868131869
             }
           ],
           "key": "2020s",
-          "open": 1368,
-          "resolved": 34919
+          "open": 1432,
+          "resolved": 34944
         },
         {
           "cases": 107,
@@ -2173,10 +2173,10 @@
           "resolved": 43403
         },
         {
-          "cases": 1366,
+          "cases": 1419,
           "dispositions": [],
           "key": "(open)",
-          "open": 1366,
+          "open": 1419,
           "resolved": 0
         },
         {
@@ -2230,7 +2230,7 @@
     {
       "buckets": [
         {
-          "cases": 12844,
+          "cases": 12860,
           "dispositions": [
             {
               "count": 11889,
@@ -2254,11 +2254,11 @@
             }
           ],
           "key": "(none)",
-          "open": 529,
+          "open": 545,
           "resolved": 12315
         },
         {
-          "cases": 5852,
+          "cases": 5857,
           "dispositions": [
             {
               "count": 5423,
@@ -2282,11 +2282,11 @@
             }
           ],
           "key": "ca9",
-          "open": 136,
+          "open": 141,
           "resolved": 5716
         },
         {
-          "cases": 5582,
+          "cases": 5585,
           "dispositions": [
             {
               "count": 5152,
@@ -2310,11 +2310,11 @@
             }
           ],
           "key": "ca5",
-          "open": 134,
+          "open": 137,
           "resolved": 5448
         },
         {
-          "cases": 3879,
+          "cases": 3883,
           "dispositions": [
             {
               "count": 3597,
@@ -2338,11 +2338,11 @@
             }
           ],
           "key": "ca11",
-          "open": 79,
+          "open": 83,
           "resolved": 3800
         },
         {
-          "cases": 3381,
+          "cases": 3384,
           "dispositions": [
             {
               "count": 3142,
@@ -2366,11 +2366,11 @@
             }
           ],
           "key": "ca4",
-          "open": 72,
+          "open": 75,
           "resolved": 3309
         },
         {
-          "cases": 3125,
+          "cases": 3130,
           "dispositions": [
             {
               "count": 2925,
@@ -2394,7 +2394,7 @@
             }
           ],
           "key": "ca6",
-          "open": 71,
+          "open": 76,
           "resolved": 3054
         },
         {
@@ -2426,7 +2426,7 @@
           "resolved": 2227
         },
         {
-          "cases": 2254,
+          "cases": 2259,
           "dispositions": [
             {
               "count": 2102,
@@ -2450,11 +2450,11 @@
             }
           ],
           "key": "ca8",
-          "open": 51,
+          "open": 56,
           "resolved": 2203
         },
         {
-          "cases": 1974,
+          "cases": 1976,
           "dispositions": [
             {
               "count": 1823,
@@ -2478,11 +2478,11 @@
             }
           ],
           "key": "ca3",
-          "open": 49,
+          "open": 51,
           "resolved": 1925
         },
         {
-          "cases": 1687,
+          "cases": 1689,
           "dispositions": [
             {
               "count": 1560,
@@ -2506,11 +2506,11 @@
             }
           ],
           "key": "ca7",
-          "open": 47,
+          "open": 49,
           "resolved": 1640
         },
         {
-          "cases": 1535,
+          "cases": 1538,
           "dispositions": [
             {
               "count": 1421,
@@ -2534,7 +2534,7 @@
             }
           ],
           "key": "ca10",
-          "open": 29,
+          "open": 32,
           "resolved": 1506
         },
         {
@@ -2622,10 +2622,10 @@
           "resolved": 681
         },
         {
-          "cases": 4,
+          "cases": 5,
           "dispositions": [],
-          "key": "va",
-          "open": 4,
+          "key": "fladistctapp4",
+          "open": 5,
           "resolved": 0
         },
         {
@@ -2636,10 +2636,10 @@
           "resolved": 0
         },
         {
-          "cases": 1,
+          "cases": 2,
           "dispositions": [],
-          "key": "alacivapp",
-          "open": 1,
+          "key": "washctapp",
+          "open": 2,
           "resolved": 0
         },
         {
@@ -2659,7 +2659,21 @@
         {
           "cases": 1,
           "dispositions": [],
+          "key": "coloctapp",
+          "open": 1,
+          "resolved": 0
+        },
+        {
+          "cases": 1,
+          "dispositions": [],
           "key": "del",
+          "open": 1,
+          "resolved": 0
+        },
+        {
+          "cases": 1,
+          "dispositions": [],
+          "key": "fla",
           "open": 1,
           "resolved": 0
         },
@@ -2694,7 +2708,7 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "ncmd",
+          "key": "michctapp",
           "open": 1,
           "resolved": 0
         },
@@ -2722,14 +2736,21 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "txwd",
+          "key": "texcrimapp",
           "open": 1,
           "resolved": 0
         },
         {
           "cases": 1,
           "dispositions": [],
-          "key": "washctapp",
+          "key": "va",
+          "open": 1,
+          "resolved": 0
+        },
+        {
+          "cases": 1,
+          "dispositions": [],
+          "key": "wash",
           "open": 1,
           "resolved": 0
         }
@@ -2745,7 +2766,7 @@
     {
       "buckets": [
         {
-          "cases": 38924,
+          "cases": 38952,
           "dispositions": [
             {
               "count": 36493,
@@ -2769,11 +2790,11 @@
             }
           ],
           "key": "0",
-          "open": 1251,
+          "open": 1279,
           "resolved": 37673
         },
         {
-          "cases": 6415,
+          "cases": 6438,
           "dispositions": [
             {
               "count": 5830,
@@ -2797,7 +2818,7 @@
             }
           ],
           "key": "1",
-          "open": 66,
+          "open": 89,
           "resolved": 6349
         },
         {
@@ -2829,7 +2850,7 @@
           "resolved": 831
         },
         {
-          "cases": 792,
+          "cases": 794,
           "dispositions": [
             {
               "count": 506,
@@ -2853,7 +2874,7 @@
             }
           ],
           "key": "2",
-          "open": 17,
+          "open": 19,
           "resolved": 775
         },
         {
@@ -2875,7 +2896,7 @@
     {
       "buckets": [
         {
-          "cases": 46794,
+          "cases": 46847,
           "dispositions": [
             {
               "count": 43299,
@@ -2899,7 +2920,7 @@
             }
           ],
           "key": "none",
-          "open": 1333,
+          "open": 1386,
           "resolved": 45461
         },
         {
@@ -2949,7 +2970,7 @@
     {
       "buckets": [
         {
-          "cases": 45372,
+          "cases": 45423,
           "dispositions": [
             {
               "count": 41867,
@@ -2973,11 +2994,11 @@
             }
           ],
           "key": "unmarked",
-          "open": 1336,
+          "open": 1387,
           "resolved": 44036
         },
         {
-          "cases": 1622,
+          "cases": 1624,
           "dispositions": [
             {
               "count": 1536,
@@ -3001,7 +3022,7 @@
             }
           ],
           "key": "capital",
-          "open": 30,
+          "open": 32,
           "resolved": 1592
         }
       ],
@@ -3016,7 +3037,7 @@
     {
       "buckets": [
         {
-          "cases": 5852,
+          "cases": 5857,
           "dispositions": [
             {
               "count": 5423,
@@ -3040,11 +3061,11 @@
             }
           ],
           "key": "ca9",
-          "open": 136,
+          "open": 141,
           "resolved": 5716
         },
         {
-          "cases": 5582,
+          "cases": 5585,
           "dispositions": [
             {
               "count": 5152,
@@ -3068,11 +3089,11 @@
             }
           ],
           "key": "ca5",
-          "open": 134,
+          "open": 137,
           "resolved": 5448
         },
         {
-          "cases": 3879,
+          "cases": 3883,
           "dispositions": [
             {
               "count": 3597,
@@ -3096,11 +3117,11 @@
             }
           ],
           "key": "ca11",
-          "open": 79,
+          "open": 83,
           "resolved": 3800
         },
         {
-          "cases": 3381,
+          "cases": 3384,
           "dispositions": [
             {
               "count": 3142,
@@ -3124,11 +3145,11 @@
             }
           ],
           "key": "ca4",
-          "open": 72,
+          "open": 75,
           "resolved": 3309
         },
         {
-          "cases": 3125,
+          "cases": 3130,
           "dispositions": [
             {
               "count": 2925,
@@ -3152,7 +3173,7 @@
             }
           ],
           "key": "ca6",
-          "open": 71,
+          "open": 76,
           "resolved": 3054
         },
         {
@@ -3184,7 +3205,7 @@
           "resolved": 2227
         },
         {
-          "cases": 2254,
+          "cases": 2259,
           "dispositions": [
             {
               "count": 2102,
@@ -3208,11 +3229,11 @@
             }
           ],
           "key": "ca8",
-          "open": 51,
+          "open": 56,
           "resolved": 2203
         },
         {
-          "cases": 1974,
+          "cases": 1976,
           "dispositions": [
             {
               "count": 1823,
@@ -3236,11 +3257,11 @@
             }
           ],
           "key": "ca3",
-          "open": 49,
+          "open": 51,
           "resolved": 1925
         },
         {
-          "cases": 1687,
+          "cases": 1689,
           "dispositions": [
             {
               "count": 1560,
@@ -3264,11 +3285,11 @@
             }
           ],
           "key": "ca7",
-          "open": 47,
+          "open": 49,
           "resolved": 1640
         },
         {
-          "cases": 1648,
+          "cases": 1652,
           "dispositions": [
             {
               "count": 1406,
@@ -3282,11 +3303,11 @@
             }
           ],
           "key": "(none)",
-          "open": 231,
+          "open": 235,
           "resolved": 1417
         },
         {
-          "cases": 1535,
+          "cases": 1538,
           "dispositions": [
             {
               "count": 1421,
@@ -3310,7 +3331,7 @@
             }
           ],
           "key": "ca10",
-          "open": 29,
+          "open": 32,
           "resolved": 1506
         },
         {
@@ -3421,7 +3442,7 @@
           "resolved": 614
         },
         {
-          "cases": 393,
+          "cases": 394,
           "dispositions": [
             {
               "count": 375,
@@ -3445,11 +3466,11 @@
             }
           ],
           "key": "Court of Criminal Appeals of Texas",
-          "open": 6,
+          "open": 7,
           "resolved": 387
         },
         {
-          "cases": 322,
+          "cases": 324,
           "dispositions": [
             {
               "count": 293,
@@ -3473,11 +3494,11 @@
             }
           ],
           "key": "Court of Appeal of California, Second Appellate District",
-          "open": 9,
+          "open": 11,
           "resolved": 313
         },
         {
-          "cases": 305,
+          "cases": 310,
           "dispositions": [
             {
               "count": 296,
@@ -3496,7 +3517,7 @@
             }
           ],
           "key": "Supreme Court of Virginia",
-          "open": 4,
+          "open": 9,
           "resolved": 301
         },
         {
@@ -3518,7 +3539,7 @@
           "resolved": 295
         },
         {
-          "cases": 246,
+          "cases": 247,
           "dispositions": [
             {
               "count": 218,
@@ -3542,11 +3563,11 @@
             }
           ],
           "key": "Court of Criminal Appeals of Oklahoma",
-          "open": 1,
+          "open": 2,
           "resolved": 245
         },
         {
-          "cases": 233,
+          "cases": 230,
           "dispositions": [
             {
               "count": 188,
@@ -3565,7 +3586,7 @@
             }
           ],
           "key": "District Court of Appeal of Florida, Fourth District",
-          "open": 37,
+          "open": 34,
           "resolved": 196
         },
         {
@@ -3587,7 +3608,7 @@
           "resolved": 220
         },
         {
-          "cases": 223,
+          "cases": 222,
           "dispositions": [
             {
               "count": 212,
@@ -3601,7 +3622,7 @@
             }
           ],
           "key": "Court of Appeals of Michigan",
-          "open": 8,
+          "open": 7,
           "resolved": 215
         },
         {
@@ -3633,7 +3654,7 @@
           "resolved": 183
         },
         {
-          "cases": 156,
+          "cases": 157,
           "dispositions": [
             {
               "count": 145,
@@ -3647,11 +3668,11 @@
             }
           ],
           "key": "District Court of Appeal of Florida, First District",
-          "open": 6,
+          "open": 7,
           "resolved": 150
         },
         {
-          "cases": 154,
+          "cases": 156,
           "dispositions": [
             {
               "count": 141,
@@ -3665,7 +3686,7 @@
             }
           ],
           "key": "District Court of Appeal of Florida, Second District",
-          "open": 10,
+          "open": 12,
           "resolved": 144
         },
         {
@@ -3733,7 +3754,7 @@
           "resolved": 139
         },
         {
-          "cases": 140,
+          "cases": 139,
           "dispositions": [
             {
               "count": 129,
@@ -3757,7 +3778,7 @@
             }
           ],
           "key": "Court of Appeals of Colorado",
-          "open": 7,
+          "open": 6,
           "resolved": 133
         },
         {
@@ -3835,7 +3856,7 @@
           "resolved": 122
         },
         {
-          "cases": 121,
+          "cases": 120,
           "dispositions": [
             {
               "count": 116,
@@ -3849,7 +3870,7 @@
             }
           ],
           "key": "District Court of Appeal of Florida, Fifth District",
-          "open": 2,
+          "open": 1,
           "resolved": 119
         },
         {
@@ -4562,42 +4583,37 @@
           "cases": 57,
           "dispositions": [
             {
-              "count": 48,
-              "disposition": "denied",
-              "share": 0.8888888888888888
-            },
-            {
-              "count": 3,
-              "disposition": "granted",
-              "share": 0.05555555555555555
-            },
-            {
-              "count": 2,
-              "disposition": "dismissed",
-              "share": 0.037037037037037035
-            },
-            {
-              "count": 1,
-              "disposition": "gvr",
-              "share": 0.018518518518518517
-            }
-          ],
-          "key": "Supreme Court of Washington",
-          "open": 3,
-          "resolved": 54
-        },
-        {
-          "cases": 56,
-          "dispositions": [
-            {
               "count": 55,
               "disposition": "denied",
               "share": 1.0
             }
           ],
           "key": "Appellate Division, Supreme Court of New York, First Judicial Department",
-          "open": 1,
+          "open": 2,
           "resolved": 55
+        },
+        {
+          "cases": 56,
+          "dispositions": [
+            {
+              "count": 50,
+              "disposition": "denied",
+              "share": 0.9615384615384616
+            },
+            {
+              "count": 1,
+              "disposition": "dismissed",
+              "share": 0.019230769230769232
+            },
+            {
+              "count": 1,
+              "disposition": "gvr",
+              "share": 0.019230769230769232
+            }
+          ],
+          "key": "Court of Appeal of California, Fourth Appellate District, Division One",
+          "open": 4,
+          "resolved": 52
         },
         {
           "cases": 56,
@@ -4641,6 +4657,34 @@
           "resolved": 55
         },
         {
+          "cases": 56,
+          "dispositions": [
+            {
+              "count": 48,
+              "disposition": "denied",
+              "share": 0.8888888888888888
+            },
+            {
+              "count": 3,
+              "disposition": "granted",
+              "share": 0.05555555555555555
+            },
+            {
+              "count": 2,
+              "disposition": "dismissed",
+              "share": 0.037037037037037035
+            },
+            {
+              "count": 1,
+              "disposition": "gvr",
+              "share": 0.018518518518518517
+            }
+          ],
+          "key": "Supreme Court of Washington",
+          "open": 2,
+          "resolved": 54
+        },
+        {
           "cases": 55,
           "dispositions": [
             {
@@ -4652,29 +4696,6 @@
           "key": "Appellate Division, Supreme Court of New York, Second Judicial Department",
           "open": 1,
           "resolved": 54
-        },
-        {
-          "cases": 55,
-          "dispositions": [
-            {
-              "count": 50,
-              "disposition": "denied",
-              "share": 0.9615384615384616
-            },
-            {
-              "count": 1,
-              "disposition": "dismissed",
-              "share": 0.019230769230769232
-            },
-            {
-              "count": 1,
-              "disposition": "gvr",
-              "share": 0.019230769230769232
-            }
-          ],
-          "key": "Court of Appeal of California, Fourth Appellate District, Division One",
-          "open": 3,
-          "resolved": 52
         },
         {
           "cases": 55,
@@ -4772,7 +4793,7 @@
           "resolved": 52
         },
         {
-          "cases": 53,
+          "cases": 54,
           "dispositions": [
             {
               "count": 52,
@@ -4786,7 +4807,7 @@
             }
           ],
           "key": "Supreme Court of Texas",
-          "open": 0,
+          "open": 1,
           "resolved": 53
         },
         {
@@ -5030,6 +5051,37 @@
           "cases": 41,
           "dispositions": [
             {
+              "count": 39,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
+          "key": "Appellate Court of Illinois, Fifth District",
+          "open": 2,
+          "resolved": 39
+        },
+        {
+          "cases": 41,
+          "dispositions": [
+            {
+              "count": 39,
+              "disposition": "denied",
+              "share": 0.975
+            },
+            {
+              "count": 1,
+              "disposition": "dismissed",
+              "share": 0.025
+            }
+          ],
+          "key": "Commonwealth Court of Pennsylvania",
+          "open": 1,
+          "resolved": 40
+        },
+        {
+          "cases": 41,
+          "dispositions": [
+            {
               "count": 38,
               "disposition": "denied",
               "share": 0.95
@@ -5079,19 +5131,6 @@
           "cases": 40,
           "dispositions": [
             {
-              "count": 39,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Appellate Court of Illinois, Fifth District",
-          "open": 1,
-          "resolved": 39
-        },
-        {
-          "cases": 40,
-          "dispositions": [
-            {
               "count": 37,
               "disposition": "denied",
               "share": 0.9736842105263158
@@ -5105,24 +5144,6 @@
           "key": "Appellate Court of Illinois, Third District",
           "open": 2,
           "resolved": 38
-        },
-        {
-          "cases": 40,
-          "dispositions": [
-            {
-              "count": 39,
-              "disposition": "denied",
-              "share": 0.975
-            },
-            {
-              "count": 1,
-              "disposition": "dismissed",
-              "share": 0.025
-            }
-          ],
-          "key": "Commonwealth Court of Pennsylvania",
-          "open": 0,
-          "resolved": 40
         },
         {
           "cases": 39,
@@ -5141,6 +5162,19 @@
           "cases": 39,
           "dispositions": [
             {
+              "count": 37,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
+          "key": "Court of Appeals of Arizona, Division Two",
+          "open": 2,
+          "resolved": 37
+        },
+        {
+          "cases": 39,
+          "dispositions": [
+            {
               "count": 35,
               "disposition": "denied",
               "share": 0.9722222222222222
@@ -5154,19 +5188,6 @@
           "key": "Court of Appeals of Ohio, Franklin County",
           "open": 3,
           "resolved": 36
-        },
-        {
-          "cases": 38,
-          "dispositions": [
-            {
-              "count": 37,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Court of Appeals of Arizona, Division Two",
-          "open": 1,
-          "resolved": 37
         },
         {
           "cases": 38,
@@ -5349,19 +5370,6 @@
           "resolved": 33
         },
         {
-          "cases": 34,
-          "dispositions": [
-            {
-              "count": 33,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Court of Appeals of Washington, Division 3",
-          "open": 1,
-          "resolved": 33
-        },
-        {
           "cases": 33,
           "dispositions": [
             {
@@ -5378,6 +5386,19 @@
           "key": "Appellate Division, Supreme Court of New York, Third Judicial Department",
           "open": 1,
           "resolved": 32
+        },
+        {
+          "cases": 33,
+          "dispositions": [
+            {
+              "count": 33,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
+          "key": "Court of Appeals of Washington, Division 3",
+          "open": 0,
+          "resolved": 33
         },
         {
           "cases": 32,
@@ -5832,6 +5853,19 @@
               "share": 1.0
             }
           ],
+          "key": "Court of Civil Appeals of Alabama",
+          "open": 1,
+          "resolved": 20
+        },
+        {
+          "cases": 21,
+          "dispositions": [
+            {
+              "count": 20,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
           "key": "Court of Criminal Appeals of Tennessee, Middle Division",
           "open": 1,
           "resolved": 20
@@ -5861,19 +5895,6 @@
           "key": "Court of Appeals of Texas, Twelfth District",
           "open": 1,
           "resolved": 19
-        },
-        {
-          "cases": 20,
-          "dispositions": [
-            {
-              "count": 20,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Court of Civil Appeals of Alabama",
-          "open": 0,
-          "resolved": 20
         },
         {
           "cases": 19,
@@ -6319,6 +6340,24 @@
           "resolved": 6
         },
         {
+          "cases": 6,
+          "dispositions": [
+            {
+              "count": 3,
+              "disposition": "dismissed",
+              "share": 0.6
+            },
+            {
+              "count": 2,
+              "disposition": "granted",
+              "share": 0.4
+            }
+          ],
+          "key": "United States District Court for the Western District of Texas",
+          "open": 1,
+          "resolved": 5
+        },
+        {
           "cases": 5,
           "dispositions": [
             {
@@ -6346,21 +6385,10 @@
         },
         {
           "cases": 5,
-          "dispositions": [
-            {
-              "count": 3,
-              "disposition": "dismissed",
-              "share": 0.6
-            },
-            {
-              "count": 2,
-              "disposition": "granted",
-              "share": 0.4
-            }
-          ],
-          "key": "United States District Court for the Western District of Texas",
-          "open": 0,
-          "resolved": 5
+          "dispositions": [],
+          "key": "fladistctapp4",
+          "open": 5,
+          "resolved": 0
         },
         {
           "cases": 4,
@@ -6547,13 +6575,6 @@
           "resolved": 2
         },
         {
-          "cases": 4,
-          "dispositions": [],
-          "key": "va",
-          "open": 4,
-          "resolved": 0
-        },
-        {
           "cases": 3,
           "dispositions": [
             {
@@ -6736,6 +6757,24 @@
           "key": "United States District Court for the District of Maryland",
           "open": 0,
           "resolved": 3
+        },
+        {
+          "cases": 3,
+          "dispositions": [
+            {
+              "count": 1,
+              "disposition": "granted",
+              "share": 0.5
+            },
+            {
+              "count": 1,
+              "disposition": "gvr",
+              "share": 0.5
+            }
+          ],
+          "key": "United States District Court for the Middle District of North Carolina",
+          "open": 1,
+          "resolved": 2
         },
         {
           "cases": 3,
@@ -7068,19 +7107,6 @@
           "cases": 2,
           "dispositions": [
             {
-              "count": 1,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Supreme Court of New York, Appellate Term, First Judicial Department",
-          "open": 1,
-          "resolved": 1
-        },
-        {
-          "cases": 2,
-          "dispositions": [
-            {
               "count": 2,
               "disposition": "denied",
               "share": 1.0
@@ -7144,24 +7170,6 @@
           "dispositions": [
             {
               "count": 1,
-              "disposition": "granted",
-              "share": 0.5
-            },
-            {
-              "count": 1,
-              "disposition": "gvr",
-              "share": 0.5
-            }
-          ],
-          "key": "United States District Court for the Middle District of North Carolina",
-          "open": 0,
-          "resolved": 2
-        },
-        {
-          "cases": 2,
-          "dispositions": [
-            {
-              "count": 1,
               "disposition": "dismissed",
               "share": 0.5
             },
@@ -7192,6 +7200,13 @@
           "cases": 2,
           "dispositions": [],
           "key": "nebctapp",
+          "open": 2,
+          "resolved": 0
+        },
+        {
+          "cases": 2,
+          "dispositions": [],
+          "key": "washctapp",
           "open": 2,
           "resolved": 0
         },
@@ -8518,6 +8533,19 @@
               "share": 1.0
             }
           ],
+          "key": "Supreme Court of New York, Appellate Term, First Judicial Department",
+          "open": 0,
+          "resolved": 1
+        },
+        {
+          "cases": 1,
+          "dispositions": [
+            {
+              "count": 1,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
           "key": "Supreme Court of New York, Bronx County",
           "open": 0,
           "resolved": 1
@@ -8675,13 +8703,6 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "alacivapp",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
           "key": "alnd",
           "open": 1,
           "resolved": 0
@@ -8696,7 +8717,21 @@
         {
           "cases": 1,
           "dispositions": [],
+          "key": "coloctapp",
+          "open": 1,
+          "resolved": 0
+        },
+        {
+          "cases": 1,
+          "dispositions": [],
           "key": "del",
+          "open": 1,
+          "resolved": 0
+        },
+        {
+          "cases": 1,
+          "dispositions": [],
+          "key": "fla",
           "open": 1,
           "resolved": 0
         },
@@ -8731,7 +8766,7 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "ncmd",
+          "key": "michctapp",
           "open": 1,
           "resolved": 0
         },
@@ -8759,14 +8794,21 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "txwd",
+          "key": "texcrimapp",
           "open": 1,
           "resolved": 0
         },
         {
           "cases": 1,
           "dispositions": [],
-          "key": "washctapp",
+          "key": "va",
+          "open": 1,
+          "resolved": 0
+        },
+        {
+          "cases": 1,
+          "dispositions": [],
+          "key": "wash",
           "open": 1,
           "resolved": 0
         }
@@ -8782,7 +8824,7 @@
     {
       "buckets": [
         {
-          "cases": 32591,
+          "cases": 32626,
           "dispositions": [
             {
               "count": 30535,
@@ -8806,11 +8848,11 @@
             }
           ],
           "key": "ifp",
-          "open": 935,
+          "open": 970,
           "resolved": 31656
         },
         {
-          "cases": 14391,
+          "cases": 14409,
           "dispositions": [
             {
               "count": 12868,
@@ -8834,7 +8876,7 @@
             }
           ],
           "key": "paid",
-          "open": 419,
+          "open": 437,
           "resolved": 13972
         },
         {
@@ -8882,9 +8924,9 @@
       ],
       "est_grant_family_rate": 0.017964071856287428,
       "est_grant_rate": 0.017964071856287428,
-      "filings": 2242,
+      "filings": 2294,
       "grants": 24,
-      "ingested": 2241,
+      "ingested": 2294,
       "median_days_to_grant": 88.0,
       "resolved": 1336,
       "term": 2026,
@@ -9209,484 +9251,484 @@
   "topic_mix": {
     "stages": [
       {
-        "cases": 15290,
-        "rows": 15290,
-        "scope_note": "QP-bearing rows only \u2014 15290 of 46994 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket \u2014 QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 31704 unlabeled row(s) span two gaps at once \u2014 rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up \u2014 and batch 18's extract sized the second: it counted 16050 QP-bearing row(s) in the frame it cut from, of which the artifact held 15294 labeled (95.3%). Both counts are batch 18's, taken at its own corpus vintage rather than this pack's: the frame grows with every pull while the labeled count moves only when a batch lands, so read that share as a ceiling on the share of the frame as it now stands, not as a reading of this blob. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 14937 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing frame batch 18's extract counted. Both count once here, so the reference block \u2014 grant-enriched by design and carrying no sampling weights \u2014 is over-represented by at least about 1.1x \u2014 row for row, how much likelier a reference row was to be included than a drawn one when batch 18 landed: 353 carried in with certainty against 14941 drawn from the 15697 QP-bearing row(s) outside the block that batch's extract counted. Measured against that frame rather than bounded over rows no batch could reach \u2014 and a floor rather than a ceiling at this pack's vintage, since the frame grows with every pull while the drawn count waits for the next batch. It closes to 1.0x as the frame is labeled, which a bound over unreachable rows never does, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
+        "cases": 16094,
+        "rows": 16094,
+        "scope_note": "QP-bearing rows only \u2014 16094 of 47047 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket \u2014 QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 30953 unlabeled row(s) span two gaps at once \u2014 rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up \u2014 and the labels artifact records neither size, so what share of the QP-bearing frame is labeled is not a number this cut can state. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 15741 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing part of the 46694 in-scope row(s) outside that block (the 30953 still unlabeled, plus these). Both count once here, so the reference block \u2014 grant-enriched by design and carrying no sampling weights \u2014 is over-represented by at most about 3.0x \u2014 an upper bound over the whole of that block-outside count, because how many of those rows carry a questions-presented text is unrecorded. A bound taken that way does not converge: when the last QP-bearing row is labeled the distortion has closed while this figure, whose denominator keeps counting rows no batch could reach, still will not read 1.0x, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
         "shares": [
           {
-            "cases": 5521,
-            "classified_share": 0.37367174280879867,
+            "cases": 5930,
+            "classified_share": 0.38115439002442475,
             "label": "criminal-law",
-            "rows": 5521,
-            "share": 0.361085676913015
+            "rows": 5930,
+            "share": 0.3684602957623959
           },
           {
-            "cases": 2362,
-            "classified_share": 0.15986463620981387,
+            "cases": 2427,
+            "classified_share": 0.15599691477053607,
             "label": "civil-procedure",
-            "rows": 2362,
-            "share": 0.15448005232177894
+            "rows": 2427,
+            "share": 0.15080154094693674
           },
           {
-            "cases": 1637,
-            "classified_share": 0.11079526226734349,
+            "cases": 1770,
+            "classified_share": 0.1137678364828384,
             "label": "habeas-and-postconviction",
-            "rows": 1637,
-            "share": 0.10706344015696534
+            "rows": 1770,
+            "share": 0.10997887411457687
           },
           {
-            "cases": 1514,
-            "classified_share": 0.10247038917089679,
+            "cases": 1563,
+            "classified_share": 0.10046278441959121,
             "label": "constitutional-rights",
-            "rows": 1514,
-            "share": 0.09901896664486592
+            "rows": 1563,
+            "share": 0.09711693798931278
           },
           {
-            "cases": 666,
-            "classified_share": 0.0450761421319797,
+            "cases": 694,
+            "classified_share": 0.044607275999485795,
             "label": "employment-and-antidiscrimination",
-            "rows": 666,
-            "share": 0.04355788096795291
+            "rows": 694,
+            "share": 0.04312166024605443
           },
           {
-            "cases": 647,
-            "classified_share": 0.0437901861252115,
+            "cases": 686,
+            "classified_share": 0.0440930710888289,
             "label": "firearms",
-            "rows": 647,
-            "share": 0.04231523871811642
+            "rows": 686,
+            "share": 0.042624580589039396
           },
           {
-            "cases": 610,
-            "classified_share": 0.04128595600676819,
+            "cases": 625,
+            "classified_share": 0.04017225864507006,
             "label": "business-and-financial-regulation",
-            "rows": 610,
-            "share": 0.03989535644211903
+            "rows": 625,
+            "share": 0.03883434820429974
           },
           {
-            "cases": 532,
-            "classified_share": 0.036006768189509306,
+            "cases": 547,
+            "classified_share": 0.035158760766165316,
             "label": "first-amendment",
-            "rows": 532,
-            "share": 0.03479398299542184
+            "rows": 547,
+            "share": 0.03398782154840313
           },
           {
-            "cases": 515,
+            "cases": 536,
             "classified_share": null,
             "label": "unclassifiable",
-            "rows": 515,
-            "share": 0.03368214519293656
+            "rows": 536,
+            "share": 0.03330433702000746
           },
           {
-            "cases": 426,
-            "classified_share": 0.02883248730964467,
+            "cases": 437,
+            "classified_share": 0.028088443244632985,
             "label": "administrative-law-and-benefit-programs",
-            "rows": 426,
-            "share": 0.027861347285807716
+            "rows": 437,
+            "share": 0.027152976264446377
           },
           {
-            "cases": 262,
-            "classified_share": 0.017732656514382404,
+            "cases": 267,
+            "classified_share": 0.01716158889317393,
             "label": "sovereignty-and-foreign-relations",
-            "rows": 262,
-            "share": 0.017135382603008502
+            "rows": 267,
+            "share": 0.01659003355287685
           },
           {
-            "cases": 220,
-            "classified_share": 0.014890016920473773,
+            "cases": 222,
+            "classified_share": 0.014269186270728885,
             "label": "intellectual-property",
-            "rows": 220,
-            "share": 0.014388489208633094
+            "rows": 222,
+            "share": 0.013793960482167267
           },
           {
-            "cases": 115,
-            "classified_share": 0.0077834179357022,
+            "cases": 120,
+            "classified_share": 0.007713073659853451,
             "label": "tax",
-            "rows": 115,
-            "share": 0.007521255722694572
+            "rows": 120,
+            "share": 0.00745619485522555
           },
           {
-            "cases": 102,
-            "classified_share": 0.0069035532994923855,
+            "cases": 104,
+            "classified_share": 0.006684663838539658,
             "label": "environment-energy-and-property",
-            "rows": 102,
-            "share": 0.006671026814911707
+            "rows": 104,
+            "share": 0.006462035541195477
           },
           {
-            "cases": 100,
-            "classified_share": 0.00676818950930626,
+            "cases": 103,
+            "classified_share": 0.006620388224707546,
             "label": "election-law",
-            "rows": 100,
-            "share": 0.006540222367560497
+            "rows": 103,
+            "share": 0.006399900584068597
           },
           {
-            "cases": 61,
-            "classified_share": 0.004128595600676819,
+            "cases": 63,
+            "classified_share": 0.004049363671423062,
             "label": "immigration",
-            "rows": 61,
-            "share": 0.003989535644211903
+            "rows": 63,
+            "share": 0.003914502298993414
           }
         ],
         "stage": "cert",
         "vocabulary": "qp-topic-v0"
       },
       {
-        "cases": 367,
-        "rows": 367,
-        "scope_note": "Granted QP-bearing petitions only \u2014 367 labeled grant(s) of the 651 plenary grant(s) in the cert scope; primaries only; not docket-representative. Plenary review here is the `granted` disposition, which takes in probable jurisdiction noted on a direct appeal and leaves out GVRs recorded as such (a few older merits GVRs still carry `granted`). The petition frame is still being labeled, so the missing grants are both those with no stored questions-presented text and those whose batch has not come up; reference-set grants are in every batch, so they are over-represented until it clears. Questions-presented coverage is zero before Term 2023 and uneven after, so this mix is weighted toward the Terms with stored texts and is not the merits docket's.",
+        "cases": 404,
+        "rows": 404,
+        "scope_note": "Granted QP-bearing petitions only \u2014 404 labeled grant(s) of the 651 plenary grant(s) in the cert scope; primaries only; not docket-representative. Plenary review here is the `granted` disposition, which takes in probable jurisdiction noted on a direct appeal and leaves out GVRs recorded as such (a few older merits GVRs still carry `granted`). The petition frame is still being labeled, so the missing grants are both those with no stored questions-presented text and those whose batch has not come up; reference-set grants are in every batch, so they are over-represented until it clears. Questions-presented coverage is zero before Term 2023 and uneven after, so this mix is weighted toward the Terms with stored texts and is not the merits docket's.",
         "shares": [
           {
-            "cases": 52,
-            "classified_share": 0.14207650273224043,
+            "cases": 57,
+            "classified_share": 0.141439205955335,
             "label": "administrative-law-and-benefit-programs",
-            "rows": 52,
-            "share": 0.14168937329700274
+            "rows": 57,
+            "share": 0.14108910891089108
+          },
+          {
+            "cases": 53,
+            "classified_share": 0.1315136476426799,
+            "label": "civil-procedure",
+            "rows": 53,
+            "share": 0.1311881188118812
           },
           {
             "cases": 50,
-            "classified_share": 0.1366120218579235,
-            "label": "civil-procedure",
-            "rows": 50,
-            "share": 0.1362397820163488
-          },
-          {
-            "cases": 45,
-            "classified_share": 0.12295081967213115,
+            "classified_share": 0.12406947890818859,
             "label": "criminal-law",
-            "rows": 45,
-            "share": 0.1226158038147139
+            "rows": 50,
+            "share": 0.12376237623762376
           },
           {
-            "cases": 36,
-            "classified_share": 0.09836065573770492,
+            "cases": 42,
+            "classified_share": 0.10421836228287841,
             "label": "business-and-financial-regulation",
-            "rows": 36,
-            "share": 0.09809264305177112
+            "rows": 42,
+            "share": 0.10396039603960396
           },
           {
-            "cases": 30,
-            "classified_share": 0.08196721311475409,
+            "cases": 32,
+            "classified_share": 0.0794044665012407,
             "label": "constitutional-rights",
-            "rows": 30,
-            "share": 0.08174386920980926
+            "rows": 32,
+            "share": 0.07920792079207921
           },
           {
-            "cases": 26,
-            "classified_share": 0.07103825136612021,
+            "cases": 28,
+            "classified_share": 0.06947890818858561,
             "label": "first-amendment",
-            "rows": 26,
-            "share": 0.07084468664850137
+            "rows": 28,
+            "share": 0.06930693069306931
+          },
+          {
+            "cases": 27,
+            "classified_share": 0.06699751861042183,
+            "label": "employment-and-antidiscrimination",
+            "rows": 27,
+            "share": 0.06683168316831684
           },
           {
             "cases": 26,
-            "classified_share": 0.07103825136612021,
+            "classified_share": 0.06451612903225806,
             "label": "sovereignty-and-foreign-relations",
             "rows": 26,
-            "share": 0.07084468664850137
+            "share": 0.06435643564356436
           },
           {
-            "cases": 21,
-            "classified_share": 0.05737704918032787,
-            "label": "employment-and-antidiscrimination",
-            "rows": 21,
-            "share": 0.05722070844686648
+            "cases": 19,
+            "classified_share": 0.04714640198511166,
+            "label": "immigration",
+            "rows": 19,
+            "share": 0.04702970297029703
           },
           {
             "cases": 18,
-            "classified_share": 0.04918032786885246,
-            "label": "immigration",
+            "classified_share": 0.04466501240694789,
+            "label": "habeas-and-postconviction",
             "rows": 18,
-            "share": 0.04904632152588556
+            "share": 0.04455445544554455
           },
           {
-            "cases": 17,
-            "classified_share": 0.04644808743169399,
-            "label": "habeas-and-postconviction",
-            "rows": 17,
-            "share": 0.04632152588555858
+            "cases": 13,
+            "classified_share": 0.03225806451612903,
+            "label": "environment-energy-and-property",
+            "rows": 13,
+            "share": 0.03217821782178218
           },
           {
             "cases": 12,
-            "classified_share": 0.03278688524590164,
-            "label": "environment-energy-and-property",
-            "rows": 12,
-            "share": 0.0326975476839237
-          },
-          {
-            "cases": 10,
-            "classified_share": 0.0273224043715847,
-            "label": "firearms",
-            "rows": 10,
-            "share": 0.027247956403269755
-          },
-          {
-            "cases": 10,
-            "classified_share": 0.0273224043715847,
+            "classified_share": 0.02977667493796526,
             "label": "intellectual-property",
-            "rows": 10,
-            "share": 0.027247956403269755
+            "rows": 12,
+            "share": 0.0297029702970297
           },
           {
-            "cases": 8,
-            "classified_share": 0.02185792349726776,
+            "cases": 11,
+            "classified_share": 0.02729528535980149,
+            "label": "firearms",
+            "rows": 11,
+            "share": 0.027227722772277228
+          },
+          {
+            "cases": 9,
+            "classified_share": 0.022332506203473945,
             "label": "election-law",
-            "rows": 8,
-            "share": 0.021798365122615803
+            "rows": 9,
+            "share": 0.022277227722772276
           },
           {
-            "cases": 5,
-            "classified_share": 0.01366120218579235,
+            "cases": 6,
+            "classified_share": 0.01488833746898263,
             "label": "tax",
-            "rows": 5,
-            "share": 0.013623978201634877
+            "rows": 6,
+            "share": 0.01485148514851485
           },
           {
             "cases": 1,
             "classified_share": null,
             "label": "unclassifiable",
             "rows": 1,
-            "share": 0.0027247956403269754
+            "share": 0.0024752475247524753
           }
         ],
         "stage": "merits",
         "vocabulary": "qp-topic-v0"
       },
       {
-        "cases": 1195,
-        "rows": 1195,
-        "scope_note": "Docket-read petitions only \u2014 1195 of 46994 in-scope ingested rows labeled from caption, court below and docket entries; primaries only; not docket-representative. Those counts are raw rows, and so are the bucket counts, each row counted once. The labeling frame is not the scope: it is the petitions this project keeps a case directory for that held no stored questions-presented text when their docket was read, a selection and not a sample of the docket, so most in-scope rows outside the labeled count were never in the frame and no weighting recovers the docket. The labels are read from different inputs than the question-presented cut, so the two are never pooled. 5 petition(s) labeled from the docket are also labeled in the question-presented labels file; the label read from the questions is the one published, and they are left out here. A row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the petitions are about; how much a docket holds before the Court acts also tracks how the petition fared, so the disposition split across buckets is partly a split on docket thickness and the base-rate column is not comparable to the sections above. Batch 1's extract counted 7146 petition(s) in the frame it cut from, and the artifact held 1200 labeled row(s) once it landed (at most 16.8% of that frame). Both counts are that batch's, at its own corpus vintage rather than this pack's, and the second is not a part of the first: the frame moves both ways between batches, a newly listed petition entering it and one whose questions are stored leaving it while its labeled row stays. Of the labeled rows here, 240 are reference-block members, decided petitions carried in every batch, and 955 were filled newest Term first, so this mix is weighted toward the newest Terms and the reference block and is not the frame's until every petition in it is labeled: a Term the fill has not reached holds only its reference-block rows, or none. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
+        "cases": 1192,
+        "rows": 1192,
+        "scope_note": "Docket-read petitions only \u2014 1192 of 47047 in-scope ingested rows labeled from caption, court below and docket entries; primaries only; not docket-representative. Those counts are raw rows, and so are the bucket counts, each row counted once. The labeling frame is not the scope: it is the petitions this project keeps a case directory for that held no stored questions-presented text when their docket was read, a selection and not a sample of the docket, so most in-scope rows outside the labeled count were never in the frame and no weighting recovers the docket. The labels are read from different inputs than the question-presented cut, so the two are never pooled. 8 petition(s) labeled from the docket are also labeled in the question-presented labels file; the label read from the questions is the one published, and they are left out here. A row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the petitions are about; how much a docket holds before the Court acts also tracks how the petition fared, so the disposition split across buckets is partly a split on docket thickness and the base-rate column is not comparable to the sections above. Batch 1's extract counted 7146 petition(s) in the frame it cut from, and the artifact held 1200 labeled row(s) once it landed (at most 16.8% of that frame). Both counts are that batch's, at its own corpus vintage rather than this pack's, and the second is not a part of the first: the frame moves both ways between batches, a newly listed petition entering it and one whose questions are stored leaving it while its labeled row stays. Of the labeled rows here, 240 are reference-block members, decided petitions carried in every batch, and 952 were filled newest Term first, so this mix is weighted toward the newest Terms and the reference block and is not the frame's until every petition in it is labeled: a Term the fill has not reached holds only its reference-block rows, or none. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published.",
         "shares": [
           {
-            "cases": 510,
+            "cases": 507,
             "classified_share": null,
             "label": "unclassifiable",
-            "rows": 510,
-            "share": 0.42677824267782427
+            "rows": 507,
+            "share": 0.42533557046979864
           },
           {
             "cases": 186,
             "classified_share": 0.27153284671532846,
             "label": "immigration",
             "rows": 186,
-            "share": 0.15564853556485356
+            "share": 0.15604026845637584
           },
           {
             "cases": 176,
             "classified_share": 0.2569343065693431,
             "label": "criminal-law",
             "rows": 176,
-            "share": 0.14728033472803348
+            "share": 0.1476510067114094
           },
           {
             "cases": 129,
             "classified_share": 0.18832116788321168,
             "label": "civil-procedure",
             "rows": 129,
-            "share": 0.10794979079497909
+            "share": 0.10822147651006711
           },
           {
             "cases": 107,
             "classified_share": 0.1562043795620438,
             "label": "habeas-and-postconviction",
             "rows": 107,
-            "share": 0.0895397489539749
+            "share": 0.08976510067114093
           },
           {
             "cases": 36,
             "classified_share": 0.052554744525547446,
             "label": "administrative-law-and-benefit-programs",
             "rows": 36,
-            "share": 0.0301255230125523
+            "share": 0.030201342281879196
           },
           {
             "cases": 10,
             "classified_share": 0.014598540145985401,
             "label": "employment-and-antidiscrimination",
             "rows": 10,
-            "share": 0.008368200836820083
+            "share": 0.008389261744966443
           },
           {
             "cases": 9,
             "classified_share": 0.013138686131386862,
             "label": "election-law",
             "rows": 9,
-            "share": 0.007531380753138075
+            "share": 0.007550335570469799
           },
           {
             "cases": 7,
             "classified_share": 0.010218978102189781,
             "label": "tax",
             "rows": 7,
-            "share": 0.005857740585774059
+            "share": 0.00587248322147651
           },
           {
             "cases": 6,
             "classified_share": 0.008759124087591242,
             "label": "environment-energy-and-property",
             "rows": 6,
-            "share": 0.00502092050209205
+            "share": 0.0050335570469798654
           },
           {
             "cases": 5,
             "classified_share": 0.0072992700729927005,
             "label": "sovereignty-and-foreign-relations",
             "rows": 5,
-            "share": 0.0041841004184100415
+            "share": 0.0041946308724832215
           },
           {
             "cases": 4,
             "classified_share": 0.00583941605839416,
             "label": "constitutional-rights",
             "rows": 4,
-            "share": 0.0033472803347280333
+            "share": 0.003355704697986577
           },
           {
             "cases": 3,
             "classified_share": 0.004379562043795621,
             "label": "business-and-financial-regulation",
             "rows": 3,
-            "share": 0.002510460251046025
+            "share": 0.0025167785234899327
           },
           {
             "cases": 3,
             "classified_share": 0.004379562043795621,
             "label": "intellectual-property",
             "rows": 3,
-            "share": 0.002510460251046025
+            "share": 0.0025167785234899327
           },
           {
             "cases": 2,
             "classified_share": 0.00291970802919708,
             "label": "firearms",
             "rows": 2,
-            "share": 0.0016736401673640166
+            "share": 0.0016778523489932886
           },
           {
             "cases": 2,
             "classified_share": 0.00291970802919708,
             "label": "first-amendment",
             "rows": 2,
-            "share": 0.0016736401673640166
+            "share": 0.0016778523489932886
           }
         ],
         "stage": "cert-docket-only",
         "vocabulary": "qp-topic-v2"
       },
       {
-        "cases": 2265,
-        "rows": 2265,
-        "scope_note": "Labeled applications only \u2014 2265 of 2271 in-frame live-slice applications labeled, 2210 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 10's extract counted 2265 application(s) in the frame it cut from, of which the artifact held 2265 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2024 drawn from the 2024 outside it by no factor \u2014 the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2024 were drawn.",
+        "cases": 2271,
+        "rows": 2271,
+        "scope_note": "Labeled applications only \u2014 2271 of 2277 in-frame live-slice applications labeled, 2212 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 11's extract counted 2271 application(s) in the frame it cut from, of which the artifact held 2271 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2030 drawn from the 2030 outside it by no factor \u2014 the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2030 were drawn.",
         "shares": [
           {
-            "cases": 983,
+            "cases": 984,
             "classified_share": null,
             "label": "unclassifiable",
-            "rows": 983,
-            "share": 0.43399558498896246
+            "rows": 984,
+            "share": 0.4332892998678996
           },
           {
-            "cases": 563,
-            "classified_share": 0.4391575663026521,
+            "cases": 564,
+            "classified_share": 0.4382284382284382,
             "label": "habeas-and-postconviction",
-            "rows": 563,
-            "share": 0.24856512141280354
+            "rows": 564,
+            "share": 0.24834874504623514
           },
           {
             "cases": 192,
-            "classified_share": 0.1497659906396256,
+            "classified_share": 0.14918414918414918,
             "label": "criminal-law",
             "rows": 192,
-            "share": 0.0847682119205298
+            "share": 0.0845442536327609
           },
           {
-            "cases": 136,
-            "classified_share": 0.1060842433697348,
+            "cases": 138,
+            "classified_share": 0.10722610722610723,
             "label": "civil-procedure",
-            "rows": 136,
-            "share": 0.060044150110375276
+            "rows": 138,
+            "share": 0.0607661822985469
           },
           {
             "cases": 92,
-            "classified_share": 0.0717628705148206,
+            "classified_share": 0.07148407148407149,
             "label": "immigration",
             "rows": 92,
-            "share": 0.04061810154525387
+            "share": 0.04051078819903126
           },
           {
             "cases": 91,
-            "classified_share": 0.07098283931357255,
+            "classified_share": 0.0707070707070707,
             "label": "election-law",
             "rows": 91,
-            "share": 0.040176600441501106
+            "share": 0.04007045354469397
           },
           {
             "cases": 41,
-            "classified_share": 0.031981279251170044,
+            "classified_share": 0.031857031857031856,
             "label": "administrative-law-and-benefit-programs",
             "rows": 41,
-            "share": 0.018101545253863136
+            "share": 0.01805372082782915
           },
           {
             "cases": 35,
-            "classified_share": 0.027301092043681748,
+            "classified_share": 0.027195027195027196,
             "label": "environment-energy-and-property",
             "rows": 35,
-            "share": 0.01545253863134658
+            "share": 0.015411712901805373
           },
           {
             "cases": 34,
-            "classified_share": 0.0265210608424337,
+            "classified_share": 0.02641802641802642,
             "label": "first-amendment",
             "rows": 34,
-            "share": 0.015011037527593819
+            "share": 0.014971378247468076
           },
           {
             "cases": 33,
-            "classified_share": 0.02574102964118565,
+            "classified_share": 0.02564102564102564,
             "label": "employment-and-antidiscrimination",
             "rows": 33,
-            "share": 0.01456953642384106
+            "share": 0.01453104359313078
           },
           {
             "cases": 24,
-            "classified_share": 0.0187207488299532,
+            "classified_share": 0.018648018648018648,
             "label": "business-and-financial-regulation",
             "rows": 24,
-            "share": 0.010596026490066225
+            "share": 0.010568031704095112
           },
           {
-            "cases": 15,
-            "classified_share": 0.01170046801872075,
+            "cases": 17,
+            "classified_share": 0.01320901320901321,
             "label": "constitutional-rights",
-            "rows": 15,
-            "share": 0.006622516556291391
+            "rows": 17,
+            "share": 0.007485689123734038
           },
           {
             "cases": 13,
-            "classified_share": 0.01014040561622465,
+            "classified_share": 0.010101010101010102,
             "label": "sovereignty-and-foreign-relations",
             "rows": 13,
-            "share": 0.005739514348785872
+            "share": 0.005724350506384853
           },
           {
             "cases": 6,
-            "classified_share": 0.0046801872074883,
+            "classified_share": 0.004662004662004662,
             "label": "firearms",
             "rows": 6,
-            "share": 0.0026490066225165563
+            "share": 0.002642007926023778
           },
           {
             "cases": 4,
-            "classified_share": 0.0031201248049922,
+            "classified_share": 0.003108003108003108,
             "label": "intellectual-property",
             "rows": 4,
-            "share": 0.0017660044150110375
+            "share": 0.0017613386173491853
           },
           {
             "cases": 3,
-            "classified_share": 0.00234009360374415,
+            "classified_share": 0.002331002331002331,
             "label": "tax",
             "rows": 3,
-            "share": 0.0013245033112582781
+            "share": 0.001321003963011889
           }
         ],
         "stage": "interim",

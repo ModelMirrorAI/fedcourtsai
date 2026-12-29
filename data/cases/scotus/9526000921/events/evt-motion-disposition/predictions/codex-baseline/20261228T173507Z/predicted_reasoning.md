@@ -1,0 +1,7 @@
+# HUD v. National Alliance to End Homelessness, No. 26A921
+
+I expect **a partial stay pending appeal** in January 2027, most likely by midmonth. The December 28 submission to Justice Jackson is the only entry. No response has been requested, no referral has occurred and no friend-of-the-court briefs have been submitted. I expect Jackson to call for a prompt response within days and refer the application to the full Court. I expect two or three outside briefs, including support for HUD from advocates of transitional housing.
+
+I expect the Court to suspend the requirement that HUD reopen the national Tier 2 competition without the $1.3 billion set-aside and to pause the associated timetable. The Court will likely see a fair prospect that HUD can give priority to particular kinds of projects while using the statutory factors to choose among them. Repeating the competition now would consume much of the annual funding cycle before the appeal can be heard.
+
+I expect the Court to leave protections for local Tier 1 rankings in place. Congress gave those rankings a specific role, and the Court can protect HUD against having to run a second competition without reinstating every disputed funding condition. A short administrative pause on the Tier 1 deadline while the Justices consider the papers would be a separate step. I expect Justice Jackson to write in dissent, emphasizing the protection Congress supplied for expiring grants and the risk that existing housing providers will lose funding before the appeal is decided.
