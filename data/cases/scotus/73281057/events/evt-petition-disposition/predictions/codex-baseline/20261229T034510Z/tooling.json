@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281057",
+  "run_id": "20261229T034510Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json", "CourtListener search", "CourtListener read_document", "websearch (attempted)", "fedcourts validate"],
+  "helpful": ["Invited brief and both supplements", "Opinion IDs for retrieving the truncated separate opinion", "Frozen band and amicus rates"],
+  "gaps": ["Historical CVSG results split by recommendation and number of conferences after the invited brief"],
+  "notes": "Web search required unavailable interactive approval. CourtListener found Sanchez but had no readable opinion text for it."
+}
