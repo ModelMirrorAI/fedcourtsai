@@ -1560,7 +1560,7 @@ or network.
   its page count since the projection; writes the rest as the dispatched apply would; pushes the blob;
   and only then mints the App token for the pointer commit. The run holds the
   `corpus-write` lock until its last job ends, so with the sweep on every
-  window the worst-case hold is about 115 minutes (the projection and parse
+  window the worst-case hold is about 200 minutes (the projection and parse
   beside the walk, then the writer).
   Dedupe
   first, so the latch pass weighs deduped rows; the event mint immediately
