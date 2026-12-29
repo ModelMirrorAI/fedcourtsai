@@ -1,12 +1,12 @@
 {
-  "cases": 505,
-  "cases_at_court_next_conference": 69,
+  "cases": 506,
+  "cases_at_court_next_conference": 72,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 470,
+      "cases": 471,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1512,
+  "current_reads": 1515,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -12465,6 +12465,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Department of Housing and Urban Development",
+      "caption": "Department of Housing and Urban Development, et al. v. National Alliance to End Homelessness, et al.",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000921",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Controls how roughly $4 billion in FY2026 federal homelessness grants are awarded and whether HUD may shift away from Housing First; 23 States and major cities are respondents.",
+          "big_case_score": 0.62,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261228T173507Z"
+        },
+        {
+          "big_case_rationale": "The order governs a roughly $4 billion national homelessness program and could shift funding from existing permanent housing to new transitional housing and services.",
+          "big_case_score": 0.86,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261228T173507Z"
+        },
+        {
+          "big_case_rationale": "Solicitor General emergency stay application over a $4 billion national homelessness-grant program with 20+ plaintiff States and municipalities, implicating housing continuity for nearly 100,000 residents and post-CASA APA remedial limits.",
+          "big_case_score": 0.78,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261228T173507Z"
+        }
+      ],
+      "docket_id": 9526000921,
+      "docket_number": "26A921",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a921.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Controls how roughly $4 billion in FY2026 federal homelessness grants are awarded and whether HUD may shift away from Housing First; 23 States and major cities are respondents.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/claude-baseline/20261228T173507Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/claude-baseline/20261228T173507Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted-in-part",
+              "predictor_id": "claude-baseline",
+              "probability": 0.58,
+              "run_id": "20261228T173507Z"
+            },
+            {
+              "big_case_rationale": "The order governs a roughly $4 billion national homelessness program and could shift funding from existing permanent housing to new transitional housing and services.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/codex-baseline/20261228T173507Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/codex-baseline/20261228T173507Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted-in-part",
+              "predictor_id": "codex-baseline",
+              "probability": 0.74,
+              "run_id": "20261228T173507Z"
+            },
+            {
+              "big_case_rationale": "Solicitor General emergency stay application over a $4 billion national homelessness-grant program with 20+ plaintiff States and municipalities, implicating housing continuity for nearly 100,000 residents and post-CASA APA remedial limits.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/gemini-baseline/20261228T173507Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/gemini-baseline/20261228T173507Z",
+              "confidence": 0.65,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.65,
+              "run_id": "20261228T173507Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Housing and Urban Development, et al. v. National Alliance to End Homelessness, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7533,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-28",
+      "n": 3,
+      "other_party": "National Alliance to End Homelessness",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Department of Housing and Urban Development gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "The Department of Housing and Urban Development does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.86,
+      "score_min": 0.62,
+      "score_range": 0.24,
+      "short_caption": "Department of Housing and Urban Development v. National Alliance to End Homelessness",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Oklahoma",
       "caption": "Oklahoma, et al. v. United States, et al.",
       "caption_event_id": "evt-order-relist-disposition",
@@ -18886,46 +19004,46 @@
           "event_id": "evt-petition-disposition",
           "reads": [
             {
-              "big_case_rationale": "A grant would set the First Amendment framework for the growing wave of state transparency mandates (drug pricing, AI, climate) and decide whether 'highly regulated industry' status extinguishes takings protection for trade secrets \u2014 industry-wide stakes far beyond Oregon.",
-              "big_case_score": 0.7,
-              "cell_path": "data/cases/scotus/73281057/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "confidence": 0.55,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.45,
-              "run_id": "20260716T205846Z"
-            },
-            {
-              "big_case_rationale": "The case could set nationwide constitutional limits on compelled business disclosures and public release of pharmaceutical trade secrets.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/73281057/events/evt-petition-disposition/predictions/codex-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-petition-disposition/predictions/codex-baseline/20260716T205846Z",
-              "confidence": 0.63,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.42,
-              "run_id": "20260716T205846Z"
-            },
-            {
-              "big_case_rationale": "High-stakes constitutional challenge by PhRMA to state drug-price transparency laws implicating major First Amendment and Takings Clause doctrines.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/73281057/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
+              "big_case_rationale": "First Amendment standard for compelled commercial/government-reporting disclosures, with drug-pricing transparency laws in several States riding on it; nationally significant for regulated industry but not a front-page case.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/73281057/events/evt-petition-disposition/predictions/claude-baseline/20261229T034510Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-petition-disposition/predictions/claude-baseline/20261229T034510Z",
               "confidence": null,
               "granted": 1,
               "leakage_suspected": false,
-              "mode": null,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.75,
+              "run_id": "20261229T034510Z"
+            },
+            {
+              "big_case_rationale": "A ruling on when states may require businesses to explain pricing decisions publicly could affect drug purchasers nationwide and shape disclosure laws in other industries.",
+              "big_case_score": 0.77,
+              "cell_path": "data/cases/scotus/73281057/events/evt-petition-disposition/predictions/codex-baseline/20261229T034510Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-petition-disposition/predictions/codex-baseline/20261229T034510Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted-in-part",
+              "predictor_id": "codex-baseline",
+              "probability": 0.69,
+              "run_id": "20261229T034510Z"
+            },
+            {
+              "big_case_rationale": "A merits decision on Question 1 would define First Amendment scrutiny for mandatory corporate reporting and public-disclosure statutes outside consumer advertising, shaping state drug-pricing, climate-emissions, and AI-transparency laws nationwide.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/73281057/events/evt-petition-disposition/predictions/gemini-baseline/20261229T034510Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-petition-disposition/predictions/gemini-baseline/20261229T034510Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
               "predicted_disposition": "granted",
               "predictor_id": "gemini-baseline",
-              "probability": 0.65,
-              "run_id": "20260716T205846Z"
+              "probability": 0.68,
+              "run_id": "20261229T034510Z"
             }
           ],
           "resolved_at": null,
@@ -18950,8 +19068,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.76,
       "score_min": 0.6,
       "score_range": 0.16,
@@ -22071,8 +22197,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.76,
       "score_min": 0.5,
       "score_range": 0.26,
@@ -26494,12 +26628,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-28",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.68,
       "score_min": 0.5,
@@ -27593,8 +27722,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.67,
       "score_min": 0.5,
       "score_range": 0.17,
@@ -34948,12 +35085,7 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-28",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.6,
       "score_min": 0.35,
@@ -76229,5 +76361,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1478
+  "scored_reads": 1481
 }
