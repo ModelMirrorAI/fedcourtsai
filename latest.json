@@ -1,13 +1,13 @@
 {
   "cost": {
     "actions_cost_usd": 0.0,
-    "actions_minutes": 975.2,
+    "actions_minutes": 1139.5,
     "actions_monthly_usd": 0.0,
-    "estimated_monthly_usd": 1643.83,
+    "estimated_monthly_usd": 1626.72,
     "fixed_monthly_usd": 115.0,
-    "model_cost_usd": 8452.327589,
-    "model_monthly_usd": 1528.83,
-    "window_days": 1.5
+    "model_cost_usd": 8486.786052,
+    "model_monthly_usd": 1511.72,
+    "window_days": 1.2
   },
   "data_health": {
     "corpus": {
@@ -21,15 +21,15 @@
           "problems": []
         },
         {
-          "checked": 2154966,
-          "detail": "2154966 rows vs baseline 2154966",
+          "checked": 2154994,
+          "detail": "2154994 rows vs baseline 2154994",
           "failures": 0,
           "name": "row_count_monotonic",
           "passed": true,
           "problems": []
         },
         {
-          "checked": 4313478,
+          "checked": 4313536,
           "detail": "",
           "failures": 0,
           "name": "required_columns_non_empty",
@@ -37,7 +37,7 @@
           "problems": []
         },
         {
-          "checked": 2154966,
+          "checked": 2154994,
           "detail": "no marked docket numbers stored (1 ***-shaped string(s) are legitimate separators)",
           "failures": 0,
           "name": "docket_numbers_carry_no_capital_marking",
@@ -45,7 +45,7 @@
           "problems": []
         },
         {
-          "checked": 2154966,
+          "checked": 2154994,
           "detail": "every stored weight is 1 or unset",
           "failures": 0,
           "name": "sample_weights_are_unit",
@@ -54,7 +54,7 @@
         },
         {
           "checked": 3073,
-          "detail": "as of 2026-12-28",
+          "detail": "as of 2026-12-29",
           "failures": 0,
           "name": "snapshot_not_future_dated",
           "passed": true,
@@ -62,15 +62,15 @@
         },
         {
           "checked": 651,
-          "detail": "granted before 2024-12-28 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
+          "detail": "granted before 2024-12-29 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
           "failures": 0,
           "name": "no_stale_unparsed_grants",
           "passed": true,
           "problems": []
         },
         {
-          "checked": 2154966,
-          "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-28); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
+          "checked": 2154994,
+          "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-29); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
           "failures": 75,
           "name": "case_dates_ordered",
           "passed": true,
@@ -98,7 +98,7 @@
           ]
         },
         {
-          "checked": 4310405,
+          "checked": 4310463,
           "detail": "",
           "failures": 0,
           "name": "domain_values_valid",
@@ -106,7 +106,7 @@
           "problems": []
         },
         {
-          "checked": 4313478,
+          "checked": 4313536,
           "detail": "",
           "failures": 0,
           "name": "no_duplicate_cases_or_events",
@@ -114,7 +114,7 @@
           "problems": []
         },
         {
-          "checked": 21305,
+          "checked": 21314,
           "detail": "",
           "failures": 0,
           "name": "ledger_references_exist",
@@ -122,7 +122,7 @@
           "problems": []
         },
         {
-          "checked": 466,
+          "checked": 468,
           "detail": "",
           "failures": 0,
           "name": "minted_moments_defined_in_ledger",
@@ -130,7 +130,7 @@
           "problems": []
         },
         {
-          "checked": 30842,
+          "checked": 30847,
           "detail": "",
           "failures": 0,
           "name": "event_dirs_hold_only_ledger_entries",
@@ -154,7 +154,7 @@
           "problems": []
         },
         {
-          "checked": 5598,
+          "checked": 5616,
           "detail": "",
           "failures": 0,
           "name": "prediction_docs_exist",
@@ -162,7 +162,7 @@
           "problems": []
         },
         {
-          "checked": 2594,
+          "checked": 2603,
           "detail": "",
           "failures": 0,
           "name": "prediction_claims_scoreable",
@@ -234,14 +234,14 @@
           "problems": []
         }
       ],
-      "corpus_events": 2155439,
-      "corpus_rows": 2154966,
+      "corpus_events": 2155469,
+      "corpus_rows": 2154994,
       "ok": true,
       "schema_version": "1.0",
       "skipped": false
     },
     "ledger": {
-      "checked": 53232,
+      "checked": 53273,
       "invalid": 0,
       "ok": true,
       "problems": []
@@ -249,13 +249,49 @@
     "ok": true
   },
   "flags": {
-    "archived": 1341,
+    "archived": 1343,
     "blockers": 0,
     "cells": 49,
     "harness": 13,
-    "infos": 37,
+    "infos": 38,
     "normalised_cells": 0,
     "recent": [
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9526000921",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-order-response-requested-disposition",
+            "issue": null,
+            "message": "The application at p. 14 prints February 11, 2026 for the expedited argument. The First Circuit\u2019s December 21 order in 26-2354 and 26-2355, p. 2 (RECAP 505972610), specifies February 11, 2027. I used the order\u2019s date. This appears to be a typo in the filing.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261229T051124Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9526000921",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-motion-disposition",
+            "issue": null,
+            "message": "Application p. 14 gives February 11, 2026 for the expedited First Circuit argument. The December 21, 2026 order in 26-2354 and 26-2355, p. 2 (RECAP 505972610), specifies February 11, 2027. I used the court\u2019s date. The discrepancy appears to originate in the filing.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261228T173507Z",
+        "schema_version": "1.0"
+      },
       {
         "actor_id": "gemini-judge",
         "case_id": "scotus/73278510",
@@ -633,78 +669,53 @@
         "role": "predictor",
         "run_id": "20261222T210953Z",
         "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9526000890",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-motion-disposition",
-            "issue": null,
-            "message": "The OCR text of the attached state emergency motion retains a contact detail for a self-represented filer near its opening. documents.json reports contact_scrubbed=false and one residual. Please review redaction of embedded filings. No contact detail was used or reproduced in the prediction.",
-            "normalised": false,
-            "severity": "warning",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261222T141735Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/73500251",
-        "flags": [
-          {
-            "category": "other",
-            "event_id": "evt-brief-judgment",
-            "issue": null,
-            "message": "Harness check: this cell's logged tool calls named a committed predictions/ or evaluations/ path other than this cell's own run directory (another predictor's output, an earlier run, or a glob over them): 1 call(s), e.g. '}/events/evt-brief-judgment/predictions/codex-baseline/20261221T030948Z'. Read from retrieval_log.json, which records what a call named, not what it returned; check the transcript before treating it as a read.",
-            "normalised": false,
-            "severity": "warning",
-            "source": "harness"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261221T030948Z",
-        "schema_version": "1.0"
       }
     ],
     "total": 59,
-    "warnings": 22,
+    "warnings": 21,
     "window_days": 14
   },
-  "generated_at": "2026-12-28T08:09:29.261221+00:00",
+  "generated_at": "2026-12-29T08:09:03.845171+00:00",
   "health": [
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T07:26:26Z",
-      "median_seconds": 116,
-      "p95_seconds": 589,
-      "runs_considered": 41,
+      "last_run_at": "2026-12-28T15:44:10Z",
+      "median_seconds": 130,
+      "p95_seconds": 130,
+      "runs_considered": 1,
       "success_rate": 1.0,
-      "successes": 41,
+      "successes": 1,
+      "workflow": "Dependabot Updates"
+    },
+    {
+      "failures": 2,
+      "last_conclusion": "success",
+      "last_run_at": "2026-12-29T07:24:54Z",
+      "median_seconds": 133,
+      "p95_seconds": 591,
+      "runs_considered": 45,
+      "success_rate": 0.9555555555555556,
+      "successes": 43,
       "workflow": "ci"
     },
     {
-      "failures": 0,
+      "failures": 1,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T07:26:26Z",
-      "median_seconds": 307,
-      "p95_seconds": 370,
-      "runs_considered": 45,
-      "success_rate": 1.0,
-      "successes": 45,
+      "last_run_at": "2026-12-29T07:24:54Z",
+      "median_seconds": 327,
+      "p95_seconds": 392,
+      "runs_considered": 51,
+      "success_rate": 0.9803921568627451,
+      "successes": 50,
       "workflow": "codeql"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T07:50:27Z",
-      "median_seconds": 47,
-      "p95_seconds": 63,
+      "last_run_at": "2026-12-29T07:50:18Z",
+      "median_seconds": 51,
+      "p95_seconds": 71,
       "runs_considered": 48,
       "success_rate": 1.0,
       "successes": 48,
@@ -713,9 +724,9 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-27T11:53:54Z",
-      "median_seconds": 134,
-      "p95_seconds": 134,
+      "last_run_at": "2026-12-28T11:53:54Z",
+      "median_seconds": 148,
+      "p95_seconds": 148,
       "runs_considered": 1,
       "success_rate": 1.0,
       "successes": 1,
@@ -724,29 +735,51 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T07:30:48Z",
-      "median_seconds": 66,
-      "p95_seconds": 82,
-      "runs_considered": 35,
+      "last_run_at": "2026-12-28T14:51:05Z",
+      "median_seconds": 28,
+      "p95_seconds": 28,
+      "runs_considered": 1,
       "success_rate": 1.0,
-      "successes": 35,
+      "successes": 1,
+      "workflow": "lint-actions"
+    },
+    {
+      "failures": 0,
+      "last_conclusion": "success",
+      "last_run_at": "2026-12-28T12:59:52Z",
+      "median_seconds": 64,
+      "p95_seconds": 64,
+      "runs_considered": 1,
+      "success_rate": 1.0,
+      "successes": 1,
+      "workflow": "post-public-update"
+    },
+    {
+      "failures": 0,
+      "last_conclusion": "success",
+      "last_run_at": "2026-12-29T07:28:35Z",
+      "median_seconds": 65,
+      "p95_seconds": 81,
+      "runs_considered": 28,
+      "success_rate": 1.0,
+      "successes": 28,
       "workflow": "promotion-prep"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T07:26:26Z",
-      "median_seconds": 34,
-      "p95_seconds": 46,
-      "runs_considered": 31,
+      "last_run_at": "2026-12-29T07:24:54Z",
+      "median_seconds": 33,
+      "p95_seconds": 53,
+      "runs_considered": 30,
       "success_rate": 1.0,
-      "successes": 31,
+      "successes": 30,
       "workflow": "promotion-record"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T05:45:02Z",
+      "last_run_at": "2026-12-29T05:35:30Z",
       "median_seconds": 116,
       "p95_seconds": 1470,
       "runs_considered": 9,
@@ -757,9 +790,9 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-27T15:42:50Z",
-      "median_seconds": 71,
-      "p95_seconds": 71,
+      "last_run_at": "2026-12-28T15:42:54Z",
+      "median_seconds": 83,
+      "p95_seconds": 83,
       "runs_considered": 1,
       "success_rate": 1.0,
       "successes": 1,
@@ -768,9 +801,9 @@
     {
       "failures": 0,
       "last_conclusion": null,
-      "last_run_at": "2026-12-28T08:08:08Z",
-      "median_seconds": 106,
-      "p95_seconds": 106,
+      "last_run_at": "2026-12-29T08:07:46Z",
+      "median_seconds": 120,
+      "p95_seconds": 120,
       "runs_considered": 2,
       "success_rate": 1.0,
       "successes": 1,
@@ -779,41 +812,41 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-27T17:33:33Z",
-      "median_seconds": 160,
-      "p95_seconds": 176,
-      "runs_considered": 2,
+      "last_run_at": "2026-12-29T05:10:25Z",
+      "median_seconds": 1806,
+      "p95_seconds": 4091,
+      "runs_considered": 4,
       "success_rate": 1.0,
-      "successes": 2,
+      "successes": 4,
       "workflow": "run-predict"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T07:22:19Z",
-      "median_seconds": 817,
-      "p95_seconds": 1080,
-      "runs_considered": 24,
+      "last_run_at": "2026-12-29T07:20:50Z",
+      "median_seconds": 948,
+      "p95_seconds": 1118,
+      "runs_considered": 19,
       "success_rate": 1.0,
-      "successes": 24,
+      "successes": 19,
       "workflow": "run-pull"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T02:35:29Z",
-      "median_seconds": 643,
-      "p95_seconds": 1023,
-      "runs_considered": 5,
+      "last_run_at": "2026-12-29T02:47:51Z",
+      "median_seconds": 991,
+      "p95_seconds": 1025,
+      "runs_considered": 4,
       "success_rate": 1.0,
-      "successes": 5,
+      "successes": 4,
       "workflow": "run-seed"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T03:44:22Z",
-      "median_seconds": 1009,
+      "last_run_at": "2026-12-29T03:53:24Z",
+      "median_seconds": 55,
       "p95_seconds": 1050,
       "runs_considered": 2,
       "success_rate": 1.0,
@@ -823,12 +856,12 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-28T03:20:40Z",
-      "median_seconds": 603,
-      "p95_seconds": 770,
-      "runs_considered": 2,
+      "last_run_at": "2026-12-29T03:26:16Z",
+      "median_seconds": 526,
+      "p95_seconds": 526,
+      "runs_considered": 1,
       "success_rate": 1.0,
-      "successes": 2,
+      "successes": 1,
       "workflow": "sync-staging"
     }
   ],
@@ -842,11 +875,11 @@
     "window_days": 14
   },
   "measured_spend": {
-    "cells": 894,
-    "cells_usd": 2459.413756,
+    "cells": 903,
+    "cells_usd": 2493.872219,
     "labeler_usd": 49.584917,
-    "summaries_usd": 93.51842,
-    "total_usd": 2602.517094,
+    "summaries_usd": 91.262714,
+    "total_usd": 2634.71985,
     "window_days": 30
   },
   "open_triggers": [],
@@ -885,17 +918,17 @@
           "delivered": 48,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 22,
-          "lateness_p50_min": 1,
+          "lateness_max_min": 26,
+          "lateness_p50_min": 2,
           "slots": 48
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T07:50:27Z",
+        "last_scheduled_at": "2026-12-29T07:50:18Z",
         "week": {
           "delivered": 336,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 22,
+          "lateness_max_min": 26,
           "lateness_p50_min": 1,
           "slots": 336
         },
@@ -914,7 +947,7 @@
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-27T11:53:54Z",
+        "last_scheduled_at": "2026-12-28T11:53:54Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -930,15 +963,15 @@
           "57 12 * * 1"
         ],
         "day": {
-          "delivered": 0,
+          "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": null,
-          "lateness_p50_min": null,
-          "slots": 0
+          "lateness_max_min": 2,
+          "lateness_p50_min": 2,
+          "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-21T12:59:56Z",
+        "last_scheduled_at": "2026-12-28T12:59:52Z",
         "week": {
           "delivered": 1,
           "dropped": 0,
@@ -957,17 +990,17 @@
           "delivered": 24,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 19,
-          "lateness_p50_min": 2,
+          "lateness_max_min": 26,
+          "lateness_p50_min": 3,
           "slots": 24
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T07:30:48Z",
+        "last_scheduled_at": "2026-12-29T07:28:35Z",
         "week": {
           "delivered": 168,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 19,
+          "lateness_max_min": 26,
           "lateness_p50_min": 2,
           "slots": 168
         },
@@ -989,20 +1022,20 @@
           "24 5,20 * * *"
         ],
         "day": {
-          "delivered": 7,
+          "delivered": 6,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 7,
-          "lateness_p50_min": 4,
-          "slots": 7
+          "lateness_max_min": 13,
+          "lateness_p50_min": 5,
+          "slots": 6
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T05:45:02Z",
+        "last_scheduled_at": "2026-12-29T05:35:30Z",
         "week": {
           "delivered": 43,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 7,
+          "lateness_max_min": 13,
           "lateness_p50_min": 3,
           "slots": 43
         },
@@ -1045,7 +1078,7 @@
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-27T15:42:50Z",
+        "last_scheduled_at": "2026-12-28T15:42:54Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1064,12 +1097,12 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 6,
-          "lateness_p50_min": 6,
+          "lateness_max_min": 8,
+          "lateness_p50_min": 8,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T08:08:08Z",
+        "last_scheduled_at": "2026-12-29T08:07:46Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1089,17 +1122,17 @@
           "delivered": 2,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 3,
-          "lateness_p50_min": 2,
+          "lateness_max_min": 5,
+          "lateness_p50_min": 3,
           "slots": 2
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-27T17:33:33Z",
+        "last_scheduled_at": "2026-12-28T17:33:51Z",
         "week": {
           "delivered": 14,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 4,
+          "lateness_max_min": 5,
           "lateness_p50_min": 2,
           "slots": 14
         },
@@ -1115,17 +1148,17 @@
           "delivered": 16,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 10,
-          "lateness_p50_min": 3,
+          "lateness_max_min": 17,
+          "lateness_p50_min": 4,
           "slots": 16
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T07:22:19Z",
+        "last_scheduled_at": "2026-12-29T07:20:50Z",
         "week": {
           "delivered": 112,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 10,
+          "lateness_max_min": 17,
           "lateness_p50_min": 4,
           "slots": 112
         },
@@ -1142,17 +1175,17 @@
           "delivered": 4,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 4,
-          "lateness_p50_min": 4,
+          "lateness_max_min": 16,
+          "lateness_p50_min": 5,
           "slots": 4
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T02:35:29Z",
+        "last_scheduled_at": "2026-12-29T02:47:51Z",
         "week": {
           "delivered": 28,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 6,
+          "lateness_max_min": 16,
           "lateness_p50_min": 4,
           "slots": 28
         },
@@ -1166,17 +1199,17 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 1,
-          "lateness_p50_min": 1,
+          "lateness_max_min": 10,
+          "lateness_p50_min": 10,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T03:44:22Z",
+        "last_scheduled_at": "2026-12-29T03:53:24Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 1,
+          "lateness_max_min": 10,
           "lateness_p50_min": 1,
           "slots": 7
         },
@@ -1190,17 +1223,17 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 7,
-          "lateness_p50_min": 7,
+          "lateness_max_min": 13,
+          "lateness_p50_min": 13,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-28T03:20:40Z",
+        "last_scheduled_at": "2026-12-29T03:26:16Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 7,
+          "lateness_max_min": 13,
           "lateness_p50_min": 5,
           "slots": 7
         },
@@ -1210,11 +1243,11 @@
   },
   "schema_version": "1.0",
   "spend": {
-    "estimated_cost_usd": 8452.327589,
-    "mean_cost_usd_per_run": 1.981788,
-    "runs": 4265,
-    "total_tokens": 7037612451,
-    "window_days": 165.85859953703704
+    "estimated_cost_usd": 8486.786052,
+    "mean_cost_usd_per_run": 1.985678,
+    "runs": 4274,
+    "total_tokens": 7060860739,
+    "window_days": 168.41947916666666
   },
   "substance": {
     "calibration": {
@@ -1291,11 +1324,11 @@
       "evaluations_forward_delta": 27,
       "evaluations_retrospective": 60,
       "evaluations_retrospective_delta": 0,
-      "events_predicted": 819,
+      "events_predicted": 821,
       "predicted_resolved": 411,
       "predicted_resolved_delta": 3,
-      "predictions": 2917,
-      "predictions_delta": 36
+      "predictions": 2926,
+      "predictions_delta": 42
     },
     "forward_claim": {
       "by_predictor": {
@@ -1994,7 +2027,7 @@
         },
         {
           "conference": "2026-06-18",
-          "petitions": 3
+          "petitions": 2
         },
         {
           "conference": "2026-06-25",
@@ -2006,7 +2039,7 @@
         },
         {
           "conference": "2026-09-28",
-          "petitions": 33
+          "petitions": 30
         },
         {
           "conference": "2026-10-09",
@@ -2034,7 +2067,7 @@
         },
         {
           "conference": "2027-01-08",
-          "petitions": 408
+          "petitions": 412
         }
       ],
       "discovery": {
@@ -2042,52 +2075,52 @@
         "streams": [
           {
             "alarms": [],
-            "checked_on": "2026-12-28",
-            "cursor": 791,
-            "frontier": 791,
+            "checked_on": "2026-12-29",
+            "cursor": 796,
+            "frontier": 796,
             "holes": 0,
             "holes_reprobed": 0,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-23",
+            "newest_filed": "2026-12-28",
             "outside_serial": 641,
             "outside_source": "order-list 2026-12-14",
             "problems": [],
-            "quiet_business_days": 2,
+            "quiet_business_days": 0,
             "stall_threshold": 3,
             "stream": "paid"
           },
           {
             "alarms": [],
-            "checked_on": "2026-12-28",
-            "cursor": 6503,
-            "frontier": 6503,
+            "checked_on": "2026-12-29",
+            "cursor": 6514,
+            "frontier": 6514,
             "holes": 0,
             "holes_reprobed": 0,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-23",
+            "newest_filed": "2026-12-28",
             "outside_serial": 6349,
             "outside_source": "miscellaneous-order 2026-12-10",
             "problems": [],
-            "quiet_business_days": 2,
+            "quiet_business_days": 0,
             "stall_threshold": 7,
             "stream": "ifp"
           },
           {
             "alarms": [],
-            "checked_on": "2026-12-28",
-            "cursor": 920,
-            "frontier": 920,
+            "checked_on": "2026-12-29",
+            "cursor": 932,
+            "frontier": 932,
             "holes": 3,
             "holes_reprobed": 3,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-23",
+            "newest_filed": "2026-12-28",
             "outside_serial": 815,
             "outside_source": "miscellaneous-order 2026-12-10",
             "problems": [],
-            "quiet_business_days": 2,
+            "quiet_business_days": 0,
             "stall_threshold": 3,
             "stream": "application"
           }
@@ -2095,9 +2128,9 @@
         "term": 26
       },
       "documents_provisioned": 172,
-      "generated_on": "2026-12-28",
+      "generated_on": "2026-12-29",
       "next_conference": "2027-01-08",
-      "next_conference_petitions": 408,
+      "next_conference_petitions": 412,
       "schema_version": "1.0",
       "skipped": false,
       "watchlist": 943
@@ -6175,6 +6208,10 @@
       },
       {
         "count": 1,
+        "label": "A --cvsg boolean filter on fedcourts query would allow retrieving resolved CVSG priors directly without scanning broader disposition slices."
+      },
+      {
+        "count": 1,
         "label": "A --has-cvsg filter on fedcourts query would allow direct querying of historical CVSG cohorts without scanning broader --disposition slices."
       },
       {
@@ -6184,10 +6221,6 @@
       {
         "count": 1,
         "label": "A CVSG cut split by the SG's recommendation (grant/deny) would be the right anchor at this stage"
-      },
-      {
-        "count": 1,
-        "label": "A base rate for P(CVSG) conditional on the United States having filed as amicus below or being trustee/party-in-interest"
       }
     ],
     "helpful": [
@@ -6209,10 +6242,6 @@
       },
       {
         "count": 4,
-        "label": "frozen cert_anchor in context.json"
-      },
-      {
-        "count": 4,
         "label": "questions-presented.txt"
       },
       {
@@ -6230,196 +6259,224 @@
       {
         "count": 3,
         "label": "Per-call result_capture markers in the staged retrieval logs."
+      },
+      {
+        "count": 3,
+        "label": "context.json cert_anchor"
       }
     ],
     "recent": [
       {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/73278510",
-        "gaps": [],
+        "actor_id": "gemini-baseline",
+        "case_id": "scotus/9526000921",
+        "gaps": [
+          "The Solicitor General's separately uploaded Appendix PDF on 26A921 (containing the lower-court opinions and orders) was not staged in record/documents/, though RECAP on CourtListener covered all underlying orders.",
+          "fedcourts query filters on top-level disposition and does not expose dedicated CLI filter flags for application_kind=substantive, interim_reading=granted-in-part, or applicant class."
+        ],
         "helpful": [
-          "Staged majority opinion (`record/opinion/majority-opinion.txt`) and complete separate writings (`record/opinion/writings/OT2026-3/`) enabled direct, text-grounded semantic and forecast-document grading without external lookups.",
-          "`uv run fedcourts statpack-at` cleanly reconstructed the exact historical statpack (`d10986950e33`) in force at prediction time, distinguishing genuine historical pooling (378/537 = 70.39%) from unverified per-Term numbers."
+          "Provisioned application.txt (complete 38-page Solicitor General stay application) and context.json made the interim conditioning state immediately clear.",
+          "metrics/statpack.json per-Term interim counts (finer_*, moment_request_*, and applicant_cuts) made computing the exact 10-Term strictly-prior OT2016-OT2025 base rates fast and unambiguous.",
+          "CourtListener RECAP access to D.R.I. No. 26-cv-436 (ECF Nos. 50 and 69) and First Circuit No. 26-2354 (the Dec. 21 stay denial, Dec. 11 opposition, and Dec. 16 supplemental briefs on Section 175) filled in the unprovisioned appendix and respondents' opposition arguments."
         ],
-        "notes": "All provisioned inputs, blinded candidate files, and staged opinion writings were complete and consistent.",
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
-        "schema_version": "1.0",
-        "tool_manifest": [
-          "courtlistener",
-          "websearch"
-        ],
-        "tools_used": [
-          "read_file",
-          "list_directory",
-          "grep_search",
-          "write_file",
-          "run_shell_command (fedcourts statpack-at)"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/73278510",
-        "gaps": [],
-        "helpful": [
-          "fedcourts statpack-at rebuilt the exact prediction-time statpack (ab6fb84c09a6, 359/515 = 69.7%), confirming all three candidates' base-rate arithmetic despite post-prediction statpack growth (376/534 = 70.4%).",
-          "Staged record/opinion/majority-opinion.txt and record/opinion/writings/ provided complete texts of both Justice Gorsuch's opinion of the Court and Justice Barrett's concurrence for semantic-v1 and predicted_reasoning_quality grading."
-        ],
-        "notes": "No external MCP or web queries were needed because the staged record carried the full majority opinion, concurrence, docket snapshot, and prediction-time statpack.",
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
-        "schema_version": "1.0",
-        "tool_manifest": [
-          "courtlistener",
-          "websearch"
-        ],
-        "tools_used": [
-          "fedcourts statpack-at",
-          "fedcourts paths"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/73278510",
-        "gaps": [],
-        "helpful": [
-          "fedcourts statpack-at",
-          "staged record/opinion majority and concurrence texts",
-          "metrics/statpack.md"
-        ],
-        "notes": "fedcourts statpack-at cleanly reconstructed build ab6fb84c09a6 (359/515 = 69.7% across OT2017-OT2024), preventing a false base-rate discrepancy against the refreshed committed statpack (376/534 = 70.4%). Having both majority-opinion.txt and Justice Barrett's concurrence staged under record/opinion/ made semantic-v1 and forecast-document grading completely self-contained.",
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
+        "notes": "Smooth forward-mode interim prediction run; no blockers or data-quality issues encountered.",
+        "role": "predictor",
+        "run_id": "20261229T051124Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
+          "fedcourts paths",
+          "fedcourts query",
+          "fedcourts validate",
+          "metrics/statpack.json",
+          "metrics/statpack.md",
+          "courtlistener MCP (search, call_endpoint, get_endpoint_item, get_more_results, read_document)",
+          "web_fetch (supremecourt.gov docket 26A921)"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9526000921",
+        "gaps": [
+          "A cross-tabulation of federal applications by response request and subsequent referral would help separate overlapping signals."
+        ],
+        "helpful": [
+          "Per-Term response request counts",
+          "RECAP copies of the operative orders and appellate oppositions"
+        ],
+        "notes": "RECAP searches by docket, filing date and description located orders missing from opinion search. The final optional opinion search was throttled.",
+        "role": "predictor",
+        "run_id": "20261229T051124Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts query",
+          "metrics/statpack.json",
+          "metrics/statpack.md",
+          "CourtListener MCP search and read_document"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "claude-baseline",
+        "case_id": "scotus/9526000921",
+        "gaps": [
+          "The application's appendix (district court opinion, First Circuit order) was not staged as text",
+          "No corpus filter for substantive applications by applicant class, so query returned only extensions"
+        ],
+        "helpful": [
+          "Applicant-class table and per-Term moment counts in statpack.json",
+          "Provisioned application text"
+        ],
+        "notes": "Forecast rests on the applicant's own account of the decision below.",
+        "role": "predictor",
+        "run_id": "20261229T051124Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts query",
+          "statpack.json",
+          "courtlistener search",
+          "websearch"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "gemini-baseline",
+        "case_id": "scotus/73281057",
+        "gaps": [
+          "A --cvsg boolean filter on fedcourts query would allow retrieving resolved CVSG priors directly without scanning broader disposition slices.",
+          "Recent November 2026 Ninth Circuit opinion text (Chamber of Commerce v. Sanchez) had a cluster entry on CourtListener but no opinion text yet ingested."
+        ],
+        "helpful": [
+          "Full text provisioning in record/documents/ \u2014 especially sg-invited-brief.txt and supplemental-brief.txt combining both late-December supplemental filings \u2014 gave complete visibility into the OSG recommendation and vehicle arguments.",
+          "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md.",
+          "CourtListener search_document verified the August 2026 Second Circuit DoorDash opinion cited in the SG and petitioner supplemental briefs."
+        ],
+        "notes": null,
+        "role": "predictor",
+        "run_id": "20261229T034510Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts paths",
+          "fedcourts query",
+          "fedcourts validate",
+          "courtlistener MCP",
+          "websearch MCP"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/73281057",
+        "gaps": [
+          "Historical CVSG results split by recommendation and number of conferences after the invited brief"
+        ],
+        "helpful": [
+          "Invited brief and both supplements",
+          "Opinion IDs for retrieving the truncated separate opinion",
+          "Frozen band and amicus rates"
+        ],
+        "notes": "Web search required unavailable interactive approval. CourtListener found Sanchez but had no readable opinion text for it.",
+        "role": "predictor",
+        "run_id": "20261229T034510Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts query",
           "metrics/statpack.md",
           "metrics/statpack.json",
-          "fedcourts statpack-at",
-          "fedcourts paths",
-          "record/opinion"
+          "CourtListener search",
+          "CourtListener read_document",
+          "websearch (attempted)",
+          "fedcourts validate"
         ],
         "used_base_rates": true,
-        "used_corpus_query": false
+        "used_corpus_query": true
       },
       {
-        "actor_id": "codex-judge",
-        "case_id": "scotus/73278510",
+        "actor_id": "claude-baseline",
+        "case_id": "scotus/73281057",
         "gaps": [
-          "The evaluator record lacks the argument transcript and feature table needed to verify individual questioning counts."
+          "A statpack cut of post-CVSG outcomes by the SG's recommendation (grant/deny)",
+          "A cut of how often post-CVSG grants are preceded by a relist"
         ],
         "helpful": [
-          "Complete vote record",
-          "Staged majority and concurrence",
-          "Placement-time statpack history"
+          "sg-invited-brief.txt",
+          "supplemental-brief.txt",
+          "context.json cert_anchor",
+          "statpack CVSG cut"
         ],
-        "notes": null,
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
+        "notes": "The corpus query's structured filters could not select CVSG petitions with an SG grant recommendation, so the key conditional rate came from general knowledge.",
+        "role": "predictor",
+        "run_id": "20261229T034510Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
+          "fedcourts query",
           "metrics/statpack.md",
-          "fedcourts statpack-at",
-          "merits_base_rate",
-          "jsonschema"
+          "provisioned documents"
         ],
         "used_base_rates": true,
-        "used_corpus_query": false
+        "used_corpus_query": true
       },
       {
-        "actor_id": "codex-judge",
-        "case_id": "scotus/73278510",
+        "actor_id": "gemini-baseline",
+        "case_id": "scotus/9526000921",
+        "gaps": [
+          "A direct --application-kind or --applicant-class filter on fedcourts query would avoid scanning cert denials when retrieving resolved interim stay applications"
+        ],
+        "helpful": [
+          "Provisioned full text of application.txt (38 pages)",
+          "statpack.json per-Term finer_granted/finer_resolved and applicant_cuts tables",
+          "CourtListener RECAP full text of D.R.I. Nov. 20 & Dec. 4 orders and First Circuit Dec. 11 & Dec. 16 stay/Section 175 briefs",
+          "fedcourts query inspection of OT2025-OT2026 SG stay ladder signals (response_requested, referred_to_court, amicus_briefs)"
+        ],
+        "notes": "CourtListener RECAP availability for both D.R.I. (1:26-cv-00436) and First Circuit (26-2354) filings was particularly valuable on an arrival-moment cell because it surfaced respondents' stay opposition arguments and the Dec. 12, 2026 Further Continuing Appropriations Act Section 175 supplemental briefing.",
+        "role": "predictor",
+        "run_id": "20261228T173507Z",
+        "schema_version": "1.0",
+        "tool_manifest": [
+          "courtlistener",
+          "websearch"
+        ],
+        "tools_used": [
+          "fedcourts paths",
+          "fedcourts query",
+          "fedcourts validate",
+          "courtlistener MCP (search, get_more_results, get_endpoint_item, read_document, search_document)",
+          "websearch MCP (web_search)"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9526000921",
         "gaps": [],
         "helpful": [
-          "Writing manifests",
-          "Per-Term merits coverage",
-          "Exact vote comparison"
+          "The federal noncapital cut provided a more relevant comparison than the overall rate.",
+          "RECAP supplied the amended deadlines, the actual argument date and both sides\u2019 views on automatic renewals."
         ],
-        "notes": "The staged writings distinguished the unanimous statutory holding from Barrett\u2019s separate standing analysis. The local vote scorer clarified how to handle full names.",
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
+        "notes": "The docket-number lookup returned two case IDs for 24A910. I treated them as one application.",
+        "role": "predictor",
+        "run_id": "20261228T173507Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
-          "Staged record and retrieval logs",
-          "metrics/statpack.md and metrics/statpack.json",
-          "Local vote_accuracy scorer",
-          "JSON Schema validation"
+          "fedcourts query",
+          "metrics/statpack.md",
+          "metrics/statpack.json",
+          "CourtListener search and read_document",
+          "fedcourts validate"
         ],
         "used_base_rates": true,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "codex-judge",
-        "case_id": "scotus/73278510",
-        "gaps": [],
-        "helpful": [
-          "Opinion text with writing manifests",
-          "Separate cell and bench vote functions"
-        ],
-        "notes": null,
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "Local record and statpack",
-          "Python",
-          "JSON Schema"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "claude-judge",
-        "case_id": "scotus/73278510",
-        "gaps": [
-          "statpack-at was run for one alias only; a per-run (not per-alias) form would make clear that one build serves every candidate from the same run."
-        ],
-        "helpful": [
-          "The staged majority opinion and writings made the semantic claims and the forecast documents gradeable directly.",
-          "statpack-at confirmed two candidates' base-rate counts exactly against the build in force when they ran; the committed pack had since been refreshed."
-        ],
-        "notes": "No flags raised. One candidate's disclosed web search does not appear in its captured log rows; graded on the disclosure.",
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "shell",
-          "file-read",
-          "fedcourts statpack-at"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "claude-judge",
-        "case_id": "scotus/73278510",
-        "gaps": [
-          "The prompt does not say whether the cell-level vote_accuracy should read Justice names through normalize_justice_name as the leaderboard's bench figure does."
-        ],
-        "helpful": [
-          "Staged majority opinion and separate writings under record/opinion/ with writings.json made both the semantic grades and the forecast-document check direct.",
-          "The retrieval log's result_capture marker."
-        ],
-        "notes": "All three candidates were forward cells predating the judgment by about four months; leakage grading was straightforward.",
-        "role": "evaluator",
-        "run_id": "20261226T154344Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "shell",
-          "file-read",
-          "metrics/statpack.md"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": false
+        "used_corpus_query": true
       }
     ],
     "reports": 249,
