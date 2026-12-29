@@ -10,7 +10,7 @@
     },
     {
       "checked": 2154994,
-      "detail": "2154994 rows vs baseline 2154973",
+      "detail": "2154994 rows vs baseline 2154994",
       "failures": 0,
       "name": "row_count_monotonic",
       "passed": true,
