@@ -1408,8 +1408,8 @@ anything off the worklist, writes the rest, pushes the blob, and only then
 mints the App token for the pointer commit. The plan carries filing text, so it
 crosses under the OCR sweep's carve-out in [data-sources.md](data-sources.md)
 (*PII stance*). The run's `corpus-write` lock is held until its last job ends,
-which with this sweep is at worst about 115 minutes: the projection (30) and
-parse (50) beside the walk (55), then the writer (30). A window that fires in
+which with this sweep is at worst about 200 minutes: the projection (40) and
+parse (125) beside the walk (55), then the writer (30). A window that fires in
 that time waits in the group.
 
 The daily window runs a third split sweep: the **opinion-record sweep**

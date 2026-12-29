@@ -31,8 +31,8 @@ name: run-seed
 # jobs of their own, below).
 # The `corpus-write` group below is the run's, so the lock is held until the
 # last job ends. With the OCR sweep on every window that is, at worst, its
-# projection (30 min) and parse (50 min) beside the walk's 55, then its
-# writer's 30: about 115 minutes, against the six hours between windows.
+# projection (40 min) and parse (125 min) beside the walk's 55, then its
+# writer's 30: about 200 minutes, against the six hours between windows.
 # A live or pull window that fires meanwhile waits in the group.
 # Every one
 # of them is idempotent and NON-BLOCKING, because a hiccup must converge next
@@ -1544,9 +1544,11 @@ jobs:
     continue-on-error: true
     runs-on: ubuntu-26.04
     # Setup, the read-only corpus pull (about a gigabyte) and the class walk,
-    # which reads each live-slice case's documents from the content store:
-    # about five minutes on the 2026-10-17 blob.
-    timeout-minutes: 30
+    # which reads each live-slice case's documents from the content store.
+    # The walk took 7 to 14 minutes over the windows to 2026-12-29, varying
+    # with the store's read speed from one window to the next, and has run
+    # past 15, so its step is capped at 25.
+    timeout-minutes: 40
     environment: prod
     permissions:
       contents: read
@@ -1587,7 +1589,7 @@ jobs:
 
       - name: Write the OCR worklist
         id: worklist
-        timeout-minutes: 15
+        timeout-minutes: 25
         env:
           # The class walk reads each case's documents from the content store.
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
