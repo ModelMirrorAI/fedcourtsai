@@ -29614,3 +29614,350 @@ freeze commit is recorded here.
     each of the three events (so none was retired at its attempt cap), and
     the surviving `semantic_grades` rows of the case are not all
     `not-ingested`.
+- **The later quotation the `proc-v29` readings entry owes, recorded
+  2026-12-26.** No rule moves here. The entry "Readings the `proc-v29`
+  entry owes, recorded 2026-12-18" read both `successor-disclosures`
+  commands at `798e5688d`, before any `proc-v29` cell was committed. It
+  found the successor-counted line's four buckets unobservable rather than
+  zero and owed both commands again once `proc-v29` cells of all three
+  predictors had landed on `main`. They have: one event,
+  `scotus/9026000708`'s `evt-petition-disposition`, holds a counted
+  `proc-v29` cell of each predictor, all from run `20261220T013201Z`. That
+  entry is not otherwise edited, and the lines it quoted stand as the read
+  at its commit.
+
+  The runs read the stamped registry and the ledger at `origin/main`'s
+  `1f97b5530` (`2026-12-26T20:34:13Z`).
+
+  **The `proc-v27` run.** `uv run fedcourts successor-disclosures --closed
+  proc-v27 --successor proc-v29` prints:
+
+  ```
+  successor proc-v29 closes proc-v27 at 2026-12-18T23:38:29+00:00
+    closed proc-v27 claude-baseline: 28 counted event(s) — 2 resolved, 26 pending at close
+    closed proc-v27 codex-baseline: 18 counted event(s) — 0 resolved, 18 pending at close
+    closed proc-v27 gemini-baseline: 28 counted event(s) — 2 resolved, 26 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    claude-baseline: 1 successor-counted event(s); earlier window proc-v27: 0 failed, 0 uncounted cell, 0 missing, 1 not reached before the close
+    codex-baseline: 1 successor-counted event(s); earlier window proc-v27: 0 failed, 0 uncounted cell, 0 missing, 1 not reached before the close
+    gemini-baseline: 1 successor-counted event(s); earlier window proc-v27: 0 failed, 0 uncounted cell, 0 missing, 1 not reached before the close
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 7 grading(s), 5 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 7 grading(s), 5 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 7 grading(s), 5 at or after the instant
+  ```
+
+  **The `proc-v28` run.** `uv run fedcourts successor-disclosures --closed
+  proc-v28 --successor proc-v29` prints:
+
+  ```
+  successor proc-v29 closes proc-v28 at 2026-12-18T23:38:29+00:00
+    closed proc-v28 codex-baseline: 10 counted event(s) — 1 resolved, 9 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    claude-baseline: 1 successor-counted event(s); earlier window proc-v28 (inferred span): 0 failed, 0 uncounted cell, 0 missing, 1 not reached before the close
+    codex-baseline: 1 successor-counted event(s); earlier window proc-v28: 0 failed, 0 uncounted cell, 0 missing, 1 not reached before the close
+    gemini-baseline: 1 successor-counted event(s); earlier window proc-v28 (inferred span): 0 failed, 0 uncounted cell, 0 missing, 1 not reached before the close
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 2 grading(s), 1 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 2 grading(s), 1 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 2 grading(s), 1 at or after the instant
+  ```
+
+  **The closed-window lines.** They are unchanged in both runs from the
+  read at `798e5688d`: 28, 18 and 28 counted events in the `proc-v27`
+  windows and 10 in the `proc-v28` window, with the same resolved counts.
+  No cell committed since that read entered a closed window. The
+  `codex-baseline` line of the `proc-v27` run is still that window's count
+  at its own close, the `proc-v28` instant, as the earlier entry said.
+
+  **The successor-counted lines.** Each predictor has 1 successor-counted
+  event, the same one, and it falls in the not-reached bucket in both runs:
+  no predictor had committed a cell on `scotus/9026000708`'s
+  `evt-petition-disposition` before the close, the earliest harness clock
+  on it being `2026-12-20T01:45:16Z`. The failed, uncounted-cell and
+  missing buckets are 0 for every predictor. Each predictor's partition is
+  read against the closed window its own cells carry: `claude-baseline` and
+  `gemini-baseline` in the `proc-v27` run, `codex-baseline` in the
+  `proc-v28` run. The `codex-baseline` line of the `proc-v27` run reads the
+  event against the Codex window that closed at the `proc-v28` instant, a
+  window whose successor was `proc-v28`. The two lines against an
+  inferred span are the same event read against a window those predictors
+  never held: no committed cell of either carries the `proc-v28` digest,
+  so the label's closed span stands in. The `proc-v29` windows closed at
+  the `proc-v30` instant,
+  `2026-12-20T04:40:32Z`, so no further `proc-v29` cell can be made and the
+  1 is the windows' whole count, short of a cell or a failure fact clocked
+  inside them that has not reached `main`. The event is a later moment of
+  a petition an earlier window forecast: `scotus/9026000708` holds a
+  `proc-v24` cell of each predictor on its
+  `evt-petition-arrival-disposition`, clocked 2026-12-04. The later
+  quotation that entry owed is discharged by this one, on a count of one
+  event.
+
+  **The split-event line.** Both runs print 0, and here it is a finding:
+  the one event holding `proc-v29` cells holds no counted cell from a
+  closed window. None of the 26 events pending at the close was forecast
+  again inside the `proc-v29` windows. The line reads these closes against
+  `proc-v29` alone: a cell under a later label on one of those events
+  would not show in it.
+
+  **The judge lines.** They moved, and all of the movement is gradings made
+  after the instant under the three unmoved judge digests. In the
+  `proc-v27` run each judge's 7 gradings are the closed windows' cells of
+  three events' `evt-motion-disposition`: the three predictors' cells of
+  `scotus/9526000857`, graded on 2026-12-19, and the claude and gemini
+  cells of `scotus/9526000859`, graded on 2026-12-23, which are the 5 at or
+  after the instant; and the claude and gemini cells of
+  `scotus/9526000861`, the 2 the earlier entry counted. In the `proc-v28`
+  run each judge's 2 are the Codex cells of `scotus/9526000861` and of
+  `scotus/9526000859`, the second graded after the instant.
+  `scotus/9526000859` resolved on 2026-12-22, after the close, so it is
+  among the 26 pending in the closed-window lines and not among the
+  resolved. Every grading sits under the digest blessed under `proc-v28`,
+  so at this read no closed window's figure pools two rubrics. The lines
+  are a census by the counting rule and apply no scoring membership rule,
+  and they pool two strata. `scotus/9526000861` resolved on 2026-12-16 and
+  its three cells carry harness clocks of that same day, a same-day tie,
+  which the stratum boundary counts as retrospective; the cells of
+  `scotus/9526000857` and `scotus/9526000859` are forward. So each judge's
+  7 in the `proc-v27` run are 5 forward and 2 retrospective gradings, and
+  the 2 in the `proc-v28` run are 1 and 1. By window, the `proc-v27`
+  claude and gemini windows each hold 3 graded cells, 2 forward and 1
+  retrospective, over 3 events resolved at this read; the `proc-v27` Codex
+  window holds 1, forward, over 1 resolved; and the `proc-v28` Codex
+  window holds 2, 1 forward and 1 retrospective, over 2 resolved. The
+  closed-window lines print 2, 0 and 1 resolved because they count
+  outcomes dated on or before each close's UTC day, and
+  `scotus/9526000857` resolved on the day of the `proc-v29` close itself.
+  `integrity.forward_claim_breach` returns no breach for any of the nine
+  graded cells at this read. A figure from one of these windows does not
+  blend the two strata.
+  Cells of the events still pending will be graded under the digests
+  `proc-v31` blessed or a later label's, and a figure from a `proc-v27` or
+  `proc-v28` window that holds them then spans at least two digests of
+  each judge
+  and says so.
+
+  The windows remain small ones with unequal spans, and a figure from any
+  of them says so.
+- **Readings the `proc-v30` entry owes, recorded 2026-12-26.** No rule moves
+  here. The `proc-v30` entry (dated 2026-12-19), carried to `main` by
+  `promotion/2026-12-20` (merge `cf78c31c4`, registry stamped by
+  `bc45ceec8`) and tagged `prereg/proc-v30`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure from a window closing at the
+  label's instant is quoted outside the committed board. That entry is not
+  otherwise edited. This entry is written six days after the stamp, and
+  after `proc-v31` closed the `proc-v30` windows in turn, so it reads the
+  windows on both sides of the instant complete and owes no later
+  quotation. Whether a figure from a `proc-v29` window was quoted outside
+  the committed board in those six days is not established here.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `1f97b5530` (`2026-12-26T20:34:13Z`).
+
+  **`proc-v30` closes the three `proc-v29` windows.** `uv run fedcourts
+  successor-disclosures --closed proc-v29 --successor proc-v30` prints:
+
+  ```
+  successor proc-v30 closes proc-v29 at 2026-12-20T04:40:32+00:00
+    closed proc-v29 codex-baseline: 1 counted event(s) — 0 resolved, 1 pending at close
+    closed proc-v29 gemini-baseline: 1 counted event(s) — 0 resolved, 1 pending at close
+    closed proc-v29 claude-baseline: 1 counted event(s) — 0 resolved, 1 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    claude-baseline: 12 successor-counted event(s); earlier window proc-v29: 0 failed, 0 uncounted cell, 2 missing, 10 not reached before the close
+    codex-baseline: 12 successor-counted event(s); earlier window proc-v29: 0 failed, 0 uncounted cell, 2 missing, 10 not reached before the close
+    gemini-baseline: 12 successor-counted event(s); earlier window proc-v29: 0 failed, 0 uncounted cell, 2 missing, 10 not reached before the close
+  ```
+
+  At the stamped instant, `2026-12-20T04:40:32Z`, each of the three
+  `proc-v29` windows holds 1 counted event, pending at the close and
+  pending still at this read. It is the same event for all three,
+  `scotus/9026000708`'s `evt-petition-disposition`, forecast in run
+  `20261220T013201Z`. The windows were open for a little over a day, from
+  `2026-12-18T23:38:29Z`. The `proc-v30` entry said they would be short
+  ones. A window of one unresolved event supports no figure at all, and
+  anything quoted from a `proc-v29` window says that each holds one cell.
+
+  **The split-event line.** It prints 0, and the successor windows are
+  closed too, at the `proc-v31` instant `2026-12-23T22:41:44Z`, so the 0 is
+  the count over every `proc-v30` cell on `main` and not a count before
+  any exists. The one `proc-v29` event holds no `proc-v30` cell.
+
+  **The successor-counted lines.** Each predictor has 12 successor-counted
+  events, the same 12, which are the 12 the `proc-v31` readings entry
+  counted in the closed `proc-v30` windows. Ten fall in the not-reached
+  bucket: no predictor had committed a cell on them before the close. Two
+  fall in the missing bucket for every predictor, the
+  `evt-petition-disposition` events of `scotus/73281002` and
+  `scotus/73281009`. Each holds a cell of each predictor from run
+  `20260716T205846Z` that carries no process stamp and counts in no
+  window, and a counted `proc-v30` cell from run `20261221T030948Z`. The
+  pipeline therefore first reached both events in July 2026, before the
+  `proc-v29` windows opened, and no `proc-v29` window holds a cell or a
+  failure fact on either. Like every bucket, missing names an event the
+  closed window did not reach, and the failed and uncounted-cell buckets
+  are 0: no `proc-v30` cell follows a failed or uncounted `proc-v29`
+  attempt on its event. Neither missing event has resolved. The two are
+  not independent: they are companion petitions against the same
+  respondent, and each also holds cells of the three predictors on other
+  moments, `evt-order-cvsg-disposition` labelled `proc-v8` and
+  `evt-brief-sg-disposition` labelled `proc-v24`. They are the selected
+  population the `proc-v30` entry named, events of petitions earlier
+  windows had forecast. Whether either event was owed a forecast during
+  the `proc-v29` windows' day is not established by this read.
+
+  **The judge lines.** None prints. The closed windows' one event is
+  pending, so no grading of a `proc-v29` cell is committed. Its cells will
+  be graded under the judge digests `proc-v31` blessed or a later label's,
+  which are not the digests blessed under `proc-v28` that the label
+  carried: `proc-v31` retired those. No entry is owed for that grading.
+
+  **No later quotation is owed.** Both sides of this instant are closed
+  windows at this read, so the lines above move if a cell or a failure
+  fact clocked inside one of them reaches `main` later, or when the
+  pending event is
+  graded. The later quotation the `proc-v31` readings entry owes is that
+  entry's and is not discharged here.
+- **The later quotation the `proc-v31` readings entry owes, recorded
+  2026-12-26.** No rule moves here. The entry "Readings the `proc-v31`
+  entry owes, recorded 2026-12-23" read `successor-disclosures --closed
+  proc-v30 --successor proc-v31` at `56992fde4`, before any `proc-v31`
+  cell was committed. It found the successor-counted line's four buckets
+  unobservable rather than zero and owed the same command again once
+  `proc-v31` cells of all three predictors had landed on `main`. They
+  have. That entry is not otherwise edited, and the lines it quoted stand
+  as the read at its commit.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `10121a980` (`2026-12-26T21:02:41Z`).
+
+  `uv run fedcourts successor-disclosures --closed proc-v30 --successor
+  proc-v31` prints:
+
+  ```
+  successor proc-v31 closes proc-v30 at 2026-12-23T22:41:44+00:00
+    closed proc-v30 claude-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    closed proc-v30 codex-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    closed proc-v30 gemini-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    claude-baseline: 5 successor-counted event(s); earlier window proc-v30: 0 failed, 0 uncounted cell, 0 missing, 5 not reached before the close
+    codex-baseline: 5 successor-counted event(s); earlier window proc-v30: 0 failed, 0 uncounted cell, 0 missing, 5 not reached before the close
+    gemini-baseline: 5 successor-counted event(s); earlier window proc-v30: 0 failed, 0 uncounted cell, 0 missing, 5 not reached before the close
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 6 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 6 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 6 grading(s), 0 at or after the instant
+  ```
+
+  **The closed-window lines.** They are unchanged from the read at
+  `56992fde4`: 12 counted events in each `proc-v30` window, 2 resolved at
+  the close and 10 pending. No cell committed since that read entered a
+  closed window, and at this read the 10 pending events are pending still:
+  the two resolved at the close are the only two of the 12 that hold an
+  outcome.
+
+  **The successor-counted lines.** Each predictor has 5 successor-counted
+  events, the same 5, and all fall in the not-reached bucket: no predictor
+  had committed a cell on any of them before the close. They are the
+  `evt-petition-disposition` events of `scotus/9026000631`,
+  `scotus/9026000463`, `scotus/9026000388` and `scotus/9026000491` and the
+  `evt-motion-disposition` of `scotus/9526000919`, forecast in runs
+  `20261224T141723Z`, `20261225T141707Z` and `20261226T141616Z`, with the
+  earliest harness clock on any of them `2026-12-24T14:34:07Z`. The
+  failed, uncounted-cell and missing buckets are 0 for every predictor.
+  No failure fact is committed in those runs, so the identical 5 reflects
+  no cell one predictor lost. None of the 5 has resolved, and the 15 cells
+  are 5 events, not 15 observations. Three are later moments of petitions
+  earlier windows forecast: `scotus/9026000388`, `scotus/9026000491` and
+  `scotus/9026000631` each hold a cell of each predictor on
+  `evt-petition-arrival-disposition`, stamped `proc-v8`, `proc-v9` and
+  `proc-v22` respectively. None of those three earlier events holds an
+  outcome at this read, so each petition carries two pending forecasts of
+  each predictor that resolve together and are not independent. The other
+  two, `scotus/9026000463` and `scotus/9526000919`, hold no cell from an
+  earlier window. The successor's population is the events the closed
+  windows did not reach, which is selected, not random.
+
+  **The `proc-v31` windows are open.** Unlike the successor windows the
+  two entries before this one read, the three `proc-v31` windows carry no
+  close at this read, so the 5 is a count under three days into them and
+  not their whole count. It can grow with any round, and a later cell can
+  fall in any of the four buckets. The quotation the 2026-12-23 entry
+  owed, on the condition it named, is discharged by this read. The lines
+  are an open-window read all the same, and only this command prints the
+  four buckets and the split count for this pair of labels: the entry of
+  the label that closes the `proc-v31` windows runs another. So one more
+  quotation is owed here. A later dated entry quotes the same command
+  again once the `proc-v31` windows carry a close.
+
+  **The split-event line.** It prints 0, and with successor cells
+  committed it is a count and no longer the count before any exists: none
+  of the 5 events holding `proc-v31` cells holds a counted cell from a
+  `proc-v30` window, and none of the 10 pending events has been forecast
+  again under `proc-v31`. The successor windows are open, so a later cell
+  on one of the 10 can still split it.
+
+  **The judge lines.** They are unchanged from the read at `56992fde4`: 6
+  gradings on each line, none at or after the instant, all under the
+  digests blessed under `proc-v28` that `proc-v31` retired. They are the
+  three predictors' cells of `scotus/9526000886`'s and
+  `scotus/9526000890`'s `evt-motion-disposition`, graded on 2026-12-23
+  before the instant. The membership reading the earlier entry gave still
+  holds at this read: `integrity.forward_claim_breach` returns a breach
+  for each of the three cells of `scotus/9526000890` and for none of
+  `scotus/9526000886`'s, whose cells are forward. Neither event is a
+  same-day tie. So each judge's 6 gradings are 3 forward and 3 excluded
+  from every scored stratum, and of each window's 2 graded cells 1 can
+  enter a scored figure. It is the same one event in all three windows,
+  and a figure from any of them says how few cells it holds. No line
+  prints for the judge
+  digests blessed under `proc-v31`: gradings under them are committed at
+  this read, but none is of a closed-window cell, because no closed-window
+  event has resolved since the instant. When one does, a `proc-v30`
+  window's graded figure
+  spans at least two digests of each judge and says so.
+- **The Court's writing is cut under text rule 3 from the carrying
+  promotion; recorded 2026-12-28.** A change to **the bytes of what a judge
+  grades a semantic claim against**, under unchanged digests. It is recorded
+  ahead of the promotion that carries it.
+
+  **What moves.** The 2026-12-24 entry names the rule that cuts the Court's
+  own writing as `scotus-opinion-text/2`. The extractor the lock pins moves
+  from pypdf 7.3.1 to 7.4.2, whose layout-mode text of a slip opinion runs
+  more footnote numbers into the note's first word and sets more nested
+  quotation marks without the space between them. The footnote reader now
+  takes a number run into a word, an opening quote or a bracket as the
+  note's mark, and the rule becomes `scotus-opinion-text/3`, with the word
+  rule at `scotus-opinion-words/3`. A slip opinion the record first reads
+  after the carrying promotion is cut under them: its notes lose their
+  numbers where version 2 kept most of them, some nested quotation marks
+  close up, and it counts a few words fewer. The sentences a judge reads
+  are the same.
+
+  **Measured.** On 14 slip opinions of October Terms 2023 to 2025 fetched
+  from the Court's site on 2026-12-28 (37 writings), the earlier reader
+  under pypdf 7.3.1 against this one under 7.4.2: the same writings, kinds
+  and reader problems; 14 writings count 1 to 3 words fewer, at most 0.08%
+  of a writing; 13 change body text and 18 footnote text; and a note's
+  number is read as its mark 144 times against 36. On 24 preliminary prints
+  (52 writings), which are read in plain mode, the two readings are
+  identical. Plain-mode text of 14 filings from two dockets (899 pages) and
+  of all 40 opinion documents is byte-identical between the two extractor
+  versions, so what a predict cell is provisioned does not move.
+
+  **What stays.** The record is fill-only: a stored document keeps the text
+  and the stamps it was read under. In the blob the `staging` checkout's
+  pointer names (sha256 `4f78403504c2…`, latest pull stamp 2026-12-28, not
+  re-read under `main`'s pointer), 556 documents are recorded, each with a
+  text row, 524 cut under `scotus-opinion-text/1` and 32 under
+  `scotus-opinion-text/2`, and no signed decision lacks a bench row, so no
+  stored document is owed a re-read that this reader could read differently.
+  No grading already committed moves.
+
+  **What cannot be split.** As with the source of the body, the text rule a
+  grading read is named in `opinion.json` on the runner and is not
+  committed. A census of semantic grades pools gradings read under text
+  rules 1, 2 and 3 and cannot split them by rule, and says so.
+
+  **How it is registered.** Under the rule for what the pipeline provisions
+  (`docs/process-version.md`): an evaluate cell's input whose bytes move
+  under an unchanged digest, with nothing in the committed artifact to say
+  so, is dated here. No digest moves and no label is registered.

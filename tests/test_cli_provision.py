@@ -2314,7 +2314,7 @@ def test_writings_are_staged_one_file_each_with_their_digests(
     assert manifest["case_id"] == "ca9/101"
     [decision] = manifest["decisions"]
     assert (decision["term"], decision["listing_number"]) == (2025, "12")
-    assert decision["text_rule"] == "scotus-opinion-text/2"
+    assert decision["text_rule"] == "scotus-opinion-text/3"
     lead, dissent = decision["writings"]
     assert lead["file"] == "writings/OT2025-12/01-opinion-of-the-court.txt"
     assert dissent["file"] == "writings/OT2025-12/02-dissent.txt"
@@ -2374,7 +2374,7 @@ def test_the_courts_own_opinion_fills_the_majority_slot(fixture_corpus: FixtureC
     assert (source["term"], source["listing_number"]) == (2025, "12")
     assert source["document_url"] == "https://www.supremecourt.gov/opinions/25pdf/x.pdf"
     assert source["date_decided"] == "2026-06-30"
-    assert source["text_rule"] == "scotus-opinion-text/2"
+    assert source["text_rule"] == "scotus-opinion-text/3"
     assert source["writing"] == {
         "position": 1,
         "kind": "opinion-of-the-court",

@@ -1408,8 +1408,8 @@ anything off the worklist, writes the rest, pushes the blob, and only then
 mints the App token for the pointer commit. The plan carries filing text, so it
 crosses under the OCR sweep's carve-out in [data-sources.md](data-sources.md)
 (*PII stance*). The run's `corpus-write` lock is held until its last job ends,
-which with this sweep is at worst about 115 minutes: the projection (30) and
-parse (50) beside the walk (55), then the writer (30). A window that fires in
+which with this sweep is at worst about 200 minutes: the projection (40) and
+parse (125) beside the walk (55), then the writer (30). A window that fires in
 that time waits in the group.
 
 The daily window runs a third split sweep: the **opinion-record sweep**
@@ -3027,7 +3027,9 @@ Gemini CLI — are pinned once each, in `engines/<engine>/` (an exact
 version and its lockfile), and installed from there by the `engine-cli` action
 with `npm ci` into a prefix outside the checkout. The claude cells hand
 `claude-code-action` that binary (`path_to_claude_code_executable`) and
-`codex-action` takes its `codex-version` from the same pin, so an engine
+`codex-action` takes its `codex-version` from the same pin (it installs that
+version with npm itself, CLI and sign-in proxy, outside the lockfile:
+*Codex cells sign in by workload identity federation* in `docs/security.md`), so an engine
 action's own bump changes the wrapper and never the engine a cell runs. One
 skew follows from that: a Claude Code bump can run ahead of the agent SDK the
 pinned `claude-code-action` bundles until the action itself is bumped, and the

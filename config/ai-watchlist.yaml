@@ -223,6 +223,7 @@ cases:
     added: 2026-11-29
     related:
       - {court: jpml, docket_id: 74927317, docket_number: "MDL No. 3205", relation: mdl}
+      - {court: arwd, docket_id: 75517992, docket_number: "5:26-md-03205", relation: member}
       - {court: arwd, docket_id: 74645075, docket_number: "5:26-cv-05204", relation: member}
       - {court: arwd, docket_id: 74698973, docket_number: "5:26-cv-05218", relation: member}
       - {court: arwd, docket_id: 74747910, docket_number: "5:26-cv-05226", relation: member}
@@ -332,7 +333,8 @@ cases:
     why: Training Grok on a publisher's books, alleged to come from pirate libraries.
     developers: [xAI]
     added: 2026-12-18
-    related: []
+    related:
+      - {court: cand, docket_id: 75073720, docket_number: "3:26-cv-13187", relation: companion}
 
   - name: Encyclopaedia Britannica v. Anthropic
     court: ded

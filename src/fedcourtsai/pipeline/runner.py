@@ -1019,7 +1019,7 @@ def _codex_login(api_key: str, env: Mapping[str, str]) -> int:
         # stdio is inherited (like the agent spawn) so a login failure explains
         # itself in the run log; the success message is one line of noise, and
         # the CLI masks the key in its own output — verified by running
-        # 0.179.0, so a version bump re-checks that log-safety claim.
+        # 0.180.0, so a version bump re-checks that log-safety claim.
         return subprocess.run(
             ["codex", "login", "--with-api-key"],
             env=dict(env),
@@ -1031,11 +1031,12 @@ def _codex_login(api_key: str, env: Mapping[str, str]) -> int:
         raise EngineUnavailable("codex") from exc
 
 
-# The port of a localhost Responses API proxy that signs Codex in. A workflow's
-# `codex-federation` step starts the proxy under workload identity and reports
-# the port; the name carries no credential shape, so every engine's agent
-# keeps it, and it names nothing an agent could not already reach: the proxy
-# answers on localhost, and its port is in the listener table.
+# The port of a localhost Responses API proxy that signs Codex in. A workflow
+# has codex-action start the proxy under workload identity and reads the port
+# from the file the proxy announces itself in; the name carries no credential
+# shape, so every engine's agent keeps it, and it names nothing an agent could
+# not already reach: the proxy answers on localhost, and its port is in the
+# listener table.
 CODEX_PROXY_PORT_VAR = "FEDCOURTS_CODEX_PROXY_PORT"
 
 # The model provider the proxy is declared as. The CLI attaches no credential
