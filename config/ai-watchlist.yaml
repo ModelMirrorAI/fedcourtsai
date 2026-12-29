@@ -223,6 +223,7 @@ cases:
     added: 2026-11-29
     related:
       - {court: jpml, docket_id: 74927317, docket_number: "MDL No. 3205", relation: mdl}
+      - {court: arwd, docket_id: 75517992, docket_number: "5:26-md-03205", relation: member}
       - {court: arwd, docket_id: 74645075, docket_number: "5:26-cv-05204", relation: member}
       - {court: arwd, docket_id: 74698973, docket_number: "5:26-cv-05218", relation: member}
       - {court: arwd, docket_id: 74747910, docket_number: "5:26-cv-05226", relation: member}
