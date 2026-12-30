@@ -1,0 +1,5 @@
+I expect the Court to grant Citibank's petition alongside *Zeldin v. Climate United Fund*, No. 26-589, and hear the two together. Both have been distributed once, for January 8, 2027. I expect one further distribution and no call for the Solicitor General's views. The federal parties have already put their position before the Court in *Zeldin*.
+
+If the Court hears both cases, I expect it to take Citibank's single question as written, with argument focused on whether the order to release funds can survive if the injunction against EPA falls. Otherwise, a ruling for EPA could leave its financial agent under a separate obligation to release the same funds. The Court can resolve that problem without deciding every defense under the account agreements.
+
+Full briefing and argument are more likely than summary action given a grant. The main alternative is to hold this petition, then grant it, vacate the judgment as to Citibank and send it back for reconsideration in light of *Zeldin*. An immediate summary reversal is unlikely given the disputed grounds for enforcing the account agreements. If review is denied, I expect no noted dissent or statement.

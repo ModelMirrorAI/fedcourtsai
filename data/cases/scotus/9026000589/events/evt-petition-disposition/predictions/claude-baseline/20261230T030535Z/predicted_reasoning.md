@@ -1,0 +1,11 @@
+# Forecast: Zeldin v. Climate United Fund, No. 26-589 (cert stage)
+
+The docket shows **one distribution** (for the Conference of January 8, 2027), no CVSG, two cert-stage amicus briefs supporting the petition, two briefs in opposition and the government's reply. The Citibank companion (No. 26-594, linked `Vide`) is set for the same conference.
+
+- **Disposition.** The Court will grant certiorari (about 72%), most likely limited to or centred on Question 1, the Tucker Act question. No. 26-594 will be granted and consolidated with it, or held for it.
+- **Relists.** The petition will not be resolved at the January 8 conference: expect one further distribution (a relist to January 15 or 22) before a grant, in keeping with the Court's practice of relisting before granting. If the Court is headed to a denial, a longer run of relists while a dissent from denial is written is the likelier shape. A clean first-conference denial is the least likely path.
+- **CVSG.** None. The Solicitor General is the petitioner.
+- **Question presented.** If granted, the Court takes QP 1 as written. Whether it also takes QP 2 (the repealed Inflation Reduction Act provision as a basis for the injunction) is close; more likely than not both are taken, because the en banc judgment rests on the IRA claim and the Court would want the ability to dispose of the whole injunction.
+- **Summary route.** Unlikely (about one in ten of grants). A summary vacatur in light of *Department of Education v. California* and *NIH v. APHA* is conceivable, but the respondents' "already-disbursed property" theory and the en banc split make this a case the Court would want argued. If granted in January the case would be argued in April 2027.
+- **Separate writing.** On a grant, none. On a denial, a noted dissent or statement is more likely than not (about 55%), most plausibly from Justice Gorsuch, Justice Alito or Justice Thomas, who have pressed the Tucker Act point on the interim docket; on a grant with a contested scope, a short writing from Justice Jackson is possible.
+- **Conditional merits view.** If granted, the likelier outcome is reversal or vacatur of the injunction on Tucker Act grounds, at least as to the order barring EPA from effectuating the terminations.
