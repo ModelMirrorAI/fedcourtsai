@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000921",
+  "run_id": "20261229T051124Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-order-response-requested-disposition",
+      "message": "The application at p. 14 prints February 11, 2026 for the expedited argument. The First Circuit’s December 21 order in 26-2354 and 26-2355, p. 2 (RECAP 505972610), specifies February 11, 2027. I used the order’s date. This appears to be a typo in the filing."
+    }
+  ]
+}

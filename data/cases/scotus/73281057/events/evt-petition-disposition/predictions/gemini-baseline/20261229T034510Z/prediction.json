@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "A merits decision on Question 1 would define First Amendment scrutiny for mandatory corporate reporting and public-disclosure statutes outside consumer advertising, shaping state drug-pricing, climate-emissions, and AI-transparency laws nationwide.",
+  "big_case_score": 0.62,
+  "case_id": "scotus/73281057",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.016,
+        "Barrett": 0.003,
+        "Gorsuch": 0.012,
+        "Jackson": 0.003,
+        "Kagan": 0.002,
+        "Kavanaugh": 0.009,
+        "Roberts": 0.002,
+        "Sotomayor": 0.003,
+        "Thomas": 0.024
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.68
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.48
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.0
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.04
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.18
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "high",
+    "band_refused": null,
+    "cert_amicus_briefs": 2,
+    "cert_amicus_line": {
+      "arm": "some",
+      "arm_resolved": 501,
+      "basis": "arm",
+      "fit_digest": "sha256:f6a67f1cab60a0f4be16af27451e8c09dd6936a242cffcaee9ab37f19f4a2edb",
+      "rate": 0.35129740518962077,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.3455056179775281,
+      "statpack_digest": "sha256:c2fc070a2b7abfcbc01b1ba51cc3057073b1ea27442af54e335effeab37f86ab"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": "2026-06-22",
+    "decided_before": null,
+    "distribution_count": 3,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-29",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:c2fc070a2b7abfcbc01b1ba51cc3057073b1ea27442af54e335effeab37f86ab",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-29T04:14:04.794902Z",
+  "engine": "gemini",
+  "event_id": "evt-petition-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-29.json",
+  "judgment": null,
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "granted",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.68,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:d35f63ecb00d66bed2bac3ad7c5d531a17cbdbc3ffce07c2463cff8b685b66d0",
+    "label": "proc-v31",
+    "pipeline_sha": "0e121392063c10bd47fcc21aa8b81e0c049c1439",
+    "stamped_at": "2026-12-29T04:14:04.794902Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261229T034510Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

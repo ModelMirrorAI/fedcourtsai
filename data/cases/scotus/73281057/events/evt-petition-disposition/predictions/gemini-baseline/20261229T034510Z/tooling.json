@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281057",
+  "run_id": "20261229T034510Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP",
+    "websearch MCP"
+  ],
+  "helpful": [
+    "Full text provisioning in record/documents/ — especially sg-invited-brief.txt and supplemental-brief.txt combining both late-December supplemental filings — gave complete visibility into the OSG recommendation and vehicle arguments.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md.",
+    "CourtListener search_document verified the August 2026 Second Circuit DoorDash opinion cited in the SG and petitioner supplemental briefs."
+  ],
+  "gaps": [
+    "A --cvsg boolean filter on fedcourts query would allow retrieving resolved CVSG priors directly without scanning broader disposition slices.",
+    "Recent November 2026 Ninth Circuit opinion text (Chamber of Commerce v. Sanchez) had a cluster entry on CourtListener but no opinion text yet ingested."
+  ],
+  "notes": null
+}

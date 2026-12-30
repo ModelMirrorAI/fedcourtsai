@@ -1,0 +1,15 @@
+case_id: scotus/9026000799
+decision_target: disposition
+description: "Disposition of the petition, forecast at docketing \u2014 before any\
+  \ distribution or docket-acquired signal exists."
+docket_entry_id: null
+event_id: evt-petition-arrival-disposition
+kind: petition
+moment: arrival
+opened_at: '2026-12-29'
+resolved: false
+schema_version: '1.0'
+stage: cert
+title: 'Virgin Grand Estates #60 Villa Association, aka Virgin Grand No. 60 Homeowners
+  Association v. Certain Underwriters at Lloyd''s of London, Subscribing Insurance
+  Policies No. GL-5218-028 & No. GL-5740-028, et al.'

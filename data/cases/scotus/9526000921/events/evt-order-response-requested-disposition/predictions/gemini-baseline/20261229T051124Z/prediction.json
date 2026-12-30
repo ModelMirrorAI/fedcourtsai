@@ -1,0 +1,95 @@
+{
+  "big_case_rationale": "Nationwide dispute over $3.9 billion in FY2026 Continuum of Care homelessness grants and judicial authority to compel rapid federal grant obligations, bounded doctrinally by its single-year NOFO posture.",
+  "big_case_score": 0.72,
+  "case_id": "scotus/9526000921",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.12,
+        "Barrett": 0.08,
+        "Gorsuch": 0.11,
+        "Jackson": 0.22,
+        "Kagan": 0.06,
+        "Kavanaugh": 0.14,
+        "Roberts": 0.02,
+        "Sotomayor": 0.18,
+        "Thomas": 0.07
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "interim-disposition",
+      "probability": 0.58
+    },
+    {
+      "claim_id": "response-requested-increment",
+      "probability": 0.0
+    },
+    {
+      "claim_id": "referral-increment",
+      "probability": 0.92
+    },
+    {
+      "claim_id": "amicus-increment",
+      "probability": 0.82
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": 0,
+    "band": null,
+    "band_refused": null,
+    "cert_amicus_briefs": null,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-29",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 0,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": false,
+    "response_requested": true,
+    "salience_version": null,
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-29",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:c2fc070a2b7abfcbc01b1ba51cc3057073b1ea27442af54e335effeab37f86ab",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-29T05:28:58.248588Z",
+  "engine": "gemini",
+  "event_id": "evt-order-response-requested-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-29.json",
+  "judgment": null,
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "granted",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.58,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:d35f63ecb00d66bed2bac3ad7c5d531a17cbdbc3ffce07c2463cff8b685b66d0",
+    "label": "proc-v31",
+    "pipeline_sha": "cc35e014a57840c03b7648dba170e364b976d1ce",
+    "stamped_at": "2026-12-29T05:28:58.248588Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261229T051124Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

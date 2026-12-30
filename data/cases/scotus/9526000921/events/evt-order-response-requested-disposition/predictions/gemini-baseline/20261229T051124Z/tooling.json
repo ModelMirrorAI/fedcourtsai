@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000921",
+  "run_id": "20261229T051124Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.json",
+    "metrics/statpack.md",
+    "courtlistener MCP (search, call_endpoint, get_endpoint_item, get_more_results, read_document)",
+    "web_fetch (supremecourt.gov docket 26A921)"
+  ],
+  "helpful": [
+    "Provisioned application.txt (complete 38-page Solicitor General stay application) and context.json made the interim conditioning state immediately clear.",
+    "metrics/statpack.json per-Term interim counts (finer_*, moment_request_*, and applicant_cuts) made computing the exact 10-Term strictly-prior OT2016-OT2025 base rates fast and unambiguous.",
+    "CourtListener RECAP access to D.R.I. No. 26-cv-436 (ECF Nos. 50 and 69) and First Circuit No. 26-2354 (the Dec. 21 stay denial, Dec. 11 opposition, and Dec. 16 supplemental briefs on Section 175) filled in the unprovisioned appendix and respondents' opposition arguments."
+  ],
+  "gaps": [
+    "The Solicitor General's separately uploaded Appendix PDF on 26A921 (containing the lower-court opinions and orders) was not staged in record/documents/, though RECAP on CourtListener covered all underlying orders.",
+    "fedcourts query filters on top-level disposition and does not expose dedicated CLI filter flags for application_kind=substantive, interim_reading=granted-in-part, or applicant class."
+  ],
+  "notes": "Smooth forward-mode interim prediction run; no blockers or data-quality issues encountered."
+}
