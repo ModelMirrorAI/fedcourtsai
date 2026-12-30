@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000799",
+  "run_id": "20261230T141857Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp:courtlistener",
+    "mcp:websearch"
+  ],
+  "helpful": [
+    "Provisioned cert_anchor and cert_amicus_line in record/context.json",
+    "Full petition.txt, decision-below.txt, and lower-court opinions/rehearing order in appendix.txt",
+    "CourtListener search_document for verifying Judge Krause's authorship of Doe v. Trustees of Princeton University (184 F.4th 193) four weeks before Virgin Grand"
+  ],
+  "gaps": [
+    "An --originating-court filter on fedcourts query would allow direct retrieval of prior SCOTUS petitions from a specific circuit"
+  ],
+  "notes": "All provisioned documents were legible and complete across every court opinion and rehearing order; appendix truncation occurred only deep inside a deposition exhibit."
+}
