@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000589",
+  "run_id": "20261230T030535Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "statpack", "courtlistener search", "websearch"],
+  "helpful": ["cert_anchor in context.json", "related Vide docket snapshot", "docket-number lookup for a petition the briefs cite"],
+  "gaps": ["No way to list pending or recently resolved petitions by the same petitioner (the Solicitor General) on the same question"],
+  "notes": "The --era flag takes a decade value; my first query used 'modern' and was rejected."
+}
