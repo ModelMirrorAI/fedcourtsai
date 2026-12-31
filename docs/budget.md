@@ -171,8 +171,8 @@ predictor's forecast behind an approximately matched contest question, made
 twice a day behind no hold and counted by no window, backstop or off-ledger
 record. It is bounded by its per-run call cap, its document and output caps,
 and by sending each request once, or twice where the first response was
-refused for its shape; a first run over the eighteen mapped
-questions is 48 calls, a few dollars at most at the configured model's rate
+refused for its shape; a first run over the twenty-two mapped
+questions is 60 calls, a few dollars at most at the configured model's rate
 with every response at its output cap, and a
 later run pays only for forecasts that changed and second asks still owed.
 
