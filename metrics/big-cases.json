@@ -1,12 +1,12 @@
 {
-  "cases": 506,
+  "cases": 507,
   "cases_at_court_next_conference": 74,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 471,
+      "cases": 472,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1515,
+  "current_reads": 1518,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -20042,12 +20042,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-30",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.87,
       "score_min": 0.5,
@@ -33241,7 +33236,12 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-02-23",
+          "kind": "argument"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.62,
       "score_min": 0.4,
@@ -52491,12 +52491,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-30",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.48,
       "score_min": 0.25,
@@ -62828,6 +62823,129 @@
       "score_range": 0.4,
       "short_caption": "Chaffins v. Sharp",
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Virgin Grand Estates #60 Villa Association",
+      "caption": "Virgin Grand Estates #60 Villa Association, aka Virgin Grand No. 60 Homeowners Association v. Certain Underwriters at Lloyd's of London, Subscribing Insurance Policies No. GL-5218-028 & No. GL-5740-028, et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000799",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Private insurance-coverage dispute over one lapsed liability policy; a fact-bound pleading question on a nonprecedential opinion.",
+          "big_case_score": 0.04,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261230T141857Z"
+        },
+        {
+          "big_case_rationale": "A rule on competing explanations could affect civil complaints nationwide, though a narrow ruling might reach little beyond this disputed insurance renewal.",
+          "big_case_score": 0.34,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261230T141857Z"
+        },
+        {
+          "big_case_rationale": "Routine private Virgin Islands commercial-liability insurance lapse dispute, though a Supreme Court merits opinion addressing how federal courts evaluate alternative explanations under Twombly, Iqbal, and Rule 15(a)(2) futility would carry modest trans-substantive civil-procedure significance.",
+          "big_case_score": 0.22,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261230T141857Z"
+        }
+      ],
+      "docket_id": 9026000799,
+      "docket_number": "26-799",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-799.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Private insurance-coverage dispute over one lapsed liability policy; a fact-bound pleading question on a nonprecedential opinion.",
+              "big_case_score": 0.04,
+              "cell_path": "data/cases/scotus/9026000799/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261230T141857Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000799/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261230T141857Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261230T141857Z"
+            },
+            {
+              "big_case_rationale": "A rule on competing explanations could affect civil complaints nationwide, though a narrow ruling might reach little beyond this disputed insurance renewal.",
+              "big_case_score": 0.34,
+              "cell_path": "data/cases/scotus/9026000799/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261230T141857Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000799/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261230T141857Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.003,
+              "run_id": "20261230T141857Z"
+            },
+            {
+              "big_case_rationale": "Routine private Virgin Islands commercial-liability insurance lapse dispute, though a Supreme Court merits opinion addressing how federal courts evaluate alternative explanations under Twombly, Iqbal, and Rule 15(a)(2) futility would carry modest trans-substantive civil-procedure significance.",
+              "big_case_score": 0.22,
+              "cell_path": "data/cases/scotus/9026000799/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261230T141857Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000799/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261230T141857Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261230T141857Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Virgin Grand Estates #60 Villa Association, aka Virgin Grand No. 60 Homeowners Association v. Certain Underwriters at Lloyd's of London, Subscribing Insurance Policies No. GL-5218-028 & No. GL-5740-028, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.2,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-29",
+      "n": 3,
+      "other_party": "Certain Underwriters at Lloyd's of London",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up the Virgin Grand Estates #60 Villa Association's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "The Virgin Grand Estates #60 Villa Association's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-28",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.34,
+      "score_min": 0.04,
+      "score_range": 0.3,
+      "short_caption": "Virgin Grand Estates #60 Villa Association v. Certain Underwriters at Lloyd's of London",
+      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -76542,5 +76660,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1481
+  "scored_reads": 1484
 }
