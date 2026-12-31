@@ -1,6 +1,6 @@
 {
   "cases": 506,
-  "cases_at_court_next_conference": 72,
+  "cases_at_court_next_conference": 74,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
@@ -4411,124 +4411,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Zeldin",
-      "caption": "Lee M. Zeldin, Administrator, Environmental Protection Agency, et al. v. Climate United Fund, et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000589",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "$16B in terminated EPA grants, a fractured en banc D.C. Circuit, and the recurring Tucker Act question over grant-termination suits nationwide.",
-          "big_case_score": 0.8,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261104T225806Z"
-        },
-        {
-          "big_case_rationale": "The petition concerns access to approximately $16 billion in climate grants and the forum for challenges to federal grant terminations across many programs, with substantial fiscal and separation-of-powers implications.",
-          "big_case_score": 0.88,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261104T225806Z"
-        },
-        {
-          "big_case_rationale": "High-profile separation-of-powers, Tucker Act jurisdiction, and statutory-repeal dispute over $16 billion in terminated EPA Greenhouse Gas Reduction Fund grants after an en banc D.C. Circuit split.",
-          "big_case_score": 0.9,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261104T225806Z"
-        }
-      ],
-      "docket_id": 9026000589,
-      "docket_number": "26-589",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-589.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "$16B in terminated EPA grants, a fractured en banc D.C. Circuit, and the recurring Tucker Act question over grant-termination suits nationwide.",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261104T225806Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261104T225806Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.85,
-              "run_id": "20261104T225806Z"
-            },
-            {
-              "big_case_rationale": "The petition concerns access to approximately $16 billion in climate grants and the forum for challenges to federal grant terminations across many programs, with substantial fiscal and separation-of-powers implications.",
-              "big_case_score": 0.88,
-              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261104T225806Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261104T225806Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.86,
-              "run_id": "20261104T225806Z"
-            },
-            {
-              "big_case_rationale": "High-profile separation-of-powers, Tucker Act jurisdiction, and statutory-repeal dispute over $16 billion in terminated EPA Greenhouse Gas Reduction Fund grants after an en banc D.C. Circuit split.",
-              "big_case_score": 0.9,
-              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261104T225806Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261104T225806Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.85,
-              "run_id": "20261104T225806Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Lee M. Zeldin, Administrator, Environmental Protection Agency, et al. v. Climate United Fund, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.86,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-11-04",
-      "n": 3,
-      "other_party": "Climate United Fund",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Zeldin's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Zeldin's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.9,
-      "score_min": 0.8,
-      "score_range": 0.1,
-      "short_caption": "Zeldin v. Climate United Fund",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Nidal Malik Hasan",
       "caption": "Nidal Malik Hasan v. Colonel Andrew Sergent, Commandant, United States Disciplinary Barracks",
       "caption_event_id": "evt-brief-response-disposition",
@@ -6176,6 +6058,182 @@
       "status": "resolved"
     },
     {
+      "asking_declined": null,
+      "asking_party": "Zeldin",
+      "caption": "Lee M. Zeldin, Administrator, Environmental Protection Agency, et al. v. Climate United Fund, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000589",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "$16 billion in disbursed climate grants, a fractured en banc D.C. Circuit, and a cross-cutting Tucker Act question governing where grant-termination suits against the federal government may be brought.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261230T030535Z"
+        },
+        {
+          "big_case_rationale": "The dispute concerns access to over $16 billion in climate grants and could determine where recipients nationwide can challenge federal grant cancellations and what relief they can obtain.",
+          "big_case_score": 0.91,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261230T030535Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, the case governs $16 billion in Greenhouse Gas Reduction Fund awards and sets the nationwide jurisdictional boundary between district-court APA/equitable review and Tucker Act jurisdiction over executive grant terminations.",
+          "big_case_score": 0.88,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261230T030535Z"
+        }
+      ],
+      "docket_id": 9026000589,
+      "docket_number": "26-589",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-589.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "$16B in terminated EPA grants, a fractured en banc D.C. Circuit, and the recurring Tucker Act question over grant-termination suits nationwide.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261104T225806Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261104T225806Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.85,
+              "run_id": "20261104T225806Z"
+            },
+            {
+              "big_case_rationale": "The petition concerns access to approximately $16 billion in climate grants and the forum for challenges to federal grant terminations across many programs, with substantial fiscal and separation-of-powers implications.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261104T225806Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261104T225806Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.86,
+              "run_id": "20261104T225806Z"
+            },
+            {
+              "big_case_rationale": "High-profile separation-of-powers, Tucker Act jurisdiction, and statutory-repeal dispute over $16 billion in terminated EPA Greenhouse Gas Reduction Fund grants after an en banc D.C. Circuit split.",
+              "big_case_score": 0.9,
+              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261104T225806Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261104T225806Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.85,
+              "run_id": "20261104T225806Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Lee M. Zeldin, Administrator, Environmental Protection Agency, et al. v. Climate United Fund, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "$16 billion in disbursed climate grants, a fractured en banc D.C. Circuit, and a cross-cutting Tucker Act question governing where grant-termination suits against the federal government may be brought.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-disposition/predictions/claude-baseline/20261230T030535Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-disposition/predictions/claude-baseline/20261230T030535Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.72,
+              "run_id": "20261230T030535Z"
+            },
+            {
+              "big_case_rationale": "The dispute concerns access to over $16 billion in climate grants and could determine where recipients nationwide can challenge federal grant cancellations and what relief they can obtain.",
+              "big_case_score": 0.91,
+              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-disposition/predictions/codex-baseline/20261230T030535Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-disposition/predictions/codex-baseline/20261230T030535Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.76,
+              "run_id": "20261230T030535Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, the case governs $16 billion in Greenhouse Gas Reduction Fund awards and sets the nationwide jurisdictional boundary between district-court APA/equitable review and Tucker Act jurisdiction over executive grant terminations.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000589/events/evt-petition-disposition/predictions/gemini-baseline/20261230T030535Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000589/events/evt-petition-disposition/predictions/gemini-baseline/20261230T030535Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.78,
+              "run_id": "20261230T030535Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Lee M. Zeldin, Administrator, Environmental Protection Agency, et al. v. Climate United Fund, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.8367,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-04",
+      "n": 3,
+      "other_party": "Climate United Fund",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Zeldin's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Zeldin's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.91,
+      "score_min": 0.72,
+      "score_range": 0.19,
+      "short_caption": "Zeldin v. Climate United Fund",
+      "status": "pending"
+    },
+    {
       "asking_declined": "short_form",
       "asking_party": null,
       "caption": "United States v. Office of the New York State Attorney General",
@@ -7239,7 +7297,12 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-03-01",
+          "kind": "argument"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.85,
       "score_min": 0.8,
@@ -12465,124 +12528,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Department of Housing and Urban Development",
-      "caption": "Department of Housing and Urban Development, et al. v. National Alliance to End Homelessness, et al.",
-      "caption_event_id": "evt-motion-disposition",
-      "case_id": "scotus/9526000921",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Controls how roughly $4 billion in FY2026 federal homelessness grants are awarded and whether HUD may shift away from Housing First; 23 States and major cities are respondents.",
-          "big_case_score": 0.62,
-          "event_id": "evt-motion-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261228T173507Z"
-        },
-        {
-          "big_case_rationale": "The order governs a roughly $4 billion national homelessness program and could shift funding from existing permanent housing to new transitional housing and services.",
-          "big_case_score": 0.86,
-          "event_id": "evt-motion-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261228T173507Z"
-        },
-        {
-          "big_case_rationale": "Solicitor General emergency stay application over a $4 billion national homelessness-grant program with 20+ plaintiff States and municipalities, implicating housing continuity for nearly 100,000 residents and post-CASA APA remedial limits.",
-          "big_case_score": 0.78,
-          "event_id": "evt-motion-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261228T173507Z"
-        }
-      ],
-      "docket_id": 9526000921,
-      "docket_number": "26A921",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a921.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-motion-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Controls how roughly $4 billion in FY2026 federal homelessness grants are awarded and whether HUD may shift away from Housing First; 23 States and major cities are respondents.",
-              "big_case_score": 0.62,
-              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/claude-baseline/20261228T173507Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/claude-baseline/20261228T173507Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted-in-part",
-              "predictor_id": "claude-baseline",
-              "probability": 0.58,
-              "run_id": "20261228T173507Z"
-            },
-            {
-              "big_case_rationale": "The order governs a roughly $4 billion national homelessness program and could shift funding from existing permanent housing to new transitional housing and services.",
-              "big_case_score": 0.86,
-              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/codex-baseline/20261228T173507Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/codex-baseline/20261228T173507Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted-in-part",
-              "predictor_id": "codex-baseline",
-              "probability": 0.74,
-              "run_id": "20261228T173507Z"
-            },
-            {
-              "big_case_rationale": "Solicitor General emergency stay application over a $4 billion national homelessness-grant program with 20+ plaintiff States and municipalities, implicating housing continuity for nearly 100,000 residents and post-CASA APA remedial limits.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/gemini-baseline/20261228T173507Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/gemini-baseline/20261228T173507Z",
-              "confidence": 0.65,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.65,
-              "run_id": "20261228T173507Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Department of Housing and Urban Development, et al. v. National Alliance to End Homelessness, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.7533,
-      "moment": "evt-motion-disposition",
-      "moment_opened_at": "2026-12-28",
-      "n": 3,
-      "other_party": "National Alliance to End Homelessness",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Department of Housing and Urban Development gets the relief requested for now, while the case continues in the lower courts.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "The Department of Housing and Urban Development does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.86,
-      "score_min": 0.62,
-      "score_range": 0.24,
-      "short_caption": "Department of Housing and Urban Development v. National Alliance to End Homelessness",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Oklahoma",
       "caption": "Oklahoma, et al. v. United States, et al.",
       "caption_event_id": "evt-order-relist-disposition",
@@ -13922,124 +13867,6 @@
       "score_min": 0.62,
       "score_range": 0.17,
       "short_caption": "Department of Labor v. Sun Valley Orchards",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Citibank",
-      "caption": "Citibank, N.A. v. Climate United Fund, et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000594",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Tag-along to the Solicitor General's petition over the $16 billion Greenhouse Gas Reduction Fund terminations and the Tucker Act's reach over grant suits; Citibank's own question is narrow and derivative.",
-          "big_case_score": 0.65,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261112T230820Z"
-        },
-        {
-          "big_case_rationale": "The underlying dispute concerns roughly $20 billion in climate grants and federal control over awarded funds; this bank-specific petition has narrower, derivative stakes for government financial agents.",
-          "big_case_score": 0.76,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261112T230820Z"
-        },
-        {
-          "big_case_rationale": "Controls $16B-$20B in Greenhouse Gas Reduction Fund accounts and tests whether federal financial agents can be enjoined when following government instructions.",
-          "big_case_score": 0.78,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261112T230820Z"
-        }
-      ],
-      "docket_id": 9026000594,
-      "docket_number": "26-594",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-594.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Tag-along to the Solicitor General's petition over the $16 billion Greenhouse Gas Reduction Fund terminations and the Tucker Act's reach over grant suits; Citibank's own question is narrow and derivative.",
-              "big_case_score": 0.65,
-              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261112T230820Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261112T230820Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.62,
-              "run_id": "20261112T230820Z"
-            },
-            {
-              "big_case_rationale": "The underlying dispute concerns roughly $20 billion in climate grants and federal control over awarded funds; this bank-specific petition has narrower, derivative stakes for government financial agents.",
-              "big_case_score": 0.76,
-              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261112T230820Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261112T230820Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "codex-baseline",
-              "probability": 0.64,
-              "run_id": "20261112T230820Z"
-            },
-            {
-              "big_case_rationale": "Controls $16B-$20B in Greenhouse Gas Reduction Fund accounts and tests whether federal financial agents can be enjoined when following government instructions.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261112T230820Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261112T230820Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.54,
-              "run_id": "20261112T230820Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Citibank, N.A. v. Climate United Fund, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.73,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-11-05",
-      "n": 3,
-      "other_party": "Climate United Fund",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Citibank's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Citibank's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.78,
-      "score_min": 0.65,
-      "score_range": 0.13,
-      "short_caption": "Citibank v. Climate United Fund",
       "status": "pending"
     },
     {
@@ -16152,6 +15979,355 @@
       "score_min": 0.55,
       "score_range": 0.25,
       "short_caption": "Ashton v. Taliban",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Citibank",
+      "caption": "Citibank, N.A. v. Climate United Fund, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000594",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Rides with the government's petition over roughly $20 billion in Greenhouse Gas Reduction Fund grants and the recurring Tucker Act channeling question; Citibank's own question is derivative and narrow.",
+          "big_case_score": 0.55,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261230T030535Z"
+        },
+        {
+          "big_case_rationale": "Access to billions in clean energy grants turns in part on this bank order. A broad decision could also affect how courts enforce federal funding decisions against private financial agents.",
+          "big_case_score": 0.82,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261230T030535Z"
+        },
+        {
+          "big_case_rationale": "Controls a mandatory injunction ordering a Treasury financial agent to disburse $16B-$20B in frozen Inflation Reduction Act grants and would set nationwide rules for injunctions against private banks following federal payment-pause directives, though narrower doctrinally than companion No. 26-589.",
+          "big_case_score": 0.76,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261230T030535Z"
+        }
+      ],
+      "docket_id": 9026000594,
+      "docket_number": "26-594",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-594.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Tag-along to the Solicitor General's petition over the $16 billion Greenhouse Gas Reduction Fund terminations and the Tucker Act's reach over grant suits; Citibank's own question is narrow and derivative.",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261112T230820Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261112T230820Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.62,
+              "run_id": "20261112T230820Z"
+            },
+            {
+              "big_case_rationale": "The underlying dispute concerns roughly $20 billion in climate grants and federal control over awarded funds; this bank-specific petition has narrower, derivative stakes for government financial agents.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261112T230820Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261112T230820Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.64,
+              "run_id": "20261112T230820Z"
+            },
+            {
+              "big_case_rationale": "Controls $16B-$20B in Greenhouse Gas Reduction Fund accounts and tests whether federal financial agents can be enjoined when following government instructions.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261112T230820Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261112T230820Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.54,
+              "run_id": "20261112T230820Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Citibank, N.A. v. Climate United Fund, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Rides with the government's petition over roughly $20 billion in Greenhouse Gas Reduction Fund grants and the recurring Tucker Act channeling question; Citibank's own question is derivative and narrow.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-disposition/predictions/claude-baseline/20261230T030535Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-disposition/predictions/claude-baseline/20261230T030535Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.58,
+              "run_id": "20261230T030535Z"
+            },
+            {
+              "big_case_rationale": "Access to billions in clean energy grants turns in part on this bank order. A broad decision could also affect how courts enforce federal funding decisions against private financial agents.",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-disposition/predictions/codex-baseline/20261230T030535Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-disposition/predictions/codex-baseline/20261230T030535Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.56,
+              "run_id": "20261230T030535Z"
+            },
+            {
+              "big_case_rationale": "Controls a mandatory injunction ordering a Treasury financial agent to disburse $16B-$20B in frozen Inflation Reduction Act grants and would set nationwide rules for injunctions against private banks following federal payment-pause directives, though narrower doctrinally than companion No. 26-589.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/9026000594/events/evt-petition-disposition/predictions/gemini-baseline/20261230T030535Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000594/events/evt-petition-disposition/predictions/gemini-baseline/20261230T030535Z",
+              "confidence": 0.62,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.45,
+              "run_id": "20261230T030535Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Citibank, N.A. v. Climate United Fund, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.71,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-05",
+      "n": 3,
+      "other_party": "Climate United Fund",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Citibank's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Citibank's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.82,
+      "score_min": 0.55,
+      "score_range": 0.27,
+      "short_caption": "Citibank v. Climate United Fund",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Department of Housing and Urban Development",
+      "caption": "Department of Housing and Urban Development, et al. v. National Alliance to End Homelessness, et al.",
+      "caption_event_id": "evt-order-response-requested-disposition",
+      "case_id": "scotus/9526000921",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A $4 billion annual federal homelessness grant program, 23 State and governor respondents, and a recurring question about how far courts may direct an agency's grant criteria; high practical stakes, moderate doctrinal reach.",
+          "big_case_score": 0.55,
+          "event_id": "evt-order-response-requested-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261229T051124Z"
+        },
+        {
+          "big_case_rationale": "Control of roughly $4 billion in national homelessness grants affects housing continuity, local funding priorities and the shift toward transitional housing and services.",
+          "big_case_score": 0.86,
+          "event_id": "evt-order-response-requested-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261229T051124Z"
+        },
+        {
+          "big_case_rationale": "Nationwide dispute over $3.9 billion in FY2026 Continuum of Care homelessness grants and judicial authority to compel rapid federal grant obligations, bounded doctrinally by its single-year NOFO posture.",
+          "big_case_score": 0.72,
+          "event_id": "evt-order-response-requested-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261229T051124Z"
+        }
+      ],
+      "docket_id": 9526000921,
+      "docket_number": "26A921",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a921.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Controls how roughly $4 billion in FY2026 federal homelessness grants are awarded and whether HUD may shift away from Housing First; 23 States and major cities are respondents.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/claude-baseline/20261228T173507Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/claude-baseline/20261228T173507Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted-in-part",
+              "predictor_id": "claude-baseline",
+              "probability": 0.58,
+              "run_id": "20261228T173507Z"
+            },
+            {
+              "big_case_rationale": "The order governs a roughly $4 billion national homelessness program and could shift funding from existing permanent housing to new transitional housing and services.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/codex-baseline/20261228T173507Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/codex-baseline/20261228T173507Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted-in-part",
+              "predictor_id": "codex-baseline",
+              "probability": 0.74,
+              "run_id": "20261228T173507Z"
+            },
+            {
+              "big_case_rationale": "Solicitor General emergency stay application over a $4 billion national homelessness-grant program with 20+ plaintiff States and municipalities, implicating housing continuity for nearly 100,000 residents and post-CASA APA remedial limits.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/gemini-baseline/20261228T173507Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-motion-disposition/predictions/gemini-baseline/20261228T173507Z",
+              "confidence": 0.65,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.65,
+              "run_id": "20261228T173507Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Housing and Urban Development, et al. v. National Alliance to End Homelessness, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-response-requested-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A $4 billion annual federal homelessness grant program, 23 State and governor respondents, and a recurring question about how far courts may direct an agency's grant criteria; high practical stakes, moderate doctrinal reach.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-order-response-requested-disposition/predictions/claude-baseline/20261229T051124Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-order-response-requested-disposition/predictions/claude-baseline/20261229T051124Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.64,
+              "run_id": "20261229T051124Z"
+            },
+            {
+              "big_case_rationale": "Control of roughly $4 billion in national homelessness grants affects housing continuity, local funding priorities and the shift toward transitional housing and services.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-order-response-requested-disposition/predictions/codex-baseline/20261229T051124Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-order-response-requested-disposition/predictions/codex-baseline/20261229T051124Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted-in-part",
+              "predictor_id": "codex-baseline",
+              "probability": 0.71,
+              "run_id": "20261229T051124Z"
+            },
+            {
+              "big_case_rationale": "Nationwide dispute over $3.9 billion in FY2026 Continuum of Care homelessness grants and judicial authority to compel rapid federal grant obligations, bounded doctrinally by its single-year NOFO posture.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9526000921/events/evt-order-response-requested-disposition/predictions/gemini-baseline/20261229T051124Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000921/events/evt-order-response-requested-disposition/predictions/gemini-baseline/20261229T051124Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.58,
+              "run_id": "20261229T051124Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Housing and Urban Development, et al. v. National Alliance to End Homelessness, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.71,
+      "moment": "evt-order-response-requested-disposition",
+      "moment_opened_at": "2026-12-28",
+      "n": 3,
+      "other_party": "National Alliance to End Homelessness",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Department of Housing and Urban Development gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "The Department of Housing and Urban Development does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-04",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.86,
+      "score_min": 0.55,
+      "score_range": 0.31,
+      "short_caption": "Department of Housing and Urban Development v. National Alliance to End Homelessness",
       "status": "pending"
     },
     {
@@ -23627,7 +23803,12 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-03-03",
+          "kind": "argument"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.65,
       "score_min": 0.6,

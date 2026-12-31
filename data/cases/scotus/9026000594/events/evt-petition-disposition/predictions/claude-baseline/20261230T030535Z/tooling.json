@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000594",
+  "run_id": "20261230T030535Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search"],
+  "helpful": ["record/related/ companion docket snapshot", "provisioned cert reply and decision below"],
+  "gaps": ["The Vide companion's petition, BIO and reply text were not staged; for a derivative petition they are the main evidence", "The band (baseline) ignores that the Vide companion is a federal-petitioner petition from the same judgment"],
+  "notes": "Forecast is almost wholly conditional on the companion 26-589."
+}

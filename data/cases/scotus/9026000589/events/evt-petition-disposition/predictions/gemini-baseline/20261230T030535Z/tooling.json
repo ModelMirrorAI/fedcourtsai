@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000589",
+  "run_id": "20261230T030535Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts open-events",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned full text of petition, both BIOs, cert reply, and en banc judgment in record/documents/",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "fedcourts query --docket-number and --disposition for checking 26-594, 26-210 (Trump v. Thakur), and all OT2026 cert grants",
+    "CourtListener search_document and read_document for verifying the circuit split and reading NIH v. APHA / Dept. of Ed. v. California opinions"
+  ],
+  "gaps": [
+    "A --originating-court filter on fedcourts query would allow pulling SCOTUS cert priors from a specific circuit (e.g. cadc) directly",
+    "Provisioning the petition text from Vide companion dockets (such as Citibank's petition in 26-594) alongside record/related/26-594.json would help evaluate consolidation vs. single-petition grant"
+  ],
+  "notes": "Batching 4 opinion IDs in a single CourtListener search_document call triggered upstream HTTP 429 on 2 of the 4 documents, which succeeded cleanly when retried as a 2-document call."
+}
