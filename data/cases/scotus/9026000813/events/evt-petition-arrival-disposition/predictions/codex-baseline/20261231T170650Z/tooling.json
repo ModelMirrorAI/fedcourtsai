@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000813",
+  "run_id": "20261231T170650Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json", "CourtListener search", "CourtListener read_document", "websearch (attempted)"],
+  "helpful": ["Frozen arrival rate", "Trial hearing in petition appendix", "Circuit opinion texts for testing the split"],
+  "gaps": ["Search across pending petitions by statutory provision would help identify potential lead cases."],
+  "notes": "CourtListener located both Hemani records but neither returned text. Web search required interactive approval."
+}

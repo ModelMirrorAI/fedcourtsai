@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000813",
+  "run_id": "20261231T170650Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search", "courtlistener search"],
+  "helpful": ["Provisioned decision-below and petition text", "Web search for the recent history of same-question petitions", "Docket-number corpus lookup for a same-question petition"],
+  "gaps": ["No same-question.json was provisioned for this arrival cell; a list of pending/decided 922(g)(1) petitions would have replaced several searches"],
+  "notes": "fedcourts query --docket-number requires --court; first attempt failed with a usage error."
+}
