@@ -54,6 +54,57 @@
     },
     {
       "asks": 1,
+      "event_id": "evt-brief-judgment",
+      "input_digest": "sha256:4fd9e3f685652b2fdb42069bb566742aa71b5bfa356cc22796707a0cf69fdc7c",
+      "model": "claude-opus-5-5",
+      "predictor_id": "claude-baseline",
+      "question_id": "apple-epic",
+      "rationale": "Of the disturbed paths, the forecast weighs vacatur and remand at about half and plain reversal at about a third; neither affirms a finding, so both are No. The mixed entry, about a fifth, upholds the plain button finding and is Yes. I add a small margin of my own for vacaturs that keep some finding. When undisturbed, an affirmance, about 0.12, is Yes and a dismissal as improvidently granted, about 0.02, is No.",
+      "run_id": "20261121T030841Z",
+      "usage": {
+        "estimated_cost_usd": 0.031456,
+        "input_tokens": 5429,
+        "output_tokens": 487
+      },
+      "yes_given_disturbed": 0.24,
+      "yes_given_undisturbed": 0.85
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-brief-judgment",
+      "input_digest": "sha256:5493493af8ecb6db6431be7eb0c8daad5dbd16675a5380d674976013e85f9f31",
+      "model": "claude-opus-5-5",
+      "predictor_id": "codex-baseline",
+      "question_id": "apple-epic",
+      "rationale": "On this forecast the disturbed side is mostly a single vacatur and remand under a clarified Taggart standard that affirms no finding, a No. The forecast's closest alternative is a mixed judgment along the government's lines, upholding the plain-button contempt finding, a Yes. It also counts outright reversal, a No. I put the mixed path at about 0.2 of the disturbed mass. Undisturbed is mainly affirmance, a Yes, with a small DIG share, which I estimate and which is a No.",
+      "run_id": "20261121T030841Z",
+      "usage": {
+        "estimated_cost_usd": 0.024912,
+        "input_tokens": 5188,
+        "output_tokens": 208
+      },
+      "yes_given_disturbed": 0.2,
+      "yes_given_undisturbed": 0.9
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-brief-judgment",
+      "input_digest": "sha256:38a21ecddafe007a5d031094c7c4459413ed603349aa7e3a5087d173126cd1d2",
+      "model": "claude-opus-5-5",
+      "predictor_id": "gemini-baseline",
+      "question_id": "apple-epic",
+      "rationale": "Disturbed mass splits as vacated 0.52, reversed 0.26, affirmed-in-part 0.10. The affirm-in-part path upholding plain buttons is a Yes. Plain vacatur and remand affirms no finding and is a No. Some reversed-in-part, vacated-in-part outcomes might uphold a finding, which is my weight, not the forecast's, so about 0.15. Undisturbed is affirmance 0.09 against DIG 0.03. Affirmance is Yes and DIG is No, giving about 0.75.",
+      "run_id": "20261121T030841Z",
+      "usage": {
+        "estimated_cost_usd": 0.039224,
+        "input_tokens": 8686,
+        "output_tokens": 224
+      },
+      "yes_given_disturbed": 0.15,
+      "yes_given_undisturbed": 0.75
+    },
+    {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:bb6f2d3844d8607e28d4279066f9fc9ba53930540c858b1745ef0e1667e9d0f3",
       "model": "claude-opus-5-5",
@@ -153,6 +204,57 @@
       },
       "yes_given_disturbed": 0.65,
       "yes_given_undisturbed": 0.0
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:7d42d03bb5fac2e3a47a1c61b442e8355989aa8b8f14ac593561f1ce6252d066",
+      "model": "claude-opus-5-5",
+      "predictor_id": "claude-baseline",
+      "question_id": "davenport-anjrpc",
+      "rationale": "Disturbed paths per the forecast: about 0.22 reversal, 0.12 vacatur for a corrected test, 0.02 mixed. None yields a holding that the ban is unconstitutional, though a mixed judgment might in part, so Yes given disturbed is near zero. Undisturbed is mostly affirmance on the merits; a DIG is a No but the forecast calls it unlikely, and an equal division is not live. The small DIG weight is mine, so Yes given undisturbed is high but not certain.",
+      "run_id": "20261216T170626Z",
+      "usage": {
+        "estimated_cost_usd": 0.026216,
+        "input_tokens": 5499,
+        "output_tokens": 211
+      },
+      "yes_given_disturbed": 0.02,
+      "yes_given_undisturbed": 0.95
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:5752566c2bb294d63cf82a5794035347106a1db830bef000574148d34fdfd254",
+      "model": "claude-opus-5-5",
+      "predictor_id": "codex-baseline",
+      "question_id": "davenport-anjrpc",
+      "rationale": "Yes needs an affirmance on the magazine ban. The forecast gives 57 percent affirmance, 23 reversal, 16 vacatur, 2 mixed, 2 dismissal or tie. Undisturbed is about 59 percent, of which 57 points are affirmance, so Yes given undisturbed is about 0.96. Disturbed paths are reversal, vacatur for a corrected test, and mixed judgments. None holds the ban unconstitutional, though a mixed judgment might in part, so Yes given disturbed is near zero. That small weight is mine, not the forecast's.",
+      "run_id": "20261216T170626Z",
+      "usage": {
+        "estimated_cost_usd": 0.028264,
+        "input_tokens": 5876,
+        "output_tokens": 238
+      },
+      "yes_given_disturbed": 0.03,
+      "yes_given_undisturbed": 0.96
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:7ebbb5532ad4d9dd178766bc14d10096f3a21fd33873229b87db98389b025802",
+      "model": "claude-opus-5-5",
+      "predictor_id": "gemini-baseline",
+      "question_id": "davenport-anjrpc",
+      "rationale": "Yes requires a holding that the ban violates the Second Amendment, which in practice means an affirmance. Given disturbed, the forecast splits reversal 0.43, vacatur 0.135 and partial 0.015. Reversal upholds the ban and vacatur is a No. A partial affirmance could hold the ban unconstitutional as applied, which I weight at about 0.01. Given undisturbed, affirmed 0.40 against DIG 0.015 and equally divided 0.005; DIG and an unexplained even split resolve No.",
+      "run_id": "20261216T170626Z",
+      "usage": {
+        "estimated_cost_usd": 0.045316,
+        "input_tokens": 10234,
+        "output_tokens": 219
+      },
+      "yes_given_disturbed": 0.01,
+      "yes_given_undisturbed": 0.95
     },
     {
       "asks": 1,
@@ -306,6 +408,57 @@
       },
       "yes_given_disturbed": 0.04,
       "yes_given_undisturbed": 0.85
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:2fa11831a83479e06fcdc7b7cc0578fece1a9e04ca774c8ce13ea1c06ca36e36",
+      "model": "claude-opus-5-5",
+      "predictor_id": "claude-baseline",
+      "question_id": "ftc-hisa-nhbpa",
+      "rationale": "Undisturbed side: affirmance holds enforcement provisions unconstitutional, Yes; DIG is No. Forecast puts affirmance about 0.10 and DIG or equal division about 0.03, so roughly 0.77. Disturbed side: forecast expects reversal upholding the provisions facially, or vacatur on rulemaking or jurisdiction grounds, all No. A partial affirmance still holding some provision invalid would be Yes; the forecast does not weigh that path, and my own weight on it is small, about 0.06.",
+      "run_id": "20261211T230444Z",
+      "usage": {
+        "estimated_cost_usd": 0.025636,
+        "input_tokens": 5309,
+        "output_tokens": 220
+      },
+      "yes_given_disturbed": 0.06,
+      "yes_given_undisturbed": 0.77
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:45948d43220c2e26dceab5812c338eb58d29aa598b7d8520b22e49dda3bb6951",
+      "model": "claude-opus-5-5",
+      "predictor_id": "codex-baseline",
+      "question_id": "ftc-hisa-nhbpa",
+      "rationale": "On the disturbed side the forecast expects outright reversal on the facial enforcement challenge, which upholds the Act and is a No. A Yes there would need a partial ruling that some provision is invalid, but the forecast says the Court reserves as-applied challenges and notes no other holding of invalidity. My own weight on that path is small, about 0.04. Undisturbed is mostly affirmance, a Yes, with a small DIG share from the jurisdiction issue, which is a No.",
+      "run_id": "20261211T230444Z",
+      "usage": {
+        "estimated_cost_usd": 0.024512,
+        "input_tokens": 5138,
+        "output_tokens": 198
+      },
+      "yes_given_disturbed": 0.04,
+      "yes_given_undisturbed": 0.85
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:8e4fff238fad951842639e7a8194400be6b0e25fc392f96354eda791d4dff583",
+      "model": "claude-opus-5-5",
+      "predictor_id": "gemini-baseline",
+      "question_id": "ftc-hisa-nhbpa",
+      "rationale": "Affirmance holds the enforcement provisions invalid, so undisturbed Yes is near certain apart from a DIG, which the forecast puts at 0.01 of 0.15. On the disturbed side, the forecast's reversal (0.71) and vacatur (0.10) paths uphold the Act or reach no invalidity, so they are No. Its affirmed-in-part path (0.04) invalidates the 3054(j) suit provision and is Yes. That gives about 0.05 given disturbed.",
+      "run_id": "20261211T230444Z",
+      "usage": {
+        "estimated_cost_usd": 0.052216,
+        "input_tokens": 12019,
+        "output_tokens": 207
+      },
+      "yes_given_disturbed": 0.05,
+      "yes_given_undisturbed": 0.93
     },
     {
       "asks": 1,
@@ -765,6 +918,57 @@
       },
       "yes_given_disturbed": 0.85,
       "yes_given_undisturbed": 0.0
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:6ad440f5c78bec12917b984ab5535c496e44e95e195cc3bb1762007df21832d9",
+      "model": "claude-opus-5-5",
+      "predictor_id": "claude-baseline",
+      "question_id": "us-nyag-jackson",
+      "rationale": "Yes needs an outright ruling that a post-vacancy first assistant was eligible. The forecast puts a government win on question 1 near 0.40 against 0.60 disturbed. Its likeliest path, though, is a delegation-only reversal, which the resolution makes immaterial, with question 1 rejected or left undecided. Procedural vacatur is also a No. My own weight for the Court reaching question 1 on a reversal lowers the share. Affirmance or a DIG makes Yes very unlikely.",
+      "run_id": "20261211T230444Z",
+      "usage": {
+        "estimated_cost_usd": 0.032296,
+        "input_tokens": 5004,
+        "output_tokens": 614
+      },
+      "yes_given_disturbed": 0.45,
+      "yes_given_undisturbed": 0.02
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:606b5a3a4d33bc204f55ae844a425d3c648bdea388050e74a8ee986bb6daf89c",
+      "model": "claude-opus-5-5",
+      "predictor_id": "codex-baseline",
+      "question_id": "us-nyag-jackson",
+      "rationale": "The forecast's main path to disturbance is vacatur on a holding that a later-designated first assistant is eligible under section 3345(a)(1), which resolves Yes. My own weight goes to two other paths: disturbance on the delegation ground alone, which the resolution text makes immaterial, and a threshold mootness disposal. I put these at roughly 15 percent. If the judgment is undisturbed, Yes requires an eligibility ruling for the Nevada first assistant in Jackson while this case is affirmed or dismissed, which is unlikely.",
+      "run_id": "20261211T230444Z",
+      "usage": {
+        "estimated_cost_usd": 0.02616,
+        "input_tokens": 5430,
+        "output_tokens": 222
+      },
+      "yes_given_disturbed": 0.85,
+      "yes_given_undisturbed": 0.1
+    },
+    {
+      "asks": 1,
+      "event_id": "evt-order-judgment",
+      "input_digest": "sha256:b9af536c529022af9aa6071dfdcadca16cdde0dd85d0adc88d154a54a0241226",
+      "model": "claude-opus-5-5",
+      "predictor_id": "gemini-baseline",
+      "question_id": "us-nyag-jackson",
+      "rationale": "Disturbed paths per the forecast: outright reversal 0.28 of 0.46, likely a Question 1 win for the US, so Yes. Mixed affirm-in-part 0.07 rests on a Question 1 win, so Yes. Vacatur 0.11 may validate Question 1, though some weight goes to a Section 515 or delegation-only remand, which is immaterial, so No. Undisturbed is affirmance on both questions or a DIG, both No, except a small 0.02 branch where the US wins Question 1 in Jackson, which is Yes.",
+      "run_id": "20261211T230444Z",
+      "usage": {
+        "estimated_cost_usd": 0.058472,
+        "input_tokens": 13478,
+        "output_tokens": 228
+      },
+      "yes_given_disturbed": 0.82,
+      "yes_given_undisturbed": 0.04
     },
     {
       "asks": 1,
