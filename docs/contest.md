@@ -294,12 +294,12 @@ however old.
 A request is sent once per predictor per `approximate` question, and again
 only when one of its inputs changes, the call failed outright, or the response
 was refused for its shape and is owed its one second ask. A request is
-the prompt and one forecast: over the eighteen mapped questions the request
+the prompt and one forecast: over the first eighteen mapped questions the request
 text runs from about four to about thirty-three thousand characters, ten
 thousand at the median, beside a prompt of about five thousand. A response is
 a few hundred tokens of answer after the model's thinking, which is billed as
-output and counts toward the cap. A first run over sixteen `approximate`
-questions and three predictors is 48 calls before any second ask. One run is bounded by `reconciler.max_calls`
+output and counts toward the cap. A first run over twenty `approximate`
+questions and three predictors is 60 calls before any second ask. One run is bounded by `reconciler.max_calls`
 calls, each of at most two documents of `reconciler.max_document_chars` and
 `reconciler.max_output_tokens` of output, and by the command's time budget.
 `contest-reconcile --dry-run` lists what is owed without a credential.
