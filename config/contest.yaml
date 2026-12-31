@@ -242,6 +242,7 @@ contests:
         match: approximate
         reviewed: true
         note: "The court below upheld the district court's contempt findings, and the Court took the question whether contempt may rest on the spirit of an injunction. An affirmance leaves the judgment undisturbed and is a Yes. A dismissal as improvidently granted leaves it undisturbed and is a No. The question asks about any of the contempt findings, and under the resolution text a ruling on remedies is immaterial, so a judgment disturbed in part that still upholds a contempt finding is a Yes, while a vacatur that states the standard and remands for the lower courts to apply it affirms no finding and is a No."
+        entries: [{entered_on: 2026-12-31, percent_yes: 29}]
       - id: us-nyag-jackson
         title: "US v. Office of the New York State Attorney General and/or US v. Jackson"
         question: "In US v. Office of the New York State Attorney General and/or US v. Jackson, will the Supreme Court rule that a person who becomes \"first assistant\" after a US Attorney vacates an office may become the Acting US Attorney under the Federal Vacancies Reform Act of 1998 (the Act)?"
@@ -252,6 +253,7 @@ contests:
         match: approximate
         reviewed: true
         note: "One question over two ledger cases; the number is read from the New York case, and United States v. Jackson is scotus/9026000304. Both courts below held that a person named first assistant after the vacancy arose could not serve as Acting US Attorney under the Act. Under the resolution text a ruling that either person was eligible to serve as Acting US Attorney is a Yes, so Yes can also come from the other case, and any ruling on the Attorney General's delegation of authority is immaterial: a judgment disturbed on the delegation ground alone, or vacated without deciding eligibility under the Act, is a No."
+        entries: [{entered_on: 2026-12-31, percent_yes: 44}]
       - id: ftc-hisa-nhbpa
         title: "FTC v. NHBPA and/or HISA v. NHBPA"
         question: "In FTC v. NHBPA and/or HISA v. NHBPA, will the Supreme Court rule that enforcement provisions of the Horseracing Integrity and Safety Act (the Act) that delegate enforcement roles to a private entity, HISA, are unconstitutional and/or illegal?"
@@ -262,6 +264,7 @@ contests:
         match: approximate
         reviewed: true
         note: "One question over two ledger cases, both from the same Fifth Circuit judgment; the number is read from the Federal Trade Commission's case, and the Authority's is scotus/9026000199. The court below held the Act's enforcement provisions unconstitutional, so an affirmance is a Yes. A dismissal as improvidently granted leaves the judgment undisturbed and is a No. Under the resolution text a ruling that any aspect of the Act is unconstitutional or illegal is a Yes, so a judgment reversed or vacated in part that still holds some provision of the Act invalid is a Yes on the disturbed side."
+        entries: [{entered_on: 2026-12-31, percent_yes: 19}]
       - id: davenport-anjrpc
         title: "Davenport v. Association of New Jersey Rifle and Pistol Clubs, Inc. (ANJRPC)"
         question: "In Davenport v. Association of New Jersey Rifle and Pistol Clubs, Inc. (ANJRPC), will the Supreme Court rule that New Jersey's general prohibition of firearm magazines that can hold more than 10 rounds of ammunition violates the Second and 14th Amendments?"
@@ -271,3 +274,4 @@ contests:
         match: approximate
         reviewed: true
         note: "The court below, en banc, held New Jersey's magazine ban unconstitutional, and the Court took the magazine question only. An affirmance is a Yes. A dismissal as improvidently granted leaves the judgment undisturbed and is a No. A reversal is a No, and so is a vacatur for the court below to apply a corrected test, which disturbs the judgment without a holding either way."
+        entries: [{entered_on: 2026-12-31, percent_yes: 53}]
