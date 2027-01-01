@@ -599,8 +599,8 @@ def render_tool_reach_markdown(reach: ToolReach) -> str:
     lines += [
         "",
         "Calls the engine marked failed, of the calls in each family whose outcome "
-        "the log carries. `unread` counts the calls with no outcome in the log, "
-        "which this check cannot judge either way.",
+        + "the log carries. `unread` counts the calls with no outcome in the log, "
+        + "which this check cannot judge either way.",
         "",
         "| actor | " + " | ".join(FAMILIES) + " |",
         "| --- | " + " | ".join("---" for _ in FAMILIES) + " |",
