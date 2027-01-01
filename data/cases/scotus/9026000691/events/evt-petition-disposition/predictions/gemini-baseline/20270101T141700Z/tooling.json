@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000691",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "record/context.json frozen cert_anchor, cert_amicus_line, and paper_only_filings flags",
+    "record/documents/decision-below.txt provisioned from CourtListener despite Rule 34.6 paper-only SCOTUS filings",
+    "metrics/statpack.md paid scored-segment cuts",
+    "fedcourts query --disposition granted to rule out a pending OT2026 merits hold anchor",
+    "CourtListener MCP opinion search and read_document for Urias-Orellana v. Bondi (2026) and Baltazar Us v. Blanche (6th Cir. 2026)"
+  ],
+  "gaps": [
+    "fedcourts query --case-name only filters rows carrying a merits judgment, so checking whether a specific recent circuit decision has a pending or denied cert petition requires scanning by disposition or external search",
+    "An attorney or party-substring filter on fedcourts query for cert-stage rows would speed up checking counsel and respondent cohorts"
+  ],
+  "notes": "Provisioning decision-below.txt from CourtListener on a paper_only_filings Rule 34.6 immigration docket was especially valuable because supremecourt.gov posts no petition PDF."
+}

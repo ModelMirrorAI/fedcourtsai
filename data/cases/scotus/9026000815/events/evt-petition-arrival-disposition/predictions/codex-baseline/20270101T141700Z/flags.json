@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000815",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "other",
+      "severity": "info",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "The websearch MCP cancelled a petition lookup because interactive approval was unavailable in exec mode. The snapshot has no petition link. The forecast uses the staged Fifth Circuit opinion and labels the possible question for review as inferred."
+    }
+  ]
+}

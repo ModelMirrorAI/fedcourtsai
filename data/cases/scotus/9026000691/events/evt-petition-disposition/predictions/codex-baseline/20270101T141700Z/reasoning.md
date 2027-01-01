@@ -1,0 +1,23 @@
+# Martinez-Quihuis v. Blanche, No. 26-691
+
+**I estimate a 0.6% chance of any grant.** A real disagreement among circuits gives the Court a possible reason to hear this case. The short decision below gives little indication that resolving it would change the result.
+
+## Record and limits
+
+The January 1 snapshot shows a paid petition filed November 24, a December 28 waiver by the Attorney General and one distribution on December 30 for January 15. There are no relists, amicus briefs, linked dockets or invitations to the Solicitor General. The Rule 34.6 entry and `context.json` explain why the party papers are unavailable. The petition and its questions are on paper, and the government waived its response. There is no opposition to weigh. The null list in `same-question.json` means no question could be matched. A web search for related petitions could not run because interactive approval was unavailable. The comparison with other grants is therefore limited to the corpus and CourtListener checks in the retrieval log.
+
+The caption, number 24-5510 and June 2 date in `decision-below.txt` match the snapshot. The unpublished Ninth Circuit memorandum at pages 1–2 applies substantial-evidence review to the agency's hardship determination, finds no record support for the alleged error, and rejects the claims of restricted testimony and prejudgment on de novo review for failure to show error. The panel gives almost no detail about the relatives' circumstances or the testimony. The snapshot records rehearing denied September 1. The lack of entries in `lower-court-docket.txt` leaves en banc activity unknown.
+
+## How much the conflict matters
+
+*Wilkinson v. Garland*, 601 U.S. 209, 225 (2024), permits deferential review of whether established facts meet the hardship threshold. The Ninth Circuit exercised that jurisdiction. The open issue is how much deference to give. *Gonzalez-Juarez v. Bondi*, 137 F.4th 996, 1003 (9th Cir. 2025), which the panel followed, and *Martinez-Lara*, 149 F.4th 1202 (11th Cir. 2025), use substantial evidence. *Toalombo Yanez*, 140 F.4th 35, 42–45 (2d Cir. 2025), expressly rejected that approach and chose clear error, allowing somewhat closer scrutiny.
+
+The distinction survived a recent test. *Urias-Orellana v. Bondi*, 607 U.S. 537, 545 (2026), required substantial evidence review of persecution in asylum cases. Although *Al Saidi* read that ruling broadly in a torture case, *Diaz v. Blanche*, No. 25-2880-ag, slip op. 3–5 (2d Cir. Nov. 5, 2026), retained clear error for cancellation and still denied relief. Both standards defer to the agency. Nothing in the memorandum identifies a close factual application where the difference would matter. The hearing objections likewise appear to turn on this particular proceeding.
+
+## Calibration
+
+The modern cert table in `metrics/statpack.md` gives 1,297 grants including vacaturs in 45,628 resolutions (2.84%). The Ninth Circuit figure is about 3.3% (n=5,716). Both mix fee classes. Across OT2017–25, the paid rate in `metrics/statpack.json` is 913/13,557 (6.73%). I start at the more specific frozen sal-v10 baseline reached rate of 657/12,675 (5.18%) for those Terms. The no-amicus reference in `context.json` is 2.69% (n=10,350). The broader paid zero-brief group is at 3.7% (n=11,311). Both classify past petitions at disposition, so future filings could move this petition out of that group.
+
+I give the 2.69% reference substantial weight, then discount sharply for the waiver and the lack of any developed explanation of why the choice of standard matters here. The main uncertainty is whether the paper petition actually presses the conflict and identifies facts that would come out differently. That possibility keeps the forecast above what I would assign a request solely to reweigh hardship evidence.
+
+The paid relist table shows 10,431 resolved petitions with no relist and 3,541 with at least one. These are final counts and include rescheduling. The waiver and short fact-specific decision make a second distribution less likely here, though a request for a response could prompt one. Only 167 of 13,972 resolved paid petitions drew an invitation to the Solicitor General. The government already represents the respondent, making a direct response the natural route. The two recent pending immigration grants checked below concern material support and asylum status. Neither supplies an obvious reason for remand, and *Urias-Orellana* predates the panel decision. That favors full review conditional on a grant. I put little weight on a separate writing given the thin account of the hearing and the absence of a categorical refusal to review hardship.

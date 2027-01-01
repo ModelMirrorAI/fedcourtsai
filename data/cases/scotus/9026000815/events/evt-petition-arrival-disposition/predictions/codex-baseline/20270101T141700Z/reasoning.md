@@ -1,0 +1,19 @@
+# Smith v. Terry, No. 26-815
+
+I estimate a **0.1% chance of any grant**. The most important evidence is what the Fifth Circuit actually decided. The caption, October 29, 2026 date and No. 26-50245 in `decision-below.txt` match the January 1 snapshot and `lower-court-docket.txt`. On the summary calendar, the panel reviewed the briefs and relevant record, found this bankruptcy appeal both procedurally improper and frivolous, and affirmed in an unpublished opinion (pp. 1–2). It listed six previous unsuccessful appeals, rejected a repetitive motion and warned about future sanctions (p. 2 and n. 1).
+
+That combination makes even a substantial underlying bankruptcy issue hard to reach. A ruling on it might leave the procedural objection intact. The opinion supplies no competing interpretation of a statute to reconcile with another circuit's and identifies no specific procedural rule of general importance in dispute. The warning itself imposes no sanction. These features drive the large discount and low public stakes estimate. The November 16 rehearing denial does not identify the form of rehearing, and the docket extract cannot establish whether there was an en banc dissent.
+
+## Reference rates
+
+The paid, private arrival population is the closest starting point. The frozen sal-v10 baseline in `context.json` is 5.18% (657 grants including vacaturs in 12,675 resolved petitions, pooling the reached column for OT2017–25 in `metrics/statpack.md`). For comparison, `metrics/statpack.json` gives 913/13,557 paid and 360/30,735 fee-waived grants over those Terms. The broader modern table has 1,297 grants in 45,628 resolutions, with about 3.9% granted or sent back among Fifth Circuit petitions (n=5,448). Those mixed populations carry less weight.
+
+The snapshot shows zero amicus briefs. The frozen no-brief reference is 2.69% (n=10,350), compared with 3.7% for the pack's entire paid zero-brief group (n=11,311 resolved). Both use final brief counts. A brief can still arrive, but the narrow decision makes outside interest unlikely. Even the private no-brief pool contains cases presenting clear federal questions. The panel's case-specific grounds put this petition well below that reference.
+
+## Procedure and uncertainty
+
+The December 22 filing was docketed December 31, with a response due February 1. Zero distributions at arrival means the first distribution satisfies the increment. I allow a small chance of withdrawal or another early exit. The paid table shows 10,431 of 13,972 resolved petitions with no relist, consistent with stopping after the first conference. Invitations to the Solicitor General occurred in only 167 of 13,972 resolutions, and nothing here suggests a federal program or trustee policy requiring the government's input. The absence of an imposed sanction or a clear dispute over access to court also leaves little reason for a separate writing. The individual writer estimates are small and only weakly differentiated.
+
+Conditional on a grant, I put 65% on a summary disposition. A return for a fresh look would require less of a developed legal issue than a full hearing. No specific intervening decision or obvious error emerges, so even that route is very unlikely in absolute terms. The three denial examples from the corpus had multiple distributions and were too different to calibrate this petition.
+
+The principal uncertainty is the question Smith actually presented. `documents.json` lists only the two lower-court files. No petition text, question or opposition was available, and `same-question.json` reports null because there was no question to match. The web search for the petition was cancelled because interactive approval was unavailable. CourtListener identified the district docket but yielded no accessible filing text. The conditional question is therefore an inference from the panel opinion. A preserved issue omitted from that short opinion would be the strongest reason to revise upward.

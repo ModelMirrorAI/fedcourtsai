@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000633",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "Provisioned record/documents/questions-presented.txt missed the Question Presented on page i of petition.txt because OCR rendered the heading as 'QUESTION PBESENTED-\\'' ('B' instead of 'R'), causing the extractor to cut text starting mid-sentence at page 1 (OPINIONS AND ORDERS BELOW / JURISDICTION) instead. The full Question Presented is intact on page i of record/documents/petition.txt, so prediction was unaffected."
+    }
+  ]
+}

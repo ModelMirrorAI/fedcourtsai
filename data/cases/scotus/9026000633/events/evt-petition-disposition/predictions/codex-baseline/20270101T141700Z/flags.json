@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000633",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The staged questions-presented.txt begins at the end of petition page 1 and captures jurisdiction and part of the statement of the case. It misses the single question on page i under the misread heading QUESTION PBESENTED. I used petition.txt page i and gave the empty same-question list no weight."
+    }
+  ]
+}
