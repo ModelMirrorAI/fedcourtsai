@@ -7,7 +7,7 @@ The question is narrower than :mod:`fedcourtsai.tool_usage`'s, and dated. That
 rollup counts every call ever committed, so an engine that stopped reaching a
 tool last week still shows months of calls there. This one looks at a recent
 window only and asks, per actor and per **tool family**, in how many cells the
-actor called anything in the family at all. An actor with enough cells in the
+actor got an answered call in the family at all. An actor with enough cells in the
 window and none that reached a family is reported ``stopped`` there if its
 earlier cells reached it (:data:`TOOL_REACH_HISTORY_RATE`), and ``silent`` if
 they did not. ``silent`` is a zero nothing changed behind.
@@ -19,17 +19,22 @@ That leaves the break in between, a tool that still answers some calls and
 fails most: the window's calls in each family whose outcome the log carries are
 counted beside the ones that failed, and a family where at least
 :data:`TOOL_REACH_FAILING_RATE` of them failed, over
-:data:`TOOL_REACH_FAILING_MIN_CALLS` calls or more spread across
-:data:`TOOL_REACH_FAILING_MIN_CELLS` cells or more, reads ``failing`` whatever
-else is true of it. ``stopped`` and ``failing`` are the alarms.
+:data:`TOOL_REACH_FAILING_MIN_CALLS` calls or more, the failed ones spread
+across :data:`TOOL_REACH_FAILING_MIN_CELLS` cells or more, reads ``failing``
+whatever else is true of it. ``stopped`` and ``failing`` are the alarms.
 
 A failure is the engine's own marker on the call (``result_status`` ``error``),
 never a reading of what came back. A call the upstream quota turned away
 (``throttled``) is an outcome the log carries and not a failure here: the quota
-is reported by :mod:`fedcourtsai.tool_usage`. A call with no outcome in the log
-(``unobserved``, or a row older than the marker) can be neither, so it is
+is counted by :mod:`fedcourtsai.tool_usage`, over all time and with no alarm,
+so a family throttled on every call for a fortnight reads ``ok`` here. A call
+with no outcome in the log (``unobserved``, or a row older than the marker)
+can be neither, so it is
 counted apart as ``unread`` and printed: a family whose calls are all unread is
-one this check cannot see into, which is not the same as one that works.
+one this check cannot see into, which is not the same as one that works. An
+engine whose transcript settles none of a family's calls is therefore outside
+the ``failing`` verdict altogether, and the report names each such pair beside
+its all-clear line.
 
 Rows are per actor, not per engine, because one engine's actors forecast
 different things from different records: pooled, a family one actor never
@@ -120,11 +125,14 @@ TOOL_REACH_FAILING_RATE: Final = 0.5
 """The share of a family's calls with a logged outcome that must have failed for
 the pair to read ``failing``.
 
-Set well clear of what working tools log. Over the committed predictor logs of
-November and December 2026, by actor, family and half-month, the share of
-logged outcomes that were errors never passed one in four, and that high only
-on shell commands, where a search that matches nothing exits non-zero. Half is
-twice the worst of them.
+Set for the predictor role, which the daily check reads, and well clear of
+what its working tools log. Over the committed predictor logs of November and
+December 2026, by actor, family and half-month, the share of logged outcomes
+that were errors never passed one in four, and that high only on shell
+commands, where any command that exits non-zero is marked an error. Half is
+twice the worst of them. Evaluator cells run closer: one judge's shell
+commands reached 0.45 over a fortnight of the same months with the tool
+working, so a ``failing`` shell there is weaker evidence.
 """
 
 TOOL_REACH_FAILING_MIN_CALLS: Final = 20
@@ -132,8 +140,9 @@ TOOL_REACH_FAILING_MIN_CALLS: Final = 20
 share is read at all."""
 
 TOOL_REACH_FAILING_MIN_CELLS: Final = 5
-"""Cells those calls must be spread across. One cell that retries a malformed
-call twenty times is that cell's trouble, not the tool's."""
+"""Cells the failed calls must come from. One cell that retries a malformed
+call twenty times is that cell's trouble, not the tool's, however many other
+cells used the tool without one."""
 
 TOOL_REACH_DEFAULT_DAYS: Final = 14
 
@@ -187,19 +196,19 @@ class ActorReach:
     first_run_id: str | None
     last_run_id: str | None
     #: The window's calls in each family whose outcome the log carries, the
-    #: ones among them the engine marked failed, the cells the former came
-    #: from, and the calls with no outcome in the log.
+    #: ones among them the engine marked failed, the cells those failed calls
+    #: came from, and the calls with no outcome in the log.
     family_known_calls: dict[str, int] = field(default_factory=dict)
     family_failed_calls: dict[str, int] = field(default_factory=dict)
-    family_known_cells: dict[str, int] = field(default_factory=dict)
+    family_failed_cells: dict[str, int] = field(default_factory=dict)
     family_unread_calls: dict[str, int] = field(default_factory=dict)
 
     def failing(self, family: str) -> bool:
-        """Whether most of the family's calls with a logged outcome failed."""
+        """Whether at least half the family's calls with a logged outcome failed."""
         known = self.family_known_calls.get(family, 0)
         return (
             known >= TOOL_REACH_FAILING_MIN_CALLS
-            and self.family_known_cells.get(family, 0) >= TOOL_REACH_FAILING_MIN_CELLS
+            and self.family_failed_cells.get(family, 0) >= TOOL_REACH_FAILING_MIN_CELLS
             and self.family_failed_calls.get(family, 0) >= TOOL_REACH_FAILING_RATE * known
         )
 
@@ -445,7 +454,7 @@ def build_tool_reach(
                 last_run_id=max(runs[actor]),
                 family_known_calls=_by_family(outcomes[actor].known),
                 family_failed_calls=_by_family(outcomes[actor].failed),
-                family_known_cells=_by_family(outcomes[actor].known_cells),
+                family_failed_cells=_by_family(outcomes[actor].failed_cells),
                 family_unread_calls=_by_family(outcomes[actor].unread),
             )
             for actor in sorted(cells)
@@ -459,11 +468,11 @@ class _Outcomes:
 
     known: Counter[str] = field(default_factory=Counter)
     failed: Counter[str] = field(default_factory=Counter)
-    known_cells: Counter[str] = field(default_factory=Counter)
+    failed_cells: Counter[str] = field(default_factory=Counter)
     unread: Counter[str] = field(default_factory=Counter)
 
     def add_cell(self, calls: Iterable[RetrievalCall]) -> None:
-        cell_known: set[str] = set()
+        cell_failed: set[str] = set()
         for call in calls:
             kinds = call_kinds(call)
             outcome = call_outcome(call)
@@ -471,10 +480,10 @@ class _Outcomes:
                 self.unread.update(kinds)
                 continue
             self.known.update(kinds)
-            cell_known |= kinds
             if outcome == "failed":
                 self.failed.update(kinds)
-        self.known_cells.update(cell_known)
+                cell_failed |= kinds
+        self.failed_cells.update(cell_failed)
 
 
 def _by_family(counts: Counter[str]) -> dict[str, int]:
@@ -488,8 +497,17 @@ def _families_of(calls: Iterable[RetrievalCall]) -> set[str]:
     return families
 
 
+def _beside_a_zero(actor: ActorReach, family: str) -> str:
+    """What the log does hold of a family no cell reached: its failed and unread calls."""
+    failed = actor.family_failed_calls.get(family, 0)
+    unread = actor.family_unread_calls.get(family, 0)
+    parts = [f"{failed} failed"] if failed else []
+    parts += [f"{unread} with no outcome in the log"] if unread else []
+    return f" ({', '.join(parts)})" if parts else ""
+
+
 def render_tool_reach_markdown(reach: ToolReach) -> str:
-    """The reach table, with the silent pairs named above it."""
+    """The reach table and the failed-call table, the pairs to read named above them."""
     days = (reach.as_of - reach.since).days + 1
     lines = [
         "## Tool reach",
@@ -503,7 +521,7 @@ def render_tool_reach_markdown(reach: ToolReach) -> str:
         "over fewer cells than that, which is not evidence. A family is `failing` "
         f"where the engine marked at least {TOOL_REACH_FAILING_RATE:.0%} of its calls "
         f"failed, over {TOOL_REACH_FAILING_MIN_CALLS} calls or more with a logged "
-        f"outcome in {TOOL_REACH_FAILING_MIN_CELLS} cells or more.",
+        f"outcome, the failed ones in {TOOL_REACH_FAILING_MIN_CELLS} cells or more.",
         "",
     ]
     if not reach.actors:
@@ -525,11 +543,16 @@ def render_tool_reach_markdown(reach: ToolReach) -> str:
     if stopped:
         lines.append(
             "**Stopped:** "
-            + "; ".join(f"`{actor}` reached no `{family}` tool" for actor, family in stopped)
+            + "; ".join(
+                f"`{actor}` had no answered `{family}` call"
+                + _beside_a_zero(by_actor[actor], family)
+                for actor, family in stopped
+            )
             + f". Each reached that family in at least {TOOL_REACH_HISTORY_RATE:.0%} of "
             "its cells before the window. A log records calls, so this cannot tell "
             "a tool that is no longer offered from one that is declined or "
-            "blocked: read one cell's engine log before concluding."
+            "blocked, and a call with no outcome in the log may have been "
+            "answered: read one cell's engine log before concluding."
         )
     if silent:
         lines.append(
@@ -541,6 +564,19 @@ def render_tool_reach_markdown(reach: ToolReach) -> str:
         )
     if not stopped and not silent and not failing:
         lines.append("No actor is silent or failing on any family.")
+    unjudged = [
+        (e.actor_id, family)
+        for e in reach.actors
+        for family in FAMILIES
+        if e.family_unread_calls.get(family, 0) and not e.family_known_calls.get(family, 0)
+    ]
+    if unjudged:
+        lines.append(
+            "\n**Not judged for failing:** "
+            + "; ".join(f"`{actor}` on `{family}`" for actor, family in unjudged)
+            + ". The log carries no outcome for any of those calls, so a failure "
+            "there would not show."
+        )
     lines += [
         "",
         "| actor | engine | cells (prior) | runs | "

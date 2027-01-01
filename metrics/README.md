@@ -4681,15 +4681,25 @@ only health can move, by up to 2.
 | `biden-46` government-filed: 5 education, 5 health (all 4 decided won), 4 immigration (2 of 4 won); challenger-filed: 25 health and 23 environment and energy of 63 | 2023-07-10 to 2025-01-19 only: government 3 education, 0 health, 2 immigration (1 of 2 won); challenger 2 health and 20 environment and energy of 27 | Coverage: the vaccination-requirement, FDA and student-loan applications predate OT2023 |
 
 **What may be claimed from the tool reach check.** `fedcourts tool-reach`
-counts, per actor over a recent window, the cells that called anything in a
-tool family, beside the same count over the window before. A zero over enough
+counts, per actor over a recent window, the cells with an answered call in a
+tool family, beside the same count over the window before. A call the engine
+marked an error reaches nothing, and neither does a manifest web search whose
+outcome the log does not carry. A zero over enough
 cells reads `stopped` where the actor's earlier cells reached the family and
 `silent` where they did not, and neither is more than a zero: a log records
 calls, so it cannot tell a tool that is no longer offered from one the actor
 declines. Cells within a window are not independent, since one round can
-supply most of them. Quote a `stopped` as "no cell called it, where earlier
-cells did", with the prior count beside it, and never as "the tool is broken"
-until one cell's engine log has been read.
+supply most of them. Quote a `stopped` as "no cell got an answered call, where
+earlier cells did", with the prior count and any failed or unread calls beside
+it, and never as "the tool is broken" until one cell's engine log has been
+read. A `failing` is the engine's own error marker on at least half the
+family's calls with a logged outcome: quote it with its two counts ("15 of 20
+calls failed"), and as a failure of calls, not of the tool, since the log
+keeps no error text. A throttled call is not a failure there. Calls with no
+outcome in the log are `unread`, and a family whose calls are all unread was
+not judged for `failing`: its clean row says nothing was seen, not that
+nothing failed. The failing threshold was set on predictor cells; an
+evaluator's shell commands fail more often with the tool working.
 
 **What may be claimed from the tool-usage rollup.** `fedcourts tool-usage`
 publishes call counts, per-engine result observability, per-cell cost, and a

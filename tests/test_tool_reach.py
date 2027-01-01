@@ -200,7 +200,7 @@ def test_a_reach_that_stopped_shows_in_the_prior_count(tmp_path: Path) -> None:
     assert reach.stopped == (("codex-baseline", "web"),)
     md = render_tool_reach_markdown(reach)
     assert f"0, stopped ({TOOL_REACH_MIN_CELLS})" in md
-    assert "**Stopped:** `codex-baseline` reached no `web` tool" in md
+    assert "**Stopped:** `codex-baseline` had no answered `web` call." in md
 
 
 def test_a_break_stays_stopped_after_the_prior_window_is_all_zeros(tmp_path: Path) -> None:
@@ -360,7 +360,79 @@ def test_a_failed_share_needs_enough_calls_spread_over_enough_cells(tmp_path: Pa
         )
     reach = build_tool_reach(tmp_path, as_of=AS_OF)
     assert reach.failing == () and not reach.alarmed
-    assert [a.family_known_cells["courtlistener"] for a in reach.actors] == [1, 5, 5]
+    assert [a.family_failed_cells["courtlistener"] for a in reach.actors] == [1, 5, 5]
+
+
+def test_one_looping_cell_among_healthy_ones_is_not_a_failing_tool(tmp_path: Path) -> None:
+    bad = _call("mcp__courtlistener__search", status="error")
+    ok = _call("mcp__courtlistener__search", status="ok")
+    _log(tmp_path, "loop", engine=Engine.gemini, calls=[bad] * 40)
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS - 1):
+        _log(tmp_path, f"fine-{i}", engine=Engine.gemini, calls=[ok])
+    (gemini,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert (gemini.family_failed_calls["courtlistener"], gemini.family_failed_cells) == (
+        40,
+        dict.fromkeys(FAMILIES, 0) | {"courtlistener": 1},
+    )
+    assert gemini.verdict("courtlistener") == "ok"
+
+
+def test_exactly_half_failed_is_failing(tmp_path: Path) -> None:
+    calls = [_call("WebSearch", status="ok")] * 2 + [_call("WebSearch", status="error")] * 2
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        _log(tmp_path, f"c-{i}", engine=Engine.claude_code, calls=calls)
+    (claude,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert claude.verdict("web") == "failing"
+
+
+def test_failing_is_read_before_a_zero_and_an_old_error_is_no_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.gemini,
+            calls=[_call("google_web_search", status="ok"), _call("Bash", "ls", status="error")],
+            run_id="20261001T000000Z",
+        )
+        _log(
+            tmp_path,
+            f"new-{i}",
+            engine=Engine.gemini,
+            calls=[_call("google_web_search", status="error")],
+        )
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    (gemini,) = reach.actors
+    assert gemini.family_cells["web"] == 0
+    assert reach.failing == (("gemini-baseline", "web"),) and reach.stopped == ()
+    # A cell whose only shell command failed did not reach the shell.
+    assert gemini.history_family_cells["shell"] == 0
+    assert gemini.verdict("shell") == "silent"
+    monkeypatch.setenv("FEDCOURTS_DATA_ROOT", str(tmp_path))
+    result = CliRunner().invoke(app, ["tool-reach", "--as-of", AS_OF.isoformat(), "--check"])
+    assert result.exit_code == 1 and "0, failing" in result.output
+
+
+def test_a_search_with_no_outcome_in_the_log_is_no_reach_and_says_so(tmp_path: Path) -> None:
+    lifted = _call("mcp__websearch__web_search", status="unobserved")
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.codex,
+            calls=[_call("web_search_call")],
+            run_id="20261001T000000Z",
+        )
+        _log(tmp_path, f"new-{i}", engine=Engine.codex, calls=[lifted, _call("exec_command")])
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    assert reach.stopped == (("codex-baseline", "web"),)
+    md = render_tool_reach_markdown(reach)
+    assert (
+        f"`codex-baseline` had no answered `web` call ({TOOL_REACH_MIN_CELLS} with no "
+        "outcome in the log)"
+    ) in md
+    assert "**Not judged for failing:** `codex-baseline` on `web`; " in md
 
 
 def test_calls_with_no_outcome_are_counted_apart_and_never_fail(tmp_path: Path) -> None:

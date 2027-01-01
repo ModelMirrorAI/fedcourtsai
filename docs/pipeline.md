@@ -163,11 +163,11 @@ published — so the report surfaces run-health, data-health, and
 substance while staying a read-only presenter that never touches the corpus.
 The same job runs the tool reach check (`fedcourts tool-reach --check`, in
 [cli.md](cli.md)) over the committed retrieval logs of predictor cells,
-appends its table to the run summary, and on `main` latches one more issue
+appends its tables to the run summary, and on `main` latches one more issue
 under `pipeline-health`, **Tool reach: an actor stopped reaching a tool**,
 while any actor's cells of the last two weeks got no answered call in a tool
-family its earlier cells reached, or the engine marked most of an actor's
-calls in a family failed; the first run that finds no such pair closes it,
+family its earlier cells reached, or the engine marked at least half of an
+actor's calls in a family failed; the first run that finds no such pair closes it,
 and a run with no verdict (too few cells in the window, or a check that did
 not run) leaves it as it is. It also estimates the calendar month's web search
 sidecar spend from the same logs (`fedcourts web-search-spend`), appends it to
