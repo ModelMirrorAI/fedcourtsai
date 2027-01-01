@@ -232,29 +232,29 @@
     }
   ],
   "coverage": {
-    "corpus_dockets": 2155050,
-    "documents_provisioned": 175,
+    "corpus_dockets": 2155077,
+    "documents_provisioned": 177,
     "evaluations_forward": 3006,
-    "events_predicted": 824,
-    "frontier_as_of": "2026-12-31",
+    "events_predicted": 825,
+    "frontier_as_of": "2027-01-01",
     "next_conference": "2027-01-08",
-    "next_conference_petitions": 420,
+    "next_conference_petitions": 419,
     "predicted_resolved": 411,
-    "predictions": 2935,
-    "public_cases": 14624,
-    "watchlist": 952
+    "predictions": 2938,
+    "public_cases": 14626,
+    "watchlist": 959
   },
   "data_ok": true,
-  "generated_at": "2026-12-31T08:08:46.615328Z",
+  "generated_at": "2027-01-01T08:08:31.045988Z",
   "lanes": [
     {
       "delivered_24h": 16,
-      "expected_since": "2026-12-31T04:47:00Z",
+      "expected_since": "2027-01-01T04:47:00Z",
       "label": "Docket refresh",
       "lane": "run-pull",
-      "last_concluded_at": "2026-12-31T07:19:41Z",
+      "last_concluded_at": "2027-01-01T07:20:17Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-31T07:19:41Z",
+      "last_started_at": "2027-01-01T07:20:17Z",
       "lateness_p50_min": 3,
       "runs_7d": 95,
       "schedule": "16 times a day",
@@ -265,12 +265,12 @@
     },
     {
       "delivered_24h": 4,
-      "expected_since": "2026-12-31T02:31:00Z",
+      "expected_since": "2027-01-01T02:31:00Z",
       "label": "Historical walker",
       "lane": "run-seed",
-      "last_concluded_at": "2026-12-31T02:35:05Z",
+      "last_concluded_at": "2027-01-01T02:35:07Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-31T02:35:05Z",
+      "last_started_at": "2027-01-01T02:35:07Z",
       "lateness_p50_min": 4,
       "runs_7d": 23,
       "schedule": "daily at 02:31, 08:31, 14:31 and 20:31 UTC",
@@ -281,28 +281,28 @@
     },
     {
       "delivered_24h": 2,
-      "expected_since": "2026-12-30T17:32:00Z",
+      "expected_since": "2026-12-31T17:32:00Z",
       "label": "Predict",
       "lane": "run-predict",
-      "last_concluded_at": "2026-12-30T17:33:43Z",
+      "last_concluded_at": "2026-12-31T21:03:32Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-30T17:33:43Z",
-      "lateness_p50_min": 3,
-      "runs_7d": 15,
+      "last_started_at": "2026-12-31T21:03:32Z",
+      "lateness_p50_min": 2,
+      "runs_7d": 17,
       "schedule": "daily at 14:12 and 17:32 UTC",
       "slots_24h": 2,
       "state": "up",
-      "successes_7d": 15,
+      "successes_7d": 17,
       "what": "Runs each model on the events that are owed a forecast."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-12-30T15:39:00Z",
+      "expected_since": "2026-12-31T15:39:00Z",
       "label": "Evaluate",
       "lane": "run-evaluate",
-      "last_concluded_at": "2026-12-30T15:42:58Z",
+      "last_concluded_at": "2026-12-31T15:42:41Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-30T15:42:58Z",
+      "last_started_at": "2026-12-31T15:42:41Z",
       "lateness_p50_min": 3,
       "runs_7d": 6,
       "schedule": "daily at 15:39 UTC",
@@ -313,12 +313,12 @@
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-12-31T03:43:00Z",
+      "expected_since": "2027-01-01T03:43:00Z",
       "label": "Case summaries",
       "lane": "summarize",
-      "last_concluded_at": "2026-12-31T03:44:08Z",
+      "last_concluded_at": "2027-01-01T03:44:14Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-31T03:44:08Z",
+      "last_started_at": "2027-01-01T03:44:14Z",
       "lateness_p50_min": 1,
       "runs_7d": 6,
       "schedule": "daily at 03:43 UTC",
@@ -329,28 +329,28 @@
     },
     {
       "delivered_24h": 6,
-      "expected_since": "2026-12-31T05:24:00Z",
+      "expected_since": "2027-01-01T05:24:00Z",
       "label": "Boards",
       "lane": "run-analytics",
-      "last_concluded_at": "2026-12-31T05:27:48Z",
+      "last_concluded_at": "2027-01-01T05:29:45Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-31T05:27:48Z",
+      "last_started_at": "2027-01-01T05:29:45Z",
       "lateness_p50_min": 3,
-      "runs_7d": 37,
+      "runs_7d": 38,
       "schedule": "5 times a day, plus Mondays at 05:41 and 12:59 UTC, plus Saturdays at 09:08 UTC, plus Sundays at 09:04 UTC, plus Thursdays at 09:14 UTC, plus Fridays at 21:11 UTC, plus Tuesdays at 21:21 UTC, plus Wednesdays at 09:22 UTC",
       "slots_24h": 6,
       "state": "up",
-      "successes_7d": 37,
+      "successes_7d": 38,
       "what": "Rebuilds the big-case board daily and the metrics roll-ups weekly."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-12-30T08:00:00Z",
+      "expected_since": "2026-12-31T08:00:00Z",
       "label": "Status report",
       "lane": "run-ops",
-      "last_concluded_at": "2026-12-30T08:07:17Z",
+      "last_concluded_at": "2026-12-31T08:07:29Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-31T08:07:29Z",
+      "last_started_at": "2027-01-01T08:07:20Z",
       "lateness_p50_min": 7,
       "runs_7d": 5,
       "schedule": "daily at 08:00 UTC",
@@ -374,16 +374,16 @@
           "stage": "cert"
         },
         {
-          "cells": 9,
+          "cells": 6,
           "role": "predictor",
           "stage": "interim"
         }
       ],
-      "cells": 42,
+      "cells": 39,
       "days": 7,
-      "end": "2026-12-31",
-      "events": 14,
-      "start": "2026-12-24",
+      "end": "2027-01-01",
+      "events": 13,
+      "start": "2026-12-25",
       "term": null,
       "window": "7d"
     },
@@ -405,12 +405,12 @@
           "stage": "merits"
         },
         {
-          "cells": 318,
+          "cells": 321,
           "role": "predictor",
           "stage": "cert"
         },
         {
-          "cells": 57,
+          "cells": 48,
           "role": "predictor",
           "stage": "interim"
         },
@@ -425,11 +425,11 @@
           "stage": "undeclared"
         }
       ],
-      "cells": 828,
+      "cells": 822,
       "days": 30,
-      "end": "2026-12-31",
-      "events": 248,
-      "start": "2026-12-01",
+      "end": "2027-01-01",
+      "events": 249,
+      "start": "2026-12-02",
       "term": null,
       "window": "30d"
     },
@@ -451,7 +451,7 @@
           "stage": "merits"
         },
         {
-          "cells": 1400,
+          "cells": 1403,
           "role": "predictor",
           "stage": "cert"
         },
@@ -471,15 +471,15 @@
           "stage": "undeclared"
         }
       ],
-      "cells": 3045,
-      "days": 91,
-      "end": "2026-12-31",
-      "events": 766,
+      "cells": 3048,
+      "days": 92,
+      "end": "2027-01-01",
+      "events": 767,
       "start": "2026-10-01",
       "term": 2026,
       "window": "term"
     }
   ],
   "schema_version": "1.0",
-  "source_sha": "c043d60a5c697ecdd4f911ec7a6e5e7d46337bf3"
+  "source_sha": "a7b3b7c3ce74e1b5279de54e476b9477122aeb4e"
 }
