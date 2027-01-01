@@ -4693,7 +4693,7 @@ supply most of them. Quote a `stopped` as "no cell got an answered call, where
 earlier cells did", with the prior count and any failed or unread calls beside
 it, and never as "the tool is broken" until one cell's engine log has been
 read. A `failing` is the engine's own error marker on at least half the
-family's calls with a logged outcome: quote it with its two counts ("15 of 20
+family's calls with a logged outcome, over the window's last two weeks: quote it with its two counts ("15 of 20
 calls failed"), and as a failure of calls, not of the tool, since the log
 keeps no error text. A throttled call is not a failure there. Calls with no
 outcome in the log are `unread`, and a family whose calls are all unread was

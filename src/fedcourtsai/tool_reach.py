@@ -16,8 +16,9 @@ A cell reaches a family by a call that was answered. A call the engine logged
 as an error reached nothing, so it counts toward no family, and an actor whose
 every search comes back an error reads the same as one that stopped searching.
 That leaves the break in between, a tool that still answers some calls and
-fails most: the window's calls in each family whose outcome the log carries are
-counted beside the ones that failed, and a family where at least
+fails most: the calls of the window's last :data:`TOOL_REACH_FAILING_DAYS`
+days in each family whose outcome the log carries are counted beside the ones
+that failed, and a family where at least
 :data:`TOOL_REACH_FAILING_RATE` of them failed, over
 :data:`TOOL_REACH_FAILING_MIN_CALLS` calls or more, the failed ones spread
 across :data:`TOOL_REACH_FAILING_MIN_CELLS` cells or more, reads ``failing``
@@ -144,7 +145,20 @@ TOOL_REACH_FAILING_MIN_CELLS: Final = 5
 call twenty times is that cell's trouble, not the tool's, however many other
 cells used the tool without one."""
 
-TOOL_REACH_DEFAULT_DAYS: Final = 14
+TOOL_REACH_FAILING_DAYS: Final = 14
+"""The days, ending on the window's last, whose calls the failed share is read
+over, or the whole window where that is shorter.
+
+Shorter than the default window on purpose. A zero needs enough cells to mean
+anything, which sets the window's length; a failed share needs calls, which a
+fortnight supplies, and read over a longer span a tool that broke outright
+would take half that span to reach the threshold.
+"""
+
+TOOL_REACH_DEFAULT_DAYS: Final = 28
+"""The default window. Long enough that an actor forecasting twice a day
+clears :data:`TOOL_REACH_MIN_CELLS`, and no longer: a reach that stopped reads
+as a zero only once the window holds no cell from before it."""
 
 FAMILIES: Final = ("web", "websearch", "courtlistener", "shell", "corpus-query")
 
@@ -239,6 +253,8 @@ class ToolReach:
     role: UsageRole
     since: date
     as_of: date
+    #: The first day of the span the failed share is read over.
+    failing_since: date
     unreadable: int
     actors: tuple[ActorReach, ...]
 
@@ -388,13 +404,15 @@ def build_tool_reach(
     that does not parse is counted in ``unreadable`` and otherwise skipped: the
     file is ``validate``'s to report, but a shrunken denominator is said. An
     actor with cells only in the prior window has no row, since nothing recent
-    can be said of it.
+    can be said of it. The failed share is counted over the window's last
+    :data:`TOOL_REACH_FAILING_DAYS` days alone.
     """
     if days < 1:
         raise ValueError("days must be at least 1")
     last = as_of or datetime.now(UTC).date()
     since = last - timedelta(days=days - 1)
     prior_since = since - timedelta(days=days)
+    failing_since = last - timedelta(days=min(days, TOOL_REACH_FAILING_DAYS) - 1)
     engines: dict[str, str] = {}
     cells: Counter[str] = Counter()
     reached: defaultdict[str, Counter[str]] = defaultdict(Counter)
@@ -428,13 +446,15 @@ def build_tool_reach(
         cells[actor] += 1
         runs[actor].add(log.run_id)
         reached[actor].update(families)
-        outcomes[actor].add_cell(log.calls)
+        if day >= failing_since:
+            outcomes[actor].add_cell(log.calls)
         if any(fetched_by_shell(call) for call in log.calls):
             by_shell[actor] += 1
     return ToolReach(
         role=role,
         since=since,
         as_of=last,
+        failing_since=failing_since,
         unreadable=unreadable,
         actors=tuple(
             ActorReach(
@@ -521,7 +541,8 @@ def render_tool_reach_markdown(reach: ToolReach) -> str:
         "over fewer cells than that, which is not evidence. A family is `failing` "
         f"where the engine marked at least {TOOL_REACH_FAILING_RATE:.0%} of its calls "
         f"failed, over {TOOL_REACH_FAILING_MIN_CALLS} calls or more with a logged "
-        f"outcome, the failed ones in {TOOL_REACH_FAILING_MIN_CELLS} cells or more.",
+        f"outcome from {reach.failing_since.isoformat()} on, the failed ones in "
+        f"{TOOL_REACH_FAILING_MIN_CELLS} cells or more.",
         "",
     ]
     if not reach.actors:
@@ -598,7 +619,8 @@ def render_tool_reach_markdown(reach: ToolReach) -> str:
         )
     lines += [
         "",
-        "Calls the engine marked failed, of the calls in each family whose outcome "
+        f"Calls from {reach.failing_since.isoformat()} on that the engine marked "
+        + "failed, of the calls in each family whose outcome "
         + "the log carries. `unread` counts the calls with no outcome in the log, "
         + "which this check cannot judge either way.",
         "",
