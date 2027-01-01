@@ -190,7 +190,7 @@ def test_a_reach_that_stopped_shows_in_the_prior_count(tmp_path: Path) -> None:
             f"old-{i}",
             engine=Engine.codex,
             calls=[_call("web_search_call")],
-            run_id="20261110T000000Z",
+            run_id="20261101T000000Z",
         )
         _log(tmp_path, f"new-{i}", engine=Engine.codex, calls=[_call("exec_command", "ls")])
     (codex,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
@@ -375,6 +375,23 @@ def test_one_looping_cell_among_healthy_ones_is_not_a_failing_tool(tmp_path: Pat
         dict.fromkeys(FAMILIES, 0) | {"courtlistener": 1},
     )
     assert gemini.verdict("courtlistener") == "ok"
+
+
+def test_the_failed_share_is_read_over_the_windows_last_fortnight(tmp_path: Path) -> None:
+    bad = [_call("WebSearch", status="error")] * 4
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        # In the window, and before the span the failed share is read over.
+        _log(tmp_path, f"c-{i}", engine=Engine.claude_code, calls=bad, run_id="20261115T000000Z")
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    (claude,) = reach.actors
+    assert (reach.since, reach.failing_since) == (date(2026, 11, 6), date(2026, 11, 20))
+    assert claude.cells == TOOL_REACH_FAILING_MIN_CELLS
+    assert claude.family_known_calls["web"] == 0 and reach.failing == ()
+    # A window shorter than that span is read whole.
+    assert build_tool_reach(tmp_path, as_of=AS_OF, days=7).failing_since == date(2026, 11, 27)
+    assert build_tool_reach(tmp_path, as_of=date(2026, 11, 20)).failing == (
+        ("claude-code-baseline", "web"),
+    )
 
 
 def test_exactly_half_failed_is_failing(tmp_path: Path) -> None:

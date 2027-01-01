@@ -13580,9 +13580,10 @@ def tool_reach_command(
     did not; a zero over fewer cells is ``thin`` and is not evidence. A call
     the engine logged as an error reaches nothing, and a family where at least
     ``tool_reach.TOOL_REACH_FAILING_RATE`` of the calls with a logged outcome
-    failed (over ``tool_reach.TOOL_REACH_FAILING_MIN_CALLS`` such calls or more,
-    the failed ones in ``tool_reach.TOOL_REACH_FAILING_MIN_CELLS`` cells or more) is
-    ``failing``. ``stopped`` and ``failing`` are the alarms. Reads ``data/``
+    in the window's last ``tool_reach.TOOL_REACH_FAILING_DAYS`` days failed
+    (over ``tool_reach.TOOL_REACH_FAILING_MIN_CALLS`` such calls or more, the
+    failed ones in ``tool_reach.TOOL_REACH_FAILING_MIN_CELLS`` cells or more)
+    is ``failing``. ``stopped`` and ``failing`` are the alarms. Reads ``data/``
     only, so it runs offline.
 
     A stopped or failing family is a prompt to read one cell's engine log, not
