@@ -235,42 +235,42 @@
     "corpus_dockets": 2155077,
     "documents_provisioned": 177,
     "evaluations_forward": 3006,
-    "events_predicted": 825,
+    "events_predicted": 829,
     "frontier_as_of": "2027-01-01",
     "next_conference": "2027-01-08",
     "next_conference_petitions": 419,
     "predicted_resolved": 411,
-    "predictions": 2938,
-    "public_cases": 14626,
+    "predictions": 2950,
+    "public_cases": 14629,
     "watchlist": 959
   },
   "data_ok": true,
-  "generated_at": "2027-01-01T08:08:31.045988Z",
+  "generated_at": "2027-01-01T19:10:15.009147Z",
   "lanes": [
     {
       "delivered_24h": 16,
-      "expected_since": "2027-01-01T04:47:00Z",
+      "expected_since": "2027-01-01T16:47:00Z",
       "label": "Docket refresh",
       "lane": "run-pull",
-      "last_concluded_at": "2027-01-01T07:20:17Z",
+      "last_concluded_at": "2027-01-01T18:51:11Z",
       "last_conclusion": "success",
-      "last_started_at": "2027-01-01T07:20:17Z",
+      "last_started_at": "2027-01-01T18:51:11Z",
       "lateness_p50_min": 3,
-      "runs_7d": 95,
+      "runs_7d": 94,
       "schedule": "16 times a day",
       "slots_24h": 16,
       "state": "up",
-      "successes_7d": 95,
+      "successes_7d": 94,
       "what": "Polls the Supreme Court's docket pages for new filings and orders, and enriches tracked dockets from CourtListener."
     },
     {
       "delivered_24h": 4,
-      "expected_since": "2027-01-01T02:31:00Z",
+      "expected_since": "2027-01-01T14:31:00Z",
       "label": "Historical walker",
       "lane": "run-seed",
-      "last_concluded_at": "2027-01-01T02:35:07Z",
+      "last_concluded_at": "2027-01-01T14:35:38Z",
       "last_conclusion": "success",
-      "last_started_at": "2027-01-01T02:35:07Z",
+      "last_started_at": "2027-01-01T14:35:38Z",
       "lateness_p50_min": 4,
       "runs_7d": 23,
       "schedule": "daily at 02:31, 08:31, 14:31 and 20:31 UTC",
@@ -281,12 +281,12 @@
     },
     {
       "delivered_24h": 2,
-      "expected_since": "2026-12-31T17:32:00Z",
+      "expected_since": "2027-01-01T14:12:00Z",
       "label": "Predict",
       "lane": "run-predict",
-      "last_concluded_at": "2026-12-31T21:03:32Z",
+      "last_concluded_at": "2027-01-01T17:33:16Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-31T21:03:32Z",
+      "last_started_at": "2027-01-01T17:33:16Z",
       "lateness_p50_min": 2,
       "runs_7d": 17,
       "schedule": "daily at 14:12 and 17:32 UTC",
@@ -297,12 +297,12 @@
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-12-31T15:39:00Z",
+      "expected_since": "2027-01-01T15:39:00Z",
       "label": "Evaluate",
       "lane": "run-evaluate",
-      "last_concluded_at": "2026-12-31T15:42:41Z",
+      "last_concluded_at": "2027-01-01T15:42:50Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-12-31T15:42:41Z",
+      "last_started_at": "2027-01-01T15:42:50Z",
       "lateness_p50_min": 3,
       "runs_7d": 6,
       "schedule": "daily at 15:39 UTC",
@@ -328,35 +328,35 @@
       "what": "Writes the plain-language summaries of the predicted cases."
     },
     {
-      "delivered_24h": 6,
-      "expected_since": "2027-01-01T05:24:00Z",
+      "delivered_24h": 5,
+      "expected_since": "2027-01-01T16:09:00Z",
       "label": "Boards",
       "lane": "run-analytics",
-      "last_concluded_at": "2027-01-01T05:29:45Z",
+      "last_concluded_at": "2027-01-01T16:14:30Z",
       "last_conclusion": "success",
-      "last_started_at": "2027-01-01T05:29:45Z",
+      "last_started_at": "2027-01-01T16:14:30Z",
       "lateness_p50_min": 3,
-      "runs_7d": 38,
+      "runs_7d": 36,
       "schedule": "5 times a day, plus Mondays at 05:41 and 12:59 UTC, plus Saturdays at 09:08 UTC, plus Sundays at 09:04 UTC, plus Thursdays at 09:14 UTC, plus Fridays at 21:11 UTC, plus Tuesdays at 21:21 UTC, plus Wednesdays at 09:22 UTC",
-      "slots_24h": 6,
+      "slots_24h": 5,
       "state": "up",
-      "successes_7d": 38,
+      "successes_7d": 36,
       "what": "Rebuilds the big-case board daily and the metrics roll-ups weekly."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-12-31T08:00:00Z",
+      "expected_since": "2027-01-01T08:00:00Z",
       "label": "Status report",
       "lane": "run-ops",
-      "last_concluded_at": "2026-12-31T08:07:29Z",
+      "last_concluded_at": "2027-01-01T08:07:20Z",
       "last_conclusion": "success",
-      "last_started_at": "2027-01-01T08:07:20Z",
+      "last_started_at": "2027-01-01T19:09:02Z",
       "lateness_p50_min": 7,
-      "runs_7d": 5,
+      "runs_7d": 6,
       "schedule": "daily at 08:00 UTC",
       "slots_24h": 1,
       "state": "up",
-      "successes_7d": 5,
+      "successes_7d": 6,
       "what": "Checks the committed data and writes this page's snapshot."
     }
   ],
@@ -369,7 +369,7 @@
           "stage": "merits"
         },
         {
-          "cells": 24,
+          "cells": 33,
           "role": "predictor",
           "stage": "cert"
         },
@@ -379,10 +379,10 @@
           "stage": "interim"
         }
       ],
-      "cells": 39,
+      "cells": 48,
       "days": 7,
       "end": "2027-01-01",
-      "events": 13,
+      "events": 16,
       "start": "2026-12-25",
       "term": null,
       "window": "7d"
@@ -395,7 +395,7 @@
           "stage": "cert"
         },
         {
-          "cells": 60,
+          "cells": 51,
           "role": "evaluator",
           "stage": "interim"
         },
@@ -405,7 +405,7 @@
           "stage": "merits"
         },
         {
-          "cells": 321,
+          "cells": 327,
           "role": "predictor",
           "stage": "cert"
         },
@@ -425,7 +425,7 @@
           "stage": "undeclared"
         }
       ],
-      "cells": 822,
+      "cells": 819,
       "days": 30,
       "end": "2027-01-01",
       "events": 249,
@@ -451,7 +451,7 @@
           "stage": "merits"
         },
         {
-          "cells": 1403,
+          "cells": 1415,
           "role": "predictor",
           "stage": "cert"
         },
@@ -471,15 +471,15 @@
           "stage": "undeclared"
         }
       ],
-      "cells": 3048,
+      "cells": 3060,
       "days": 92,
       "end": "2027-01-01",
-      "events": 767,
+      "events": 771,
       "start": "2026-10-01",
       "term": 2026,
       "window": "term"
     }
   ],
   "schema_version": "1.0",
-  "source_sha": "a7b3b7c3ce74e1b5279de54e476b9477122aeb4e"
+  "source_sha": "3ce5e2c3714972bfed0b5c2c425fb5d9fb84f9b9"
 }
