@@ -4746,11 +4746,18 @@ tool's row. It is
 therefore neither a floor nor a bound on invocations. The claim it supports —
 and the one the offered-vs-called cut needs — is *the program asked for these
 tools*. It is not an execution trace, and no per-call rate should be built on it.
+A manifest row marked `completed_item` is the exception: it is the engine's own
+record of one call it settled, so on a log that carries them a manifest tool's
+rows are invocations, while its builtin and computed rows are still sites. A
+ledger-wide manifest call count therefore mixes sites (the lifted logs) with
+invocations (the later ones), and `call_source` is what separates them.
 
 **A raw call total is not one row per invocation for every engine.** A
 code-mode engine reaches everything from inside a freeform builtin
-call, and the log carries both: the builtin call's own row and a lifted row per
-call the program made, manifest or builtin (`RetrievalCall.call_source`). So a
+call, and the log carries both: the builtin call's own row and a row per
+call the program made, manifest or builtin, lifted from its source or, for a
+manifest call the engine recorded settling, read from that record
+(`RetrievalCall.call_source`). So a
 program making three manifest calls and six shell reads contributes ten rows —
 and the builtin term dominates in practice, since a program calls its shell
 many times more often than it calls the manifest. Any figure denominated
@@ -4819,7 +4826,15 @@ output is captured. No part of that output is attributable to an individual
 call inside it — a single call site may run many times, and the output also
 holds whatever else the program did — so every lifted row is `unobserved` by
 construction, and such an engine likewise **cannot be observed being
-throttled**. Its manifest calls are counted; its results are not read. A call
+throttled**. Its manifest calls are counted; its results are not read. That
+holds for its logs whose manifest rows are lifted. A log captured since
+capture began reading the engine's own record of each MCP call it settled
+carries those calls as `completed_item` rows instead, one per invocation with
+the result read, so on those logs its manifest calls are observable like a
+paired engine's and its figure is a real ratio; the two kinds of log count
+different things (call sites against invocations), the lifted stretch between
+supplies no throttle denominator at all, and a move across that
+change is a capture change (`docs/freeze-record.md` dates it). A call
 it makes by computed index (`tools[result.name](`, a tool the program found at
 run time) is counted under `code_mode_computed_call` rather than under a tool
 name, so it is in no manifest figure. Such a row marks a call site whose tool
@@ -4831,8 +4846,8 @@ as a builtin-only one in the mean MCP calls and in the web-without-MCP signal
 though it may not be. Two
 consequences bind any reading. A cross-engine throttle comparison is
 **denominator-incomparable** on top of being descriptive — the engines differ
-in what could be seen, not only in what happened, and no two of the three
-supply a denominator of the same reach. And the denominator moves with capture: a
+in what could be seen, not only in what happened, and over the ledger as a
+whole no two of the three supply a denominator of the same reach. And the denominator moves with capture: a
 log carrying no lifted rows is one capture never minted them for, not a cell
 that made no manifest call, so a ledger-wide cut pools stretches with
 categorically different coverage. A further case, codex-only, is a naming

@@ -318,6 +318,23 @@ def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> No
         }
     )
     assert families_missing(errored) == ("web", "websearch")
+    # Nor did a search whose answer never reached the log: a call site lifted
+    # from a program says the program asked, and a refused call leaves just that.
+    lifted = RetrievalLog.model_validate(
+        {
+            **read_model(tmp_path / "full" / "retrieval_log.json", RetrievalLog).model_dump(),
+            "calls": [
+                *(c.model_dump() for c in full[2:]),
+                {
+                    "tool": "mcp__websearch__web_search",
+                    "result_status": "unobserved",
+                    "result_capture": "unobserved",
+                    "call_source": "code_mode_source",
+                },
+            ],
+        }
+    )
+    assert "websearch" in families_missing(lifted)
     blind = read_model(tmp_path / "blind" / "retrieval_log.json", RetrievalLog)
     assert families_missing(blind) == ("web", "websearch")
     # The sidecar's search is an open-web route of its own: it covers `web`

@@ -4249,7 +4249,8 @@ A **capture tripwire** prints beside those — and, unlike them, *also on a
 fully-served run*, since it reports on what could be seen rather than on what
 happened, and an unseen attempt is least suspected exactly where nothing looks
 wrong. It carries its own denominator: cells that called the freeform `exec`
-builtin with no **manifest** calls lifted out of its source, over the cells that
+builtin and hold no **manifest** row from inside its program (neither a call
+site lifted out of its source nor the engine's record of a settled call), over the cells that
 called it at all. Three readings, none separable from the rows — the program
 called no manifest tool worth a row, the lift no longer matches the engine's
 manifest calling idiom, or the call was an ordinary shell call spelled the same

@@ -1134,7 +1134,8 @@ def render_throttle_note(rollup: ThrottleRollup | None) -> str:
 # The freeform builtin a code-mode engine is given in place of direct tool
 # exposure; capture mints the parent row under this name, and the manifest
 # calls the program makes are lifted out of its source into rows of their own
-# marked `code_mode_source`. A parent standing beside no lifted row is what
+# marked `code_mode_source`, or read from the engine's record of each call it
+# settled (`completed_item`). A parent standing beside neither kind of row is what
 # :func:`code_mode_lift_blind` keys on. Held here rather than imported so the
 # retrieval parser stays the one place that mints rows; a test pins the two
 # spellings together so a rename fails rather than silences the tripwire.
@@ -1275,7 +1276,10 @@ def code_mode_lift_blind(calls: Sequence[RetrievalCall]) -> bool:
     commoner shape by far, so a run whose manifest idiom stopped matching still
     mints lifted rows — and a tripwire that counted those would go quiet
     exactly where the manifest spelling drifted, which is the drift it exists
-    to catch. The asymmetry is deliberate and it leaves the other half
+    to catch. A manifest call the engine recorded settling (``completed_item``)
+    counts with them: where a rollout carries those, capture mints the
+    program's manifest calls from them and lifts no manifest site. The
+    asymmetry is deliberate and it leaves the other half
     unwatched: a rename on the *builtin* side trips nothing here, and shows up
     instead as a code-mode cell's capture rate climbing back toward 1.0 while
     its program does all the work.
@@ -1290,7 +1294,8 @@ def code_mode_lift_blind(calls: Sequence[RetrievalCall]) -> bool:
     that the cell simply retrieved nothing.
     """
     return any(call.tool == CODE_MODE_PARENT_TOOL for call in calls) and not any(
-        call.call_source == "code_mode_source" and normalize_call(call.tool) is not None
+        call.call_source in ("code_mode_source", "completed_item")
+        and normalize_call(call.tool) is not None
         for call in calls
     )
 
@@ -1495,7 +1500,9 @@ def render_prior_availability_note(rollup: PriorAvailabilityRollup | None) -> st
             f"🔍 **Code-mode capture may be blind**: {rollup.lift_blind_cells} of "
             f"{rollup.code_mode_cells} cell(s) that called the freeform "
             f"`{CODE_MODE_PARENT_TOOL}` builtin — how a code-mode engine runs a program — "
-            f"had **zero** manifest calls lifted out of its source. Three readings, and the "
+            f"hold **zero** manifest rows from inside its program, neither lifted out of "
+            f"its source nor read from the engine's record of a settled call. Three "
+            f"readings, and the "
             f"rows separate none of them: the program called no manifest tool worth a row, "
             f"the lift no longer matches the engine's manifest calling idiom, or the call "
             f"was an ordinary shell call an engine spells the same way (the parser tells "

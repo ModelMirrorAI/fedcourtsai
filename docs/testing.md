@@ -301,6 +301,10 @@ this repository builds meets the provider before a production cell does, on
 `staging` as on `prod`. That pass is red when the provider refuses the request
 or returns nothing, and green with a warning, having verified nothing, when
 the environment holds no key or the provider is down.
+That pass also fails unless the search tool is advertised so that a headless
+Codex cell runs it unasked: such a cell is refused any MCP tool it would have
+to ask approval for, before the call reaches the server, so a tool that lost
+its read-only mark would be offered to every Codex cell and usable by none.
 `collect` exercises the `collect-run` composite — the single writer for a
 predict/evaluate run's agent output — against synthetic stamped cells the job
 itself builds from the fixture corpus and uploads to its own run: a `gh` shim
@@ -471,7 +475,11 @@ the same blocks and the same capture tail on a prompt that asks for one
 search through the manifest's web search server (launched for this scenario
 with no date bound, since the probe forecasts nothing), one CourtListener
 search and one shell command running `fedcourts query`, then fails naming any tool family the captured retrieval log holds no
-call in, a call logged as an error not counting (`tool-probe-check`). The verdict is the harness's reading of the
+call in, a call logged as an error not counting (`tool-probe-check`). A Codex
+search is counted only where its answer reached the log: read from the
+engine's own record of settling the call, a search the engine refused to
+dispatch is an error, and where the rollout carries no such record the call
+site lifted from the program is `unobserved` and is not a reach either. The verdict is the harness's reading of the
 engine log, never the model's account of what it called. It is dispatch-only
 and outside the gate suite, because red is its finding; and because its agent
 reads search results, its legs refuse any environment but `prod` (the

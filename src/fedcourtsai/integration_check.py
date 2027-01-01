@@ -44,7 +44,7 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel, Field
 
-from . import casestore, corpus, corpus_service, ids, store
+from . import casestore, corpus, corpus_service, ids, mcp, store
 from .corpus_ranged import RangedConnection
 from .schemas import Disposition
 from .serialize import write_raw_json
@@ -744,6 +744,7 @@ def run_mcp_check(
     budget_seconds: float = 120.0,
     expected_tools: list[str] | None = None,
     call: McpToolCall | None = None,
+    headless_tools: list[str] | None = None,
 ) -> McpCheckReport:
     """Probe the MCP sidecar: complete the handshake, list the tools.
 
@@ -767,6 +768,14 @@ def run_mcp_check(
     offered-vs-called rollup inherits the error. Drift fails the step and names
     both directions; an empty/omitted list skips it rather than asserting the
     server offers nothing.
+
+    ``headless_tools`` adds a step for the tools a cell must be able to call
+    with nobody to approve the call: each must be advertised with annotations
+    under which a Codex session runs it unasked
+    (:func:`fedcourtsai.mcp.codex_asks_approval`). Codex cancels a call it
+    would ask about before the server hears of it, so a tool that loses its
+    read-only mark is offered to every Codex cell and usable by none, and
+    neither the listing nor a ``tools/call`` made by this probe would show it.
     """
     started = time.monotonic()
     steps: list[IntegrationStep] = []
@@ -845,6 +854,30 @@ def run_mcp_check(
                     detail=" · ".join(parts)
                     if parts
                     else f"manifest matches the server ({len(expected)} tool(s))",
+                    seconds=0.0,
+                )
+            )
+        if headless_tools:
+            advertised_hints = {
+                str(t["name"]): t.get("annotations")
+                for t in (tools if isinstance(tools, list) else [])
+                if isinstance(t, dict) and t.get("name")
+            }
+            asked = sorted(
+                name
+                for name in headless_tools
+                if name not in advertised_hints
+                or mcp.codex_asks_approval(
+                    hints if isinstance(hints := advertised_hints[name], dict) else None
+                )
+            )
+            steps.append(
+                IntegrationStep(
+                    name="headless approval",
+                    ok=not asked,
+                    detail="a headless Codex cell would be refused: " + ", ".join(asked)
+                    if asked
+                    else f"{len(headless_tools)} tool(s) run without an approval prompt",
                     seconds=0.0,
                 )
             )

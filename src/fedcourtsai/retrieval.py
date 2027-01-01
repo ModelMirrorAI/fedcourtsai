@@ -30,7 +30,11 @@ log tool calls in the same places their token usage lives:
   such an engine as having made one builtin call and no manifest call at all —
   a claim indistinguishable from a cell that never retrieved, and one whose
   single wrapping row is ``captured``, so the coverage rate reports a grader
-  who saw everything over a cell whose retrieval is entirely invisible.
+  who saw everything over a cell whose retrieval is entirely invisible. One
+  kind of call inside a program needs no lift: the rollout records each MCP
+  call the engine settled as a completed item of its own, with its arguments
+  and its result or error, and where a rollout carries those records they are
+  the manifest rows, one per invocation with the answer read.
 - **Gemini**: the OpenTelemetry log's ``gemini_cli.tool_call`` events carry
   ``function_name`` / ``function_args`` attributes and the call's **outcome** —
   the CLI's ``success`` bit, a failed call's error message, and a shell
@@ -98,6 +102,7 @@ import re
 import stat
 from collections.abc import Sequence
 from contextlib import suppress
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -573,6 +578,89 @@ _CODEX_OUTPUT_SUFFIX = "_output"
 _CODEX_INLINE_RESULT_FIELDS = ("output", "error", "result")
 
 
+# The event a rollout records when the engine has settled an MCP call it
+# dispatched itself: an `event_msg` whose payload is `item_completed` and whose
+# `item` is the call, with its server, tool, arguments, status and either a
+# result or an error. It is the one record of a manifest call made from inside
+# a code-mode program that is an invocation rather than a call site, and the
+# one that carries that call's own answer. The spellings are codex's: the item
+# type is compared with case and underscores folded, since the engine writes
+# the variant's name and the item's fields under different casing rules.
+_CODEX_COMPLETED_EVENT = "item_completed"
+_CODEX_COMPLETED_MCP_ITEM = "mcptoolcall"
+_CODEX_ITEM_FAILED = "failed"
+
+
+def _codex_completed_mcp_item(payload: dict[str, Any]) -> dict[str, Any] | None:
+    """The settled MCP call a rollout ``item_completed`` event carries, else ``None``.
+
+    Only a call the engine settled is read: one naming both its server and its
+    tool, and carrying a result or an error. An item still in progress, or one
+    of another kind (a command, a message), is not this row's to mint.
+    """
+    if payload.get("type") != _CODEX_COMPLETED_EVENT:
+        return None
+    item = payload.get("item")
+    if not isinstance(item, dict):
+        return None
+    kind = str(item.get("type", "")).replace("_", "").lower()
+    if kind != _CODEX_COMPLETED_MCP_ITEM or not item.get("server") or not item.get("tool"):
+        return None
+    if item.get("result") is None and item.get("error") is None:
+        return None
+    return item
+
+
+def _codex_item_failed(item: dict[str, Any]) -> bool:
+    """Whether the engine's settled record of an MCP call says the call failed.
+
+    Three spellings of one fact: the engine marked the item failed, it answered
+    with an ``error`` in place of a result (how it records a call it refused to
+    dispatch, such as one cancelled for want of an approval), or the server
+    flagged its own result as an error.
+    """
+    result = item.get("result")
+    flagged = isinstance(result, dict) and (
+        result.get("isError") is True or result.get("is_error") is True
+    )
+    return (
+        item.get("error") is not None
+        or str(item.get("status", "")).lower() == _CODEX_ITEM_FAILED
+        or flagged
+    )
+
+
+def _codex_completed_mcp_call(item: dict[str, Any], *, timestamp: str | None) -> RetrievalCall:
+    """One settled MCP call as a row, its result read from the engine's own record.
+
+    The engine's word decides the failure, never the answer's prose: a call the
+    engine marked failed, one it answered with an ``error`` in place of a
+    result (which is how it records a call it refused to dispatch, such as one
+    cancelled for want of an approval), and one whose result the server flagged
+    as an error all land as ``error`` unless the throttle predicate claims them
+    first. The engine cuts what it writes to the rollout: arguments past its
+    size limit are recorded as null, and a long result or error is truncated,
+    so such a row has no query and a digest of the truncated answer.
+    """
+    params = _maybe_json(item.get("arguments"))
+    error = item.get("error")
+    result = error if error is not None else item.get("result")
+    engine_error = _codex_item_failed(item)
+    text = _result_text(result)
+    tool = _tool_name(f"mcp__{item['server']}__{item['tool']}")
+    return RetrievalCall(
+        tool=tool,
+        query=_query_slice(params),
+        params_digest=_digest(params),
+        timestamp=timestamp,
+        result_digest=_digest(result),
+        retrieved_doc_date=_doc_date(text),
+        result_capture="captured",
+        result_status=_result_status(tool, text, captured=True, engine_error=engine_error),
+        call_source="completed_item",
+    )
+
+
 def parse_codex_retrieval(
     sessions_dir: Path, *, offered: Sequence[str] = ()
 ) -> list[RetrievalCall]:
@@ -600,20 +688,74 @@ def parse_codex_retrieval(
     return calls[:RETRIEVAL_CALL_CAP]
 
 
-def _parse_codex_rollout(rollout: Path, offered: Sequence[str]) -> list[RetrievalCall]:
-    """Every tool call one Codex rollout JSONL logs, in file order."""
-    records = _codex_records(rollout)
+@dataclass(frozen=True)
+class _CodexRolloutIndex:
+    """What one pass over a rollout learns before its calls are read."""
+
+    #: The output items, by the ``call_id`` they answer.
+    outputs: dict[str, Any]
+    #: The ids of the call items that can themselves be an MCP call, so a
+    #: settled-call record describing one of them is not minted a second row.
+    #: The freeform code-mode parent is left out: a call made inside a program
+    #: is never that item.
+    item_ids: frozenset[str]
+    #: The ids of settled MCP calls the engine marked failed. A call item
+    #: sharing one takes the failure, since its paired output carries no flag.
+    failed_ids: frozenset[str]
+    #: The composed names of the manifest tools this rollout holds a settled
+    #: record for. Those records are that tool's calls, one per invocation, so
+    #: the code-mode lift leaves the tool's call sites alone: a row for the
+    #: site beside a row for each run of it would count the same call twice.
+    #: A tool with no settled record keeps its lifted sites.
+    settled_tools: frozenset[str]
+
+
+_CODEX_DIRECT_MCP_TYPES = ("function_call", *_CODEX_MCP_CALL_TYPES)
+
+
+def _codex_rollout_index(records: Sequence[dict[str, Any]]) -> _CodexRolloutIndex:
     outputs: dict[str, Any] = {}
+    item_ids: set[str] = set()
+    failed_ids: set[str] = set()
+    settled_tools: set[str] = set()
     for record in records:
         payload = _codex_payload(record)
         if payload is None:
             continue
         if str(payload.get("type", "")).endswith(_CODEX_OUTPUT_SUFFIX) and payload.get("call_id"):
             outputs[str(payload["call_id"])] = payload.get("output")
+        elif payload.get("type") in _CODEX_DIRECT_MCP_TYPES:
+            item_ids.update(str(payload[key]) for key in ("call_id", "id") if payload.get(key))
+        else:
+            item = _codex_completed_mcp_item(payload)
+            if item is None:
+                continue
+            settled_tools.add(f"mcp__{item['server']}__{item['tool']}")
+            if item.get("id") and _codex_item_failed(item):
+                failed_ids.add(str(item["id"]))
+    return _CodexRolloutIndex(
+        outputs, frozenset(item_ids), frozenset(failed_ids), frozenset(settled_tools)
+    )
+
+
+def _parse_codex_rollout(rollout: Path, offered: Sequence[str]) -> list[RetrievalCall]:
+    """Every tool call one Codex rollout JSONL logs, in file order."""
+    records = _codex_records(rollout)
+    index = _codex_rollout_index(records)
+    outputs = index.outputs
     calls: list[RetrievalCall] = []
     for record in records:
         payload = _codex_payload(record)
-        if payload is None or payload.get("type") not in _CODEX_CALL_TYPES:
+        if payload is None:
+            continue
+        completed = _codex_completed_mcp_item(payload)
+        if completed is not None:
+            if str(completed.get("id", "")) not in index.item_ids:
+                calls.append(
+                    _codex_completed_mcp_call(completed, timestamp=_text(record.get("timestamp")))
+                )
+            continue
+        if payload.get("type") not in _CODEX_CALL_TYPES:
             continue
         # A hosted `web_search_call` carries neither `arguments` nor `input`,
         # and no `call_id` to pair an output against; its query sits under
@@ -629,8 +771,10 @@ def _parse_codex_rollout(rollout: Path, offered: Sequence[str]) -> list[Retrieva
         result = outputs.get(call_id)
         # A sibling `*_output` item carries no failure flag of its own, so a call
         # paired that way has only its text to be read by: the throttle predicate
-        # can still classify it, but a generic failure lands as `ok`.
-        engine_error = False
+        # can still classify it, but a generic failure lands as `ok`,
+        # except where the engine's settled record of the same call says it
+        # failed, which is the engine's word and not the text's.
+        engine_error = call_id in index.failed_ids
         # An MCP item settles on itself rather than in a sibling, so where the
         # sibling lookup produced no result, the item's own is the pairing. A
         # sibling that carried anything at all — an empty string included — wins;
@@ -639,7 +783,7 @@ def _parse_codex_rollout(rollout: Path, offered: Sequence[str]) -> list[Retrieva
             inline = _codex_inline_result(payload)
             if inline is not None:
                 field, result = inline
-                captured, engine_error = True, field == "error"
+                captured, engine_error = True, engine_error or field == "error"
         text = _result_text(result) if result is not None else ""
         # The composed, redacted name the row will carry — the same string the
         # manifest-tool gate and the rollup's exclusion both key on.
@@ -668,11 +812,17 @@ def _parse_codex_rollout(rollout: Path, offered: Sequence[str]) -> list[Retrieva
         # redaction window, so a call sitting beyond the 500-character cut is
         # still counted.
         if is_code_mode:
-            calls.extend(_code_mode_nested_calls(_query_candidate(params), timestamp=timestamp))
+            calls.extend(
+                _code_mode_nested_calls(
+                    _query_candidate(params), timestamp=timestamp, settled=index.settled_tools
+                )
+            )
     return calls
 
 
-def _code_mode_nested_calls(source: str | None, *, timestamp: str | None) -> list[RetrievalCall]:
+def _code_mode_nested_calls(
+    source: str | None, *, timestamp: str | None, settled: frozenset[str] = frozenset()
+) -> list[RetrievalCall]:
     """Tool calls made from inside code-mode source, as rows of their own.
 
     The freeform call keeps its own row — it is a real builtin invocation, and
@@ -701,6 +851,15 @@ def _code_mode_nested_calls(source: str | None, *, timestamp: str | None) -> lis
     nothing about its answer: the manifest counts gain a code-mode engine, the
     capture rate stops overstating what the transcript held, and the throttle
     denominator, which needs a result, gains nothing.
+
+    ``settled`` names the manifest tools the rollout holds a settled record
+    for (:func:`_codex_completed_mcp_item`). Those records are that tool's
+    calls, one per invocation and each with its own answer, so a call site
+    naming such a tool is left unlifted: the site and the runs of it are one
+    call, and only the records say how many times it ran and what came back. A
+    manifest tool with no settled record keeps its lifted sites, so a call the
+    engine recorded nothing for is still a row. Builtin sites and computed
+    ones are lifted either way, since no record read here stands for them.
     """
     if not source:
         return []
@@ -740,6 +899,8 @@ def _code_mode_nested_calls(source: str | None, *, timestamp: str | None) -> lis
                 # The index expression leads the row's arguments, so the row
                 # shows what the program computed its tool name from.
                 tool, args = CODE_MODE_COMPUTED_TOOL, f"[{index}]({args or ''})"
+        if tool in settled:
+            continue
         rows.append(
             RetrievalCall(
                 tool=_tool_name(tool),
