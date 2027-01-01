@@ -74,7 +74,9 @@ the module and the tool list are canonical config of every actor that lists
 it, so giving an actor the tool or taking it away moves that actor's digest.
 What the server *does* is harness code and is not: the request it sends the
 search provider, the provider itself, the result and snippet caps, the
-per-cell search budget and the date bound a replay cell is held to all change
+per-cell search budget, the date bound a replay cell is held to and the
+annotations the tool advertises (which decide whether a headless engine runs
+it unasked) all change
 what a cell can read under an unchanged digest. A change to any of them is
 registered as a harness boundary (`fedcourts register-boundary`) with a
 freeze-record entry, and where it changes what the prompt says of the tool,

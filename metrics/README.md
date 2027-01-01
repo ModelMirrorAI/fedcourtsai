@@ -4681,15 +4681,25 @@ only health can move, by up to 2.
 | `biden-46` government-filed: 5 education, 5 health (all 4 decided won), 4 immigration (2 of 4 won); challenger-filed: 25 health and 23 environment and energy of 63 | 2023-07-10 to 2025-01-19 only: government 3 education, 0 health, 2 immigration (1 of 2 won); challenger 2 health and 20 environment and energy of 27 | Coverage: the vaccination-requirement, FDA and student-loan applications predate OT2023 |
 
 **What may be claimed from the tool reach check.** `fedcourts tool-reach`
-counts, per actor over a recent window, the cells that called anything in a
-tool family, beside the same count over the window before. A zero over enough
+counts, per actor over a recent window, the cells with an answered call in a
+tool family, beside the same count over the window before. A call the engine
+marked an error reaches nothing, and neither does a manifest web search whose
+outcome the log does not carry. A zero over enough
 cells reads `stopped` where the actor's earlier cells reached the family and
 `silent` where they did not, and neither is more than a zero: a log records
 calls, so it cannot tell a tool that is no longer offered from one the actor
 declines. Cells within a window are not independent, since one round can
-supply most of them. Quote a `stopped` as "no cell called it, where earlier
-cells did", with the prior count beside it, and never as "the tool is broken"
-until one cell's engine log has been read.
+supply most of them. Quote a `stopped` as "no cell got an answered call, where
+earlier cells did", with the prior count and any failed or unread calls beside
+it, and never as "the tool is broken" until one cell's engine log has been
+read. A `failing` is the engine's own error marker on at least half the
+family's calls with a logged outcome, over the window's last two weeks: quote it with its two counts ("15 of 20
+calls failed"), and as a failure of calls, not of the tool, since the log
+keeps no error text. A throttled call is not a failure there. Calls with no
+outcome in the log are `unread`, and a family whose calls are all unread was
+not judged for `failing`: its clean row says nothing was seen, not that
+nothing failed. The failing threshold was set on predictor cells; an
+evaluator's shell commands fail more often with the tool working.
 
 **What may be claimed from the tool-usage rollup.** `fedcourts tool-usage`
 publishes call counts, per-engine result observability, per-cell cost, and a
@@ -4746,11 +4756,18 @@ tool's row. It is
 therefore neither a floor nor a bound on invocations. The claim it supports —
 and the one the offered-vs-called cut needs — is *the program asked for these
 tools*. It is not an execution trace, and no per-call rate should be built on it.
+A manifest row marked `completed_item` is the exception: it is the engine's own
+record of one call it settled, so on a log that carries them a manifest tool's
+rows are invocations, while its builtin and computed rows are still sites. A
+ledger-wide manifest call count therefore mixes sites (the lifted logs) with
+invocations (the later ones), and `call_source` is what separates them.
 
 **A raw call total is not one row per invocation for every engine.** A
 code-mode engine reaches everything from inside a freeform builtin
-call, and the log carries both: the builtin call's own row and a lifted row per
-call the program made, manifest or builtin (`RetrievalCall.call_source`). So a
+call, and the log carries both: the builtin call's own row and a row per
+call the program made, manifest or builtin, lifted from its source or, for a
+manifest call the engine recorded settling, read from that record
+(`RetrievalCall.call_source`). So a
 program making three manifest calls and six shell reads contributes ten rows —
 and the builtin term dominates in practice, since a program calls its shell
 many times more often than it calls the manifest. Any figure denominated
@@ -4819,7 +4836,15 @@ output is captured. No part of that output is attributable to an individual
 call inside it — a single call site may run many times, and the output also
 holds whatever else the program did — so every lifted row is `unobserved` by
 construction, and such an engine likewise **cannot be observed being
-throttled**. Its manifest calls are counted; its results are not read. A call
+throttled**. Its manifest calls are counted; its results are not read. That
+holds for its logs whose manifest rows are lifted. A log captured since
+capture began reading the engine's own record of each MCP call it settled
+carries those calls as `completed_item` rows instead, one per invocation with
+the result read, so on those logs its manifest calls are observable like a
+paired engine's and its figure is a real ratio; the two kinds of log count
+different things (call sites against invocations), the lifted stretch between
+supplies no throttle denominator at all, and a move across that
+change is a capture change (`docs/freeze-record.md` dates it). A call
 it makes by computed index (`tools[result.name](`, a tool the program found at
 run time) is counted under `code_mode_computed_call` rather than under a tool
 name, so it is in no manifest figure. Such a row marks a call site whose tool
@@ -4831,8 +4856,8 @@ as a builtin-only one in the mean MCP calls and in the web-without-MCP signal
 though it may not be. Two
 consequences bind any reading. A cross-engine throttle comparison is
 **denominator-incomparable** on top of being descriptive — the engines differ
-in what could be seen, not only in what happened, and no two of the three
-supply a denominator of the same reach. And the denominator moves with capture: a
+in what could be seen, not only in what happened, and over the ledger as a
+whole no two of the three supply a denominator of the same reach. And the denominator moves with capture: a
 log carrying no lifted rows is one capture never minted them for, not a cell
 that made no manifest call, so a ledger-wide cut pools stretches with
 categorically different coverage. A further case, codex-only, is a naming

@@ -163,10 +163,11 @@ published — so the report surfaces run-health, data-health, and
 substance while staying a read-only presenter that never touches the corpus.
 The same job runs the tool reach check (`fedcourts tool-reach --check`, in
 [cli.md](cli.md)) over the committed retrieval logs of predictor cells,
-appends its table to the run summary, and on `main` latches one more issue
+appends its tables to the run summary, and on `main` latches one more issue
 under `pipeline-health`, **Tool reach: an actor stopped reaching a tool**,
-while any actor's cells of the last two weeks called nothing in a tool family
-its earlier cells reached; the first run that finds no such pair closes it,
+while any actor's cells of the last four weeks got no answered call in a tool
+family its earlier cells reached, or the engine marked at least half of an
+actor's calls in a family over the last two weeks failed; the first run that finds no such pair closes it,
 and a run with no verdict (too few cells in the window, or a check that did
 not run) leaves it as it is. It also estimates the calendar month's web search
 sidecar spend from the same logs (`fedcourts web-search-spend`), appends it to
@@ -4249,7 +4250,8 @@ A **capture tripwire** prints beside those — and, unlike them, *also on a
 fully-served run*, since it reports on what could be seen rather than on what
 happened, and an unseen attempt is least suspected exactly where nothing looks
 wrong. It carries its own denominator: cells that called the freeform `exec`
-builtin with no **manifest** calls lifted out of its source, over the cells that
+builtin and hold no **manifest** row from inside its program (neither a call
+site lifted out of its source nor the engine's record of a settled call), over the cells that
 called it at all. Three readings, none separable from the rows — the program
 called no manifest tool worth a row, the lift no longer matches the engine's
 manifest calling idiom, or the call was an ordinary shell call spelled the same

@@ -13562,8 +13562,8 @@ def tool_reach_command(
         bool,
         typer.Option(
             "--check",
-            help="Exit 1 when any actor stopped reaching a tool family; "
-            "exit 3 when no actor has cells enough to judge.",
+            help="Exit 1 when any actor stopped reaching a tool family or at least "
+            "half its calls there failed; exit 3 when no actor has cells enough to judge.",
         ),
     ] = False,
 ) -> None:
@@ -13577,12 +13577,19 @@ def tool_reach_command(
     ``tool_reach.TOOL_REACH_MIN_CELLS`` cells or more is ``stopped`` where the
     actor's earlier cells reached it in at least
     ``tool_reach.TOOL_REACH_HISTORY_RATE`` of them, and ``silent`` where they
-    did not; a zero over fewer cells is ``thin`` and is not evidence. Only
-    ``stopped`` is an alarm. Reads ``data/`` only, so it runs offline.
+    did not; a zero over fewer cells is ``thin`` and is not evidence. A call
+    the engine logged as an error reaches nothing, and a family where at least
+    ``tool_reach.TOOL_REACH_FAILING_RATE`` of the calls with a logged outcome
+    in the window's last ``tool_reach.TOOL_REACH_FAILING_DAYS`` days failed
+    (over ``tool_reach.TOOL_REACH_FAILING_MIN_CALLS`` such calls or more, the
+    failed ones in ``tool_reach.TOOL_REACH_FAILING_MIN_CELLS`` cells or more)
+    is ``failing``. ``stopped`` and ``failing`` are the alarms. Reads ``data/``
+    only, so it runs offline.
 
-    A stopped family is a prompt to read one cell's engine log, not a
-    diagnosis: the log records calls, so it cannot tell a tool that is no
-    longer offered from one that is declined or blocked.
+    A stopped or failing family is a prompt to read one cell's engine log, not
+    a diagnosis: the log records calls and keeps no error text, so it cannot
+    tell a tool that is no longer offered from one that is declined or
+    blocked, nor say why a call failed.
     """
     last: date | None = None
     if as_of is not None:
@@ -13599,11 +13606,12 @@ def tool_reach_command(
     typer.echo(
         f"tool-reach: {sum(e.cells for e in reach.actors)} cell(s), "
         f"{len(reach.actors)} actor(s), {len(reach.stopped)} stopped pair(s), "
+        f"{len(reach.failing)} failing pair(s), "
         f"{len(reach.silent)} silent pair(s), "
         f"{reach.unreadable} unreadable log(s) skipped",
         err=True,
     )
-    if check and reach.stopped:
+    if check and reach.alarmed:
         raise typer.Exit(1)
     if check and not reach.judged:
         # No verdict rather than a clean one: a caller that closes an alarm on
@@ -13663,7 +13671,9 @@ def tool_probe_check_command(
     The assertion of a tool probe: an invocation asked to call each kind of
     tool once (the open web, the manifest tools, the shell, ``fedcourts
     query``) must leave a call in each family of ``tool_reach.FAMILIES``.
-    Prints one line per family and exits 1 naming the families with none.
+    A call the engine logged as an error does not count, nor a manifest call
+    whose answer never reached the log. Prints one line per family and exits 1
+    naming the families with none.
     Reads the one file and nothing else.
     """
     try:
@@ -27785,8 +27795,10 @@ def mcp_integration_check(
     snapshots and is captured by hand at pin time, so this is what stops a
     version bump from leaving it silently wrong.
 
-    ``--server websearch`` probes the web search sidecar instead and adds one
-    billed search through it, which is the only step that reaches the search
+    ``--server websearch`` probes the web search sidecar instead. It fails
+    unless the search tool is advertised as read-only, since a headless Codex
+    cell is refused any tool it would have to ask about, and it adds one
+    billed search through the sidecar, which is the only step that reaches the search
     provider: it fails when the provider refuses the request (an HTTP 4xx: a
     wrong request shape or a wrong key) or no result comes back, and passes
     with a ``NOT VERIFIED`` detail and a workflow warning when the sidecar
@@ -27795,8 +27807,8 @@ def mcp_integration_check(
 
     Exits 2 when the endpoint cannot be probed at all or ``--server`` names no
     sidecar (a setup problem), 1 when the protocol disappoints (no server
-    name, no tools), the manifest has drifted from the server, the search
-    fails, or the budget blows.
+    name, no tools), the manifest has drifted from the server, the search tool
+    would need an approval, the search fails, or the budget blows.
     """
     if server not in mcp.SIDECAR_PORTS:
         typer.echo(f"--server {server!r} is not one of {sorted(mcp.SIDECAR_PORTS)}", err=True)
@@ -27813,7 +27825,9 @@ def mcp_integration_check(
             }
         )
     call = None
+    headless: list[str] = []
     if server == ids.WEB_SEARCH_SERVER_ID:
+        headless = [web_search.WEB_SEARCH_TOOL]
         call = integration_check.McpToolCall(
             tool=web_search.WEB_SEARCH_TOOL,
             arguments={"query": web_search.PROBE_QUERY, "max_results": 3},
@@ -27825,6 +27839,7 @@ def mcp_integration_check(
             budget_seconds=budget_seconds,
             expected_tools=expected,
             call=call,
+            headless_tools=headless,
         )
     except integration_check.McpProbeError as exc:
         typer.echo(str(exc), err=True)

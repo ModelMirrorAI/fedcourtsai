@@ -285,9 +285,10 @@ def test_the_registry_gives_the_scotus_predictors_the_one_tool() -> None:
 )
 def test_a_sidecar_search_counts_as_web_reach_not_courtlistener(tool: str) -> None:
     assert tool_reach.call_families(RetrievalCall(tool=tool, query="q")) == {"web", "websearch"}
-    # A refused or failed search still shows the route was wired, not that it answered.
+    # A search the engine marked failed reached nothing, though it was made there.
     failed = RetrievalCall(tool=tool, query="q", result_capture="captured", result_status="error")
-    assert tool_reach.call_families(failed) == {"web"}
+    assert tool_reach.call_families(failed) == set()
+    assert tool_reach.call_kinds(failed) == {"web", "websearch"}
     assert tool_reach.call_families(RetrievalCall(tool="mcp__courtlistener__search")) == {
         "courtlistener"
     }

@@ -65,6 +65,20 @@ import httpx
 
 WEB_SEARCH_TOOL: Final = "web_search"
 
+WEB_SEARCH_TOOL_ANNOTATIONS: Final[dict[str, bool]] = {
+    "readOnlyHint": True,
+    "destructiveHint": False,
+    "openWorldHint": True,
+}
+"""What the tool says of itself in ``tools/list``: it changes nothing anywhere
+and it reaches the open web. The hints are the tool's own description, and one
+engine acts on them: a headless Codex session runs an MCP tool without asking
+only when the tool is marked read-only (:func:`fedcourtsai.mcp.codex_asks_approval`),
+and a call it would ask about is cancelled before it reaches this server, since
+a cell has nobody to ask. An unmarked tool is therefore one Codex cells are
+offered and can never use. The integration probe holds the running server to
+these hints."""
+
 WEB_SEARCH_DEPENDENCY_GROUP: Final = "sidecar"
 """The ``pyproject.toml`` dependency group that carries the MCP server library."""
 
@@ -393,7 +407,11 @@ def serve(*, port: int, bound: SearchBound) -> None:  # pragma: no cover - needs
     )
     server = FastMCP("fedcourts-web-search")
 
-    @server.tool(name=WEB_SEARCH_TOOL, description=_TOOL_DESCRIPTION)  # type: ignore[untyped-decorator,unused-ignore]
+    @server.tool(  # type: ignore[untyped-decorator,unused-ignore]
+        name=WEB_SEARCH_TOOL,
+        description=_TOOL_DESCRIPTION,
+        annotations=dict(WEB_SEARCH_TOOL_ANNOTATIONS),
+    )
     def web_search(query: str, max_results: int = WEB_SEARCH_DEFAULT_RESULTS) -> dict[str, object]:
         answer = service.search(query, max_results)
         if "error" in answer:

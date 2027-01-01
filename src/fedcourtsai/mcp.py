@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Mapping
 
 from .ids import WEB_SEARCH_SERVER_ID
 from .schemas import McpServerConfig
@@ -317,6 +318,33 @@ def codex_mcp_config(
             lines.append(f"env = {{ {pairs} }}")
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks) + "\n"
+
+
+def codex_asks_approval(annotations: Mapping[str, object] | None) -> bool:
+    """Whether a Codex session asks before running an MCP tool with these hints.
+
+    The rule the pinned Codex CLI applies to a server its config gives no
+    approval mode, which is every server :func:`codex_mcp_config` emits. A tool
+    marked ``readOnlyHint`` runs. Any other runs only when it is marked both
+    non-destructive and closed-world, and a hint a tool leaves out counts as
+    the risky value, so a tool with no annotations is asked about.
+
+    A cell is headless, so "asked about" means cancelled: the engine answers
+    the call itself, before the server hears of it, and the model reads that
+    the tool needs an approval nobody can give. A tool a server does not mark
+    read-only is refused the same way, a side effect nothing here checks or
+    relies on: what keeps a cell from writing through a server is the scope of
+    that server's credential (``docs/security.md``). A tool a cell is meant to
+    use must therefore say it is read-only, and ``mcp-integration-check`` holds
+    the web search sidecar to that with this predicate. The rule is the
+    engine's, read from its source at the pin in ``engines/codex``, and the
+    code-mode canary in ``tests/test_retrieval.py`` names it among what a CLI
+    bump re-checks.
+    """
+    hints = annotations or {}
+    if hints.get("readOnlyHint") is True:
+        return False
+    return hints.get("destructiveHint") is not False or hints.get("openWorldHint") is not False
 
 
 def _gemini_entry(server: McpServerConfig, http_urls: dict[str, str]) -> dict[str, object]:
