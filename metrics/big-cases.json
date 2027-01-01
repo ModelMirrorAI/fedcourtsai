@@ -1,12 +1,12 @@
 {
-  "cases": 507,
+  "cases": 508,
   "cases_at_court_next_conference": 74,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 472,
+      "cases": 473,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1518,
+  "current_reads": 1521,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -11265,7 +11265,12 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-03-02",
+          "kind": "argument"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.9,
       "score_min": 0.6,
@@ -26814,6 +26819,129 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Griffith",
+      "caption": "Ezra Griffith v. United States",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000813",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "The underlying question (Second Amendment limits on the federal felon-in-possession ban) is nationally important and recurring, but this vehicle is an unpublished affirmance resting on circuit precedent with a robbery-type predicate, one of many near-identical petitions.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261231T170650Z"
+        },
+        {
+          "big_case_rationale": "A rule on when federal law may permanently disarm people with felony convictions could reshape prosecutions nationwide, though a ruling confined to attempted robbery would reach fewer cases.",
+          "big_case_score": 0.78,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261231T170650Z"
+        },
+        {
+          "big_case_rationale": "A merits ruling on 18 U.S.C. \u00a7 922(g)(1) would govern the nation's highest-volume federal firearm offense and address a nine-circuit split, though Griffith's attempted-robbery and weapon-possession predicates could allow a narrow dangerousness affirmance.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261231T170650Z"
+        }
+      ],
+      "docket_id": 9026000813,
+      "docket_number": "26-813",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-813.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The underlying question (Second Amendment limits on the federal felon-in-possession ban) is nationally important and recurring, but this vehicle is an unpublished affirmance resting on circuit precedent with a robbery-type predicate, one of many near-identical petitions.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000813/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261231T170650Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000813/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261231T170650Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.012,
+              "run_id": "20261231T170650Z"
+            },
+            {
+              "big_case_rationale": "A rule on when federal law may permanently disarm people with felony convictions could reshape prosecutions nationwide, though a ruling confined to attempted robbery would reach fewer cases.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000813/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261231T170650Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000813/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261231T170650Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.037,
+              "run_id": "20261231T170650Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling on 18 U.S.C. \u00a7 922(g)(1) would govern the nation's highest-volume federal firearm offense and address a nine-circuit split, though Griffith's attempted-robbery and weapon-possession predicates could allow a narrow dangerousness affirmance.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000813/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261231T170650Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000813/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261231T170650Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.008,
+              "run_id": "20261231T170650Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ezra Griffith v. United States"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.6,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-31",
+      "n": 3,
+      "other_party": "United States",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Griffith's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Griffith's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-02-01",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.78,
+      "score_min": 0.3,
+      "score_range": 0.48,
+      "short_caption": "Griffith v. United States",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Herzon",
       "caption": "Noah A. Herzon, et al. v. Robert Arias",
       "caption_event_id": "evt-petition-disposition",
@@ -36751,7 +36879,12 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-02-24",
+          "kind": "argument"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.58,
       "score_min": 0.42,
@@ -45595,12 +45728,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-31",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.58,
       "score_min": 0.25,
@@ -76660,5 +76788,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1484
+  "scored_reads": 1487
 }
