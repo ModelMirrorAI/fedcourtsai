@@ -475,9 +475,10 @@ the same blocks and the same capture tail on a prompt that asks for one
 search through the manifest's web search server (launched for this scenario
 with no date bound, since the probe forecasts nothing), one CourtListener
 search and one shell command running `fedcourts query`, then fails naming any tool family the captured retrieval log holds no
-call in, a call logged as an error not counting (`tool-probe-check`). A Codex
-search is counted only where its answer reached the log: read from the
-engine's own record of settling the call, a search the engine refused to
+call in, a call logged as an error not counting (`tool-probe-check`). A
+manifest call, the search and the CourtListener one alike, is counted only
+where its answer reached the log. For Codex it is read from the
+engine's own record of settling the call: a call the engine refused to
 dispatch is an error, and where the rollout carries no such record the call
 site lifted from the program is `unobserved` and is not a reach either. The verdict is the harness's reading of the
 engine log, never the model's account of what it called. It is dispatch-only
