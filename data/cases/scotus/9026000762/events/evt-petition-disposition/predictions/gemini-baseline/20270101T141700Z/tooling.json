@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000762",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document"
+  ],
+  "helpful": [
+    "record/context.json cert_anchor and cert_amicus_line frozen priors",
+    "complete untruncated petition.txt, decision-below.txt, appendix.txt, and lower-court-docket.txt",
+    "record/same-question.json confirming zero overlapping pending petitions",
+    "fedcourts query --docket-number for checking recent cafc JMOL cert denials",
+    "mcp_courtlistener_search_document for verifying Weisgram, Unitherm, Brooke Group, and Krechman"
+  ],
+  "gaps": [
+    "An --originating-court filter on fedcourts query (e.g. --originating-court cafc) would allow direct retrieval of originating-circuit cert priors without looking up docket numbers first"
+  ],
+  "notes": "All provisioned filings and docket entries were complete and untruncated; corpus priors and CourtListener full-text opinion search resolved every doctrinal and procedural check cleanly without needing open-web search."
+}

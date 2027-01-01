@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000762",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "courtlistener search", "courtlistener search_document"],
+  "helpful": ["context.json cert_anchor and cert_amicus_line", "provisioned petition and decision below", "statpack relist-count cut"],
+  "gaps": ["No base-rate cut conditioned on all respondents waiving a response and no response requested", "fedcourts query has no way to find prior petitions from the same lower court or on the same topic"],
+  "notes": "The corpus query added little for this cell; the waiver posture drove the forecast."
+}

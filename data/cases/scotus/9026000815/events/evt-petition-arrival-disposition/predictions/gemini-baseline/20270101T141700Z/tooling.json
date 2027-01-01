@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000815",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned decision-below.txt and frozen cert_anchor / cert_amicus_line in record/context.json",
+    "fedcourts query --docket-number for inspecting petitioner's prior SCOTUS cert denial (No. 22-1188) and conference history",
+    "CourtListener MCP read_document with stat_Unpublished=true search for reading the unpublished prior Fifth Circuit opinions cited in decision-below.txt"
+  ],
+  "gaps": [
+    "A --party or --caption substring filter on fedcourts query for non-merits cert petitions would allow discovering prior SCOTUS petitions by the same litigant directly in the corpus without first finding the docket number via CourtListener"
+  ],
+  "notes": "All tools operated smoothly; ranged corpus reads and CourtListener MCP cached reads responded quickly."
+}
