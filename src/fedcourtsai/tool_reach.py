@@ -28,8 +28,10 @@ The families are the reaches a cell is meant to have:
   search stopped still reads as reaching the web while its cells search
   through the sidecar.
 - ``websearch``: the manifest's own web search server alone
-  (:data:`ids.WEB_SEARCH_SERVER_ID`), and only a call the engine did not log
-  as an error. The sidecar answers a call it cannot serve (no key, a spent
+  (:data:`ids.WEB_SEARCH_SERVER_ID`), and only a call whose answer reached
+  the log and was not an error: a call site lifted from a code-mode program
+  carries no answer, and an engine that refused the call leaves exactly that
+  row. The sidecar answers a call it cannot serve (no key, a spent
   budget, a provider that refused) with a tool error, so a key that expired or
   was never set reads here as a reach that stopped, where ``web`` would count
   the attempt. An actor whose manifest does not list the server reads
@@ -220,7 +222,12 @@ def call_families(call: RetrievalCall) -> set[str]:
         or (call.tool == "exec" and call.query and _CODE_MODE_WEB_CALL.search(call.query))
     ):
         families.add("web")
-    if manifest_web and call.result_status != "error":
+    # A search whose answer never reached the log is not a reach either: the
+    # one way such a row arises is a call site lifted from a code-mode
+    # program, which says the program asked and nothing about whether the
+    # engine ran the call, and an engine that refuses the call leaves exactly
+    # that row.
+    if manifest_web and call.result_status not in ("error", "unobserved"):
         families.add("websearch")
     if manifest_call is not None and not manifest_web:
         families.add("courtlistener")

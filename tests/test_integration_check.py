@@ -50,6 +50,7 @@ from fedcourtsai.integration_check import (
 )
 from fedcourtsai.registry import load_mcp_servers
 from fedcourtsai.schemas import Disposition, EventKind
+from fedcourtsai.web_search import WEB_SEARCH_TOOL_ANNOTATIONS
 
 REMOTE_URL = "s3://test-bucket/store"
 
@@ -492,6 +493,44 @@ def test_mcp_check_fails_on_an_empty_tool_list() -> None:
     assert not report.steps[1].ok and "no tools" in report.steps[1].detail
 
 
+@pytest.mark.parametrize(
+    ("tool", "ok", "needle"),
+    [
+        ({"name": "web_search", "annotations": {"readOnlyHint": True}}, True, "1 tool(s) run"),
+        # No annotations at all: the shape that cancelled every Codex search.
+        ({"name": "web_search"}, False, "would be refused: web_search"),
+        ({"name": "web_search", "annotations": None}, False, "would be refused: web_search"),
+        ({"name": "other", "annotations": {"readOnlyHint": True}}, False, "web_search"),
+    ],
+)
+def test_mcp_check_holds_a_headless_tool_to_its_read_only_mark(
+    tool: dict[str, object], ok: bool, needle: str
+) -> None:
+    class Handler(_FakeMcpHandler):
+        tools: ClassVar[list[dict[str, object]]] = [tool]
+
+    with _mcp_server(Handler) as url:
+        report = run_mcp_check(mcp_url=url, headless_tools=["web_search"])
+    step = next(s for s in report.steps if s.name == "headless approval")
+    assert step.ok is ok and needle in step.detail
+    assert report.ok is ok
+
+
+def test_mcp_cli_fails_a_web_search_tool_codex_would_ask_about() -> None:
+    class Handler(_FakeMcpHandler):
+        tools: ClassVar[list[dict[str, object]]] = [{"name": "web_search"}]
+        call_result: ClassVar[dict[str, object] | None] = {
+            "structuredContent": {"results": [{"title": "t", "url": "https://a.example"}]}
+        }
+
+    with _mcp_server(Handler) as url:
+        result = CliRunner().invoke(
+            app, ["mcp-integration-check", "--server", "websearch", "--url", url]
+        )
+    assert result.exit_code == 1, result.output
+    assert "would be refused: web_search" in result.stdout
+
+
 def test_mcp_check_raises_when_the_sidecar_is_down() -> None:
     with pytest.raises(McpProbeError):
         run_mcp_check(mcp_url="http://127.0.0.1:9/mcp")
@@ -529,7 +568,9 @@ def test_mcp_cli_writes_summary_and_exits_by_verdict(tmp_path: Path) -> None:
 
 def _search_handler(result: dict[str, object]) -> type[_FakeMcpHandler]:
     class Handler(_FakeMcpHandler):
-        tools: ClassVar[list[dict[str, object]]] = [{"name": "web_search"}]
+        tools: ClassVar[list[dict[str, object]]] = [
+            {"name": "web_search", "annotations": dict(WEB_SEARCH_TOOL_ANNOTATIONS)}
+        ]
         call_result: ClassVar[dict[str, object] | None] = result
 
     return Handler

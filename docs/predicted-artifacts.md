@@ -819,6 +819,16 @@ directory without knowing which part is which invites trusting the wrong half.
   row-blind — the calls its program made have no rows of their own — and a
   leakage grading formed on it is read as unassessed rather than clean (*The
   leakage exclusion* in `metrics/README.md`).
+  A manifest call is the exception where the engine's rollout records it
+  settled: Codex writes a completed-item record for each MCP call it
+  dispatched, with the call's arguments and its result or error, and such a
+  call is a row marked `completed_item`: one per invocation, `captured`, with
+  its `result_status` read, `error` included where the engine refused to
+  dispatch the call (a tool it would have had to ask approval for). A log that
+  carries those rows lifts no manifest call site, since the site and the runs
+  of it are the same calls; its builtin and computed sites are lifted as
+  before. A log captured before capture read those records carries lifted
+  manifest rows in their place.
   A lifted row is always `unobserved`: the freeform call returns one
   combined output for its whole program, and nothing says which part of it
   belongs to a given call. A single call *site* is not a single invocation —

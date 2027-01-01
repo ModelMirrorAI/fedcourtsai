@@ -29961,3 +29961,146 @@ freeze commit is recorded here.
   (`docs/process-version.md`): an evaluate cell's input whose bytes move
   under an unchanged digest, with nothing in the committed artifact to say
   so, is dated here. No digest moves and no label is registered.
+- **A Codex cell's web search through the pipeline's server is marked to
+  run from the carrying promotion, and a Codex log reads what each manifest
+  call returned; recorded 2027-01-01.** A change to **what a `codex-baseline`
+  and a `codex-judge` cell can find**, and to **what every Codex retrieval log
+  says of its manifest calls**, both under unchanged digests. It also records
+  that a statement of the `proc-v25` entry did not hold.
+
+  **What was found.** The `proc-v25` entry (dated 2026-12-04) gave every
+  SCOTUS actor the pipeline's web search tool and registered that
+  `codex-baseline` regained an open-web search with it. It did not. The
+  server advertised the tool with no annotations, and the pinned Codex CLI
+  runs an MCP tool without asking only when the tool is marked read-only (or
+  both non-destructive and closed-world), counting a missing hint as the
+  risky value (`core/src/mcp_tool_call.rs`, `requires_mcp_tool_approval`, read
+  at the `rust-v0.180.0` tag). A cell is headless, so the engine answered each
+  such call itself with `MCP tool call cancelled: interactive approval is
+  unavailable in exec mode` and the server never heard of it. The
+  CourtListener server's read tools carry `readOnlyHint=True` in the pinned
+  release's source (`courtlistener-api-client` 1.1.0, under
+  `courtlistener/mcp/tools/`), which under the same rule is why those ran.
+
+  **Measured**, over committed `retrieval_log.json` files at `main`
+  `d391a4e38` with a run id from `20261207T170731Z` (the tool's first run) on,
+  SCOTUS actors only: `codex-baseline` wrote a call to the tool in 59 of its
+  111 cells (69 call sites) and `codex-judge` in 1 of 113 (1). All 60 cells'
+  own `retrieval.md` say, by a keyword read, that the search was cancelled or
+  refused for want of an approval. None of the 111 `codex-baseline` cells
+  logs a search through the engine's own tool, and 17 of them fetched a
+  remote address from the shell. Beside them `claude-baseline` called the
+  tool in 46 of 111 cells (97 calls, all logged `ok`) and `gemini-baseline`
+  in 72 of 111 (468 calls, 466 `ok`, 2 `error`). The `proc-v25` entry
+  measured 0 of 54 `codex-baseline` cells reaching a web tool from
+  2026-11-21 to 2026-12-04; the 15 cells between that span and this one
+  reached none either, and 2 of them fetched by shell. So no measured
+  `codex-baseline` cell from 2026-11-21 to this read had a working open-web
+  search, and the loss that entry dates to 2026-11-18 runs at least to the
+  carrying promotion.
+
+  **What the committed figures said meanwhile.** Each Codex call was a row
+  lifted from program text, `unobserved`. The daily tool-reach report counted
+  it as a `websearch` reach (38 of the 72 `codex-baseline` cells from
+  2026-12-08, `fedcourts tool-reach --days 25 --as-of 2027-01-01` before this
+  change), and the `proc-v25` entry's own effect checks passed on those rows.
+  The web search spend estimate for 2026-12 counts the 70 cancelled calls as
+  searches, 638 where at most 568 reached the provider, about $0.56 over.
+
+  **What changes.**
+  - *The tool says what it is.* The web search server advertises its tool as
+    read-only, non-destructive and open-world
+    (`web_search.WEB_SEARCH_TOOL_ANNOTATIONS`). The manifest entry, the
+    pinned library, both prompts, the per-cell budget and the replay bound
+    are unchanged.
+  - *A Codex log reads the engine's own record of a manifest call.* By the
+    CLI's source at the pin, a rollout records each MCP call the engine
+    settled as a completed item with its arguments and its result or error.
+    Capture mints such a call as a row with `call_source` `completed_item`:
+    one per invocation, `captured`, its `result_status` read, `error` where
+    the engine refused the call. A tool with such a record has no call site
+    lifted from program text; a manifest tool without one keeps its lifted
+    sites. This reaches every Codex actor's log, `codex-trial` and the two
+    Codex judges included, not only the two that carry the search tool.
+  - *A search with no answer in the log is not a reach.* `tool-reach` and the
+    tool probe count a call to the search server only where its answer
+    reached the log and was not an error, so the lifted rows of the measured
+    span read as no reach from this change on, in the window and in the
+    window before it. The spend estimate's rule is unchanged.
+  - *The probe holds the mark.* `mcp-integration-check --server websearch`
+    fails unless the tool is advertised so that a headless Codex cell runs it.
+
+  **What is not verified at registration.** No Codex session has called the
+  marked tool, and no rollout holding a settled MCP call has been read: the
+  approval rule and the record's shape are read from the CLI's source, the
+  record's wrapping event from a staging smoke's item shapes (run
+  52006486853, which made no MCP call), and the mark from a `tools/list`
+  against the server under the locked library. So that a Codex cell's search
+  runs after the carrying merge, and that its log carries `completed_item`
+  rows, are expectations. The first effect check below settles both, and
+  until it has passed nothing here is read as saying a Codex cell can search.
+  Where the record is absent capture lifts call sites as before, and a
+  search then reads as no reach though it may have run.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell can read under unchanged digests, so it is composition
+  and not a cut: the pooled default and the paired figure keep both sides and
+  list each engine's `n` before and after.
+  - **The registry row** is `codex-web-search-runs`: `codex-baseline` alone,
+    since only its reach is meant to change (`codex-trial` does not carry the
+    tool), reach `all`, not gradual. It is registered **pending** in the
+    change's own PR (`fedcourts register-boundary`), under the 2026-10-14
+    merge-stamping declaration. Its `merge` and `at` stay null until the
+    promotion merge that carries it to `main` stamps them
+    (`promotion-record`); until then it is left out of
+    `process_version.HARNESS_BOUNDARIES`, so no cell has a side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: a
+    `codex-judge` cell after the carrying merge is meant to search where an
+    earlier one could not, and a judge grading a Codex predictor's cell
+    provisioned after it, `codex-trial`'s included, is handed a retrieval log
+    whose manifest rows can carry results and document dates where an
+    earlier one's were `unobserved`. A movement in a Codex predictor's
+    leakage-suspected rate across the carrying merge is a capture change
+    before it is anything else.
+
+  **Pre-registered.** No direction of skill movement is predicted. A
+  movement in `codex-baseline`'s record in **either** direction across this
+  boundary may not be read as a model effect. For codex the `proc-v25` edge
+  carried the prompt changes and an offered tool that could not run; if the
+  first effect check below passes, the edge between no open-web search and
+  the shared one is this boundary. A comparison of the three predictors over
+  cells from 2026-11-21 to the carrying merge compares two engines that could
+  search the open web with one that could not, and says so. A Codex manifest
+  call count pooled across this boundary pools call sites with invocations;
+  its throttle figure has no denominator over the lifted stretch and resumes
+  after it; each says so.
+
+  **What does not move.** No digest, no label, no base rate, no membership
+  rule and no scored value. No committed prediction, grading or retrieval log
+  is rewritten.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - in the first `codex-baseline` cell committed after the carrying merge
+    whose `retrieval.md` names a web search, `jq '[.calls[] | select(.tool ==
+    "mcp__websearch__web_search") | [.call_source, .result_status]] | unique'
+    retrieval_log.json` includes `["completed_item","ok"]` and no
+    `code_mode_source` pair, and the note reports results; the
+    `engine-tool-smoke` codex leg dispatched from `main` is the same reading
+    without waiting for a cell;
+  - `uv run pytest tests/test_mcp.py tests/test_integration_check.py -k
+    "asks_approval or headless or codex_would_ask"` and `uv run pytest
+    tests/test_retrieval.py -k "settled"` are green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('codex-web-search-runs' in {b.name for b in H})"` prints `True`.

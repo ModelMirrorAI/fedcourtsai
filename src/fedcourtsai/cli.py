@@ -27785,8 +27785,10 @@ def mcp_integration_check(
     snapshots and is captured by hand at pin time, so this is what stops a
     version bump from leaving it silently wrong.
 
-    ``--server websearch`` probes the web search sidecar instead and adds one
-    billed search through it, which is the only step that reaches the search
+    ``--server websearch`` probes the web search sidecar instead. It fails
+    unless the search tool is advertised as read-only, since a headless Codex
+    cell is refused any tool it would have to ask about, and it adds one
+    billed search through the sidecar, which is the only step that reaches the search
     provider: it fails when the provider refuses the request (an HTTP 4xx: a
     wrong request shape or a wrong key) or no result comes back, and passes
     with a ``NOT VERIFIED`` detail and a workflow warning when the sidecar
@@ -27795,8 +27797,8 @@ def mcp_integration_check(
 
     Exits 2 when the endpoint cannot be probed at all or ``--server`` names no
     sidecar (a setup problem), 1 when the protocol disappoints (no server
-    name, no tools), the manifest has drifted from the server, the search
-    fails, or the budget blows.
+    name, no tools), the manifest has drifted from the server, the search tool
+    would need an approval, the search fails, or the budget blows.
     """
     if server not in mcp.SIDECAR_PORTS:
         typer.echo(f"--server {server!r} is not one of {sorted(mcp.SIDECAR_PORTS)}", err=True)
@@ -27813,7 +27815,9 @@ def mcp_integration_check(
             }
         )
     call = None
+    headless: list[str] = []
     if server == ids.WEB_SEARCH_SERVER_ID:
+        headless = [web_search.WEB_SEARCH_TOOL]
         call = integration_check.McpToolCall(
             tool=web_search.WEB_SEARCH_TOOL,
             arguments={"query": web_search.PROBE_QUERY, "max_results": 3},
@@ -27825,6 +27829,7 @@ def mcp_integration_check(
             budget_seconds=budget_seconds,
             expected_tools=expected,
             call=call,
+            headless_tools=headless,
         )
     except integration_check.McpProbeError as exc:
         typer.echo(str(exc), err=True)

@@ -712,6 +712,284 @@ def test_codex_code_mode_lifts_a_nested_manifest_call(tmp_path: Path) -> None:
     assert freeform.retrieved_doc_date == "2024-01-02"
 
 
+def _settled_mcp_event(
+    tool: str,
+    arguments: dict[str, object],
+    *,
+    server: str = "websearch",
+    item_id: str = "mcp-1",
+    result: dict[str, object] | None = None,
+    error: str | None = None,
+) -> dict[str, object]:
+    """The rollout record of an MCP call the engine settled, as codex writes it."""
+    item: dict[str, object] = {
+        "type": "McpToolCall",
+        "id": item_id,
+        "server": server,
+        "tool": tool,
+        "arguments": arguments,
+        "status": "failed" if error is not None else "completed",
+    }
+    if result is not None:
+        item["result"] = result
+    if error is not None:
+        item["error"] = {"message": error}
+    return {"type": "item_completed", "thread_id": "t", "turn_id": "u", "item": item}
+
+
+def _codex_event_rollout(tmp_path: Path, *records: tuple[str, dict[str, object]]) -> Path:
+    """A one-session rollout of ``(record type, payload)`` pairs, in order."""
+    rollout = tmp_path / "sessions" / "2026" / "07" / "10" / "rollout-2026-07-10T12-00-00.jsonl"
+    rollout.parent.mkdir(parents=True, exist_ok=True)
+    rollout.write_text(
+        "\n".join(
+            json.dumps({"timestamp": f"2026-07-10T12:00:{i:02d}Z", "type": kind, "payload": body})
+            for i, (kind, body) in enumerate(records)
+        )
+    )
+    return tmp_path / "sessions"
+
+
+_SEARCH_PROGRAM = (
+    "let o=await tools.mcp__websearch__web_search({query,max_results:6});"
+    + 'text(o.structuredContent||o.content);text((await tools.exec_command({cmd:"ls"})).output)'
+)
+_CANCELLED = "MCP tool call cancelled: interactive approval is unavailable in exec mode"
+
+
+def test_codex_settled_mcp_call_records_a_cancelled_search_as_an_error(tmp_path: Path) -> None:
+    # The engine refuses a call it would have to ask about before the server
+    # hears of it, and records the refusal on the call. Read from the program
+    # alone the row says a search was made; read from the engine's record it
+    # says the search failed.
+    call, output = _code_mode_call(_SEARCH_PROGRAM, _CANCELLED)
+    sessions = _codex_event_rollout(
+        tmp_path,
+        ("response_item", call),
+        (
+            "event_msg",
+            _settled_mcp_event("web_search", {"query": "Hembree petition"}, error=_CANCELLED),
+        ),
+        ("response_item", output),
+    )
+    rows = parse_codex_retrieval(sessions)
+
+    assert [(row.tool, row.call_source) for row in rows] == [
+        ("exec", "transcript_item"),
+        # The builtin site is still lifted; the manifest site is not, because
+        # the engine's record stands for it.
+        ("exec_command", "code_mode_source"),
+        ("mcp__websearch__web_search", "completed_item"),
+    ]
+    search = rows[-1]
+    assert search.query == "Hembree petition"
+    assert search.result_capture == "captured"
+    assert search.result_status == "error"
+    assert search.result_digest is not None
+    assert search.timestamp == "2026-07-10T12:00:01Z"
+    assert not collect.code_mode_lift_blind(rows)
+
+
+def test_codex_settled_mcp_call_records_what_a_search_returned(tmp_path: Path) -> None:
+    call, output = _code_mode_call(_SEARCH_PROGRAM, "ok")
+    result: dict[str, object] = {
+        "content": [{"type": "text", "text": '{"results": [{"dateFiled": "2026-11-03"}]}'}],
+        "isError": False,
+    }
+    sessions = _codex_event_rollout(
+        tmp_path,
+        ("response_item", call),
+        ("event_msg", _settled_mcp_event("web_search", {"query": "q"}, result=result)),
+        ("response_item", output),
+    )
+    search = parse_codex_retrieval(sessions)[-1]
+
+    assert search.call_source == "completed_item"
+    assert (search.result_capture, search.result_status) == ("captured", "ok")
+    assert search.retrieved_doc_date == "2026-11-03"
+
+
+def test_codex_settled_mcp_calls_count_invocations_not_call_sites(tmp_path: Path) -> None:
+    # One site in a loop, run three times: three settled calls, three rows, and
+    # no fourth for the site itself.
+    source = "for (const q of qs) await tools.mcp__courtlistener__search({q});"
+    call, output = _code_mode_call(source, "ok")
+    events = [
+        (
+            "event_msg",
+            _settled_mcp_event(
+                "search",
+                {"q": f"q{i}"},
+                server="courtlistener",
+                item_id=f"m{i}",
+                result={"content": []},
+            ),
+        )
+        for i in range(3)
+    ]
+    sessions = _codex_event_rollout(
+        tmp_path, ("response_item", call), *events, ("response_item", output)
+    )
+    rows = parse_codex_retrieval(sessions)
+
+    manifest = [row for row in rows if normalize_call(row.tool) == "courtlistener.search"]
+    assert [row.query for row in manifest] == ["q0", "q1", "q2"]
+    assert all(row.call_source == "completed_item" for row in manifest)
+
+
+def test_codex_settled_mcp_call_reads_a_server_flagged_error_and_a_throttle(
+    tmp_path: Path,
+) -> None:
+    flagged: dict[str, object] = {"content": [{"type": "text", "text": "boom"}], "isError": True}
+    throttled: dict[str, object] = {
+        "content": [{"type": "text", "text": "Rate limit exceeded: HTTP 429: slow down."}],
+        "isError": True,
+    }
+    sessions = _codex_event_rollout(
+        tmp_path,
+        ("event_msg", _settled_mcp_event("web_search", {"query": "a"}, result=flagged)),
+        (
+            "event_msg",
+            _settled_mcp_event(
+                "search", {"q": "b"}, server="courtlistener", item_id="m2", result=throttled
+            ),
+        ),
+    )
+    first, second = parse_codex_retrieval(sessions)
+    assert first.result_status == "error"
+    assert second.result_status == "throttled"
+
+
+def test_codex_settled_mcp_event_is_not_minted_beside_the_item_it_describes(
+    tmp_path: Path,
+) -> None:
+    # A call the model made as an item of its own is logged as that item and
+    # again as the engine's settled record of it; the shared id makes it one row.
+    sessions = _codex_event_rollout(
+        tmp_path,
+        (
+            "response_item",
+            {
+                "type": "function_call",
+                "name": "mcp__websearch__web_search",
+                "call_id": "call-9",
+                "arguments": '{"query": "q"}',
+            },
+        ),
+        (
+            "event_msg",
+            _settled_mcp_event(
+                "web_search", {"query": "q"}, item_id="call-9", result={"content": []}
+            ),
+        ),
+        ("response_item", {"type": "function_call_output", "call_id": "call-9", "output": "[]"}),
+    )
+    rows = parse_codex_retrieval(sessions)
+    assert [(row.tool, row.call_source) for row in rows] == [
+        ("mcp__websearch__web_search", "transcript_item")
+    ]
+
+
+def test_codex_item_call_takes_the_failure_its_settled_record_carries(tmp_path: Path) -> None:
+    # A direct call the engine refused: the paired output has no error flag,
+    # so only the settled record says the call failed.
+    sessions = _codex_event_rollout(
+        tmp_path,
+        (
+            "response_item",
+            {
+                "type": "function_call",
+                "name": "mcp__websearch__web_search",
+                "call_id": "call-9",
+                "arguments": '{"query": "q"}',
+            },
+        ),
+        (
+            "event_msg",
+            _settled_mcp_event("web_search", {"query": "q"}, item_id="call-9", error=_CANCELLED),
+        ),
+        (
+            "response_item",
+            {"type": "function_call_output", "call_id": "call-9", "output": _CANCELLED},
+        ),
+    )
+    (row,) = parse_codex_retrieval(sessions)
+    assert (row.call_source, row.result_status) == ("transcript_item", "error")
+
+
+def test_codex_settled_record_sharing_the_program_call_id_is_still_a_row(
+    tmp_path: Path,
+) -> None:
+    # The freeform parent is never the MCP call, so its id hides no record.
+    call, output = _code_mode_call(_SEARCH_PROGRAM, "ok", call_id="p1")
+    sessions = _codex_event_rollout(
+        tmp_path,
+        ("response_item", call),
+        (
+            "event_msg",
+            _settled_mcp_event("web_search", {"query": "q"}, item_id="p1", result={"content": []}),
+        ),
+        ("response_item", output),
+    )
+    rows = parse_codex_retrieval(sessions)
+    assert ("mcp__websearch__web_search", "completed_item") in [
+        (row.tool, row.call_source) for row in rows
+    ]
+
+
+def test_codex_lift_keeps_a_manifest_site_the_engine_recorded_nothing_for(
+    tmp_path: Path,
+) -> None:
+    # Two manifest tools in one program, a settled record for one of them: the
+    # other keeps its lifted site, so a call is never dropped for want of a record.
+    source = (
+        "await tools.mcp__websearch__web_search({query});"
+        + "await tools.mcp__courtlistener__search({q});"
+    )
+    call, output = _code_mode_call(source, "ok")
+    sessions = _codex_event_rollout(
+        tmp_path,
+        ("response_item", call),
+        ("event_msg", _settled_mcp_event("web_search", {"query": "q"}, result={"content": []})),
+        ("response_item", output),
+    )
+    rows = parse_codex_retrieval(sessions)
+    assert [(row.tool, row.call_source) for row in rows] == [
+        ("exec", "transcript_item"),
+        ("mcp__courtlistener__search", "code_mode_source"),
+        ("mcp__websearch__web_search", "completed_item"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        # Another kind of item: a command the program ran.
+        {"type": "CommandExecution", "id": "x", "command": ["ls"], "status": "completed"},
+        # An MCP call with nothing settled on it.
+        {"type": "McpToolCall", "id": "x", "server": "websearch", "tool": "web_search"},
+        # One that names no server.
+        {"type": "McpToolCall", "id": "x", "tool": "web_search", "result": {"content": []}},
+    ],
+)
+def test_codex_rollout_without_a_settled_mcp_call_keeps_the_lift(
+    tmp_path: Path, item: dict[str, object]
+) -> None:
+    call, output = _code_mode_call(_SEARCH_PROGRAM, "ok")
+    sessions = _codex_event_rollout(
+        tmp_path,
+        ("response_item", call),
+        ("event_msg", {"type": "item_completed", "item": item}),
+        ("response_item", output),
+    )
+    rows = parse_codex_retrieval(sessions)
+    assert [(row.tool, row.call_source, row.result_status) for row in rows] == [
+        ("exec", "transcript_item", "ok"),
+        ("mcp__websearch__web_search", "code_mode_source", "unobserved"),
+        ("exec_command", "code_mode_source", "unobserved"),
+    ]
+
+
 def test_codex_code_mode_refuses_to_attribute_one_output_to_several_calls(
     tmp_path: Path,
 ) -> None:
@@ -1212,13 +1490,23 @@ def test_the_code_mode_literals_are_confirmed_for_the_pinned_codex_version() -> 
         f"`mcp__<server>__<tool>` (_CODE_MODE_CALL_RE); (3) the builtins that object "
         f"exposes are still the ones _CODE_MODE_BUILTIN_RE enumerates; (4) a tool the "
         f"surface holds back is still called by index, `tools[<name>](` "
-        f"(_CODE_MODE_INDEX_RE). Then dispatch the "
+        f"(_CODE_MODE_INDEX_RE); (5) the rollout still records a settled MCP call as an "
+        f"`item_completed` event whose item is a `McpToolCall` with `server`, `tool`, "
+        f"`arguments`, `status` and a `result` or an `error` (_codex_completed_mcp_item), "
+        f"and an unannotated MCP tool is still refused under the rule "
+        f"`mcp.codex_asks_approval` mirrors, neither looser nor tighter (a looser rule would "
+        f"run a server's unmarked write tools). The item's type spelling is in the "
+        f"CLI's source only: the item-shapes artifact shows keys, never a value. A "
+        f"session in the CLI's legacy history mode writes `mcp_tool_call_end` instead, "
+        f"which capture does not read. Then dispatch the "
         f"integration `engine-smoke` scenario and read its codex item-shapes artifact "
         f"(`fedcourts codex-item-shapes`), which is what shows a real rollout still "
         f"parses. A rename left unchecked reads as a codex that made no manifest calls."
     )
     # The literals themselves, so a change on the parser's side is the same
     # deliberate act as a change of pin rather than a quiet edit.
+    assert retrieval._CODEX_COMPLETED_EVENT == "item_completed"
+    assert retrieval._CODEX_COMPLETED_MCP_ITEM == "mcptoolcall"
     assert retrieval._CODEX_CODE_MODE_TOOL == "exec"
     assert collect.CODE_MODE_PARENT_TOOL == retrieval._CODEX_CODE_MODE_TOOL
     assert retrieval._CODE_MODE_CALL_RE.pattern.startswith(r"\btools\.(mcp__")

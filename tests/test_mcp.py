@@ -14,6 +14,7 @@ from fedcourtsai.mcp import (
     _COURTLISTENER_MCP_HTTP_SHIM_TEMPLATE,
     CODEX_CELL_PERMISSION_PROFILE,
     claude_mcp_config,
+    codex_asks_approval,
     codex_mcp_config,
     gemini_mcp_settings,
     http_sidecar_launch,
@@ -21,6 +22,7 @@ from fedcourtsai.mcp import (
 )
 from fedcourtsai.registry import load_mcp_servers, load_predictors, resolve_mcp_servers
 from fedcourtsai.schemas import McpServerConfig
+from fedcourtsai.web_search import WEB_SEARCH_TOOL_ANNOTATIONS
 
 runner = CliRunner()
 
@@ -325,3 +327,34 @@ def test_cli_mcp_config_http_url_rejects_unknown_server_id() -> None:
     )
     assert result.exit_code == 2
     assert "names no resolved manifest server" in result.stderr
+
+
+@pytest.mark.parametrize(
+    ("annotations", "asks"),
+    [
+        (None, True),
+        ({}, True),
+        ({"readOnlyHint": True}, False),
+        # Read-only wins over every other hint.
+        ({"readOnlyHint": True, "destructiveHint": True, "openWorldHint": True}, False),
+        ({"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}, False),
+        ({"destructiveHint": False, "openWorldHint": False}, False),
+        # A missing hint counts as the risky value.
+        ({"destructiveHint": False}, True),
+        ({"openWorldHint": False}, True),
+        ({"destructiveHint": False, "openWorldHint": True}, True),
+        ({"destructiveHint": True, "openWorldHint": False}, True),
+        # Only a real boolean marks a tool read-only.
+        ({"readOnlyHint": "true"}, True),
+    ],
+)
+def test_codex_asks_approval_follows_the_engine_rule(
+    annotations: dict[str, object] | None, asks: bool
+) -> None:
+    assert codex_asks_approval(annotations) is asks
+
+
+def test_the_web_search_tool_runs_in_a_headless_codex_cell() -> None:
+    assert not codex_asks_approval(WEB_SEARCH_TOOL_ANNOTATIONS)
+    # It reaches the open web and says so; only the read-only mark lets it run.
+    assert WEB_SEARCH_TOOL_ANNOTATIONS["openWorldHint"] is True

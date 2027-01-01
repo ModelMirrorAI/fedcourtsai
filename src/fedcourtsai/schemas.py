@@ -3811,7 +3811,7 @@ class RetrievalCall(_Strict):
         "only new logs; any rollup pools whatever predicate each log was minted under.",
     )
 
-    call_source: Literal["transcript_item", "code_mode_source"] | None = Field(
+    call_source: Literal["transcript_item", "code_mode_source", "completed_item"] | None = Field(
         default=None,
         description="Where capture read the CALL itself from — the provenance of the row, "
         "not of its result. `transcript_item` is the ordinary case: the engine logged a "
@@ -3854,7 +3854,18 @@ class RetrievalCall(_Strict):
         "engine that lifts it. Null on records written before the field existed: "
         "provenance-unknown — and on a code-mode engine's log a null also marks a record "
         "whose calls inside the program have no rows of their own (row-blind: only the "
-        "wrapping call's head slice of program text and combined output were captured).",
+        "wrapping call's head slice of program text and combined output were captured). "
+        "`completed_item` means the row is the ENGINE'S OWN RECORD of a manifest call it "
+        "dispatched and settled, which a Codex rollout writes for each such call, a call "
+        "made from inside a code-mode program included. It is one row per INVOCATION, "
+        "not per call site, and it carries that call's own answer, so unlike a lifted "
+        "row it is `captured` and its `result_status` is read: `error` where the engine "
+        "marked the call failed or answered it with an error of its own, which is how a "
+        "call the engine refused to dispatch is recorded (a tool it would have had to "
+        "ask approval for, in a cell with nobody to ask). On a log that carries such "
+        "rows no manifest call site is lifted, since the site and the runs of it are the "
+        "same calls; builtin and computed sites are lifted as before. A log captured "
+        "before capture read these records carries lifted manifest rows in their place.",
     )
 
     @model_validator(mode="after")
