@@ -30085,8 +30085,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2027-01-01` (merge
+  commit `eb31b50ca616c6c55ceccb16772fdb6868aae19e`, merged `2027-01-01T17:53:29Z`).
 
   The runnable effect check once it is live:
   - in the first `codex-baseline` cell committed after the carrying merge
