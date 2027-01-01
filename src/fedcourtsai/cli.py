@@ -13562,8 +13562,8 @@ def tool_reach_command(
         bool,
         typer.Option(
             "--check",
-            help="Exit 1 when any actor stopped reaching a tool family; "
-            "exit 3 when no actor has cells enough to judge.",
+            help="Exit 1 when any actor stopped reaching a tool family or at least "
+            "half its calls there failed; exit 3 when no actor has cells enough to judge.",
         ),
     ] = False,
 ) -> None:
@@ -13577,12 +13577,18 @@ def tool_reach_command(
     ``tool_reach.TOOL_REACH_MIN_CELLS`` cells or more is ``stopped`` where the
     actor's earlier cells reached it in at least
     ``tool_reach.TOOL_REACH_HISTORY_RATE`` of them, and ``silent`` where they
-    did not; a zero over fewer cells is ``thin`` and is not evidence. Only
-    ``stopped`` is an alarm. Reads ``data/`` only, so it runs offline.
+    did not; a zero over fewer cells is ``thin`` and is not evidence. A call
+    the engine logged as an error reaches nothing, and a family where at least
+    ``tool_reach.TOOL_REACH_FAILING_RATE`` of the calls with a logged outcome
+    failed (over ``tool_reach.TOOL_REACH_FAILING_MIN_CALLS`` such calls or more,
+    the failed ones in ``tool_reach.TOOL_REACH_FAILING_MIN_CELLS`` cells or more) is
+    ``failing``. ``stopped`` and ``failing`` are the alarms. Reads ``data/``
+    only, so it runs offline.
 
-    A stopped family is a prompt to read one cell's engine log, not a
-    diagnosis: the log records calls, so it cannot tell a tool that is no
-    longer offered from one that is declined or blocked.
+    A stopped or failing family is a prompt to read one cell's engine log, not
+    a diagnosis: the log records calls and keeps no error text, so it cannot
+    tell a tool that is no longer offered from one that is declined or
+    blocked, nor say why a call failed.
     """
     last: date | None = None
     if as_of is not None:
@@ -13599,11 +13605,12 @@ def tool_reach_command(
     typer.echo(
         f"tool-reach: {sum(e.cells for e in reach.actors)} cell(s), "
         f"{len(reach.actors)} actor(s), {len(reach.stopped)} stopped pair(s), "
+        f"{len(reach.failing)} failing pair(s), "
         f"{len(reach.silent)} silent pair(s), "
         f"{reach.unreadable} unreadable log(s) skipped",
         err=True,
     )
-    if check and reach.stopped:
+    if check and reach.alarmed:
         raise typer.Exit(1)
     if check and not reach.judged:
         # No verdict rather than a clean one: a caller that closes an alarm on
@@ -13663,7 +13670,9 @@ def tool_probe_check_command(
     The assertion of a tool probe: an invocation asked to call each kind of
     tool once (the open web, the manifest tools, the shell, ``fedcourts
     query``) must leave a call in each family of ``tool_reach.FAMILIES``.
-    Prints one line per family and exits 1 naming the families with none.
+    A call the engine logged as an error does not count, nor a manifest call
+    whose answer never reached the log. Prints one line per family and exits 1
+    naming the families with none.
     Reads the one file and nothing else.
     """
     try:

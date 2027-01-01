@@ -19,9 +19,13 @@ from fedcourtsai.schemas import Engine, RetrievalCall, RetrievalLog, UsageRole
 from fedcourtsai.serialize import read_model, write_json
 from fedcourtsai.tool_reach import (
     FAMILIES,
+    TOOL_REACH_FAILING_MIN_CALLS,
+    TOOL_REACH_FAILING_MIN_CELLS,
     TOOL_REACH_MIN_CELLS,
     build_tool_reach,
     call_families,
+    call_kinds,
+    call_outcome,
     families_missing,
     fetched_by_shell,
     render_tool_reach_markdown,
@@ -53,8 +57,11 @@ def _log(
     )
 
 
-def _call(tool: str, query: str | None = None) -> RetrievalCall:
-    return RetrievalCall(tool=tool, query=query)
+def _call(tool: str, query: str | None = None, status: str | None = None) -> RetrievalCall:
+    capture = None if status is None else "unobserved" if status == "unobserved" else "captured"
+    return RetrievalCall.model_validate(
+        {"tool": tool, "query": query, "result_status": status, "result_capture": capture}
+    )
 
 
 def test_each_engines_spelling_lands_in_the_same_family() -> None:
@@ -193,7 +200,7 @@ def test_a_reach_that_stopped_shows_in_the_prior_count(tmp_path: Path) -> None:
     assert reach.stopped == (("codex-baseline", "web"),)
     md = render_tool_reach_markdown(reach)
     assert f"0, stopped ({TOOL_REACH_MIN_CELLS})" in md
-    assert "**Stopped:** `codex-baseline` reached no `web` tool" in md
+    assert "**Stopped:** `codex-baseline` had no answered `web` call." in md
 
 
 def test_a_break_stays_stopped_after_the_prior_window_is_all_zeros(tmp_path: Path) -> None:
@@ -271,6 +278,186 @@ def test_a_code_mode_programs_search_call_counts_as_web() -> None:
     assert "web" not in call_families(_call("exec", "// web__run is not offered"))
 
 
+def test_a_failed_call_reaches_no_family_and_an_unread_one_is_neither() -> None:
+    for tool in ("WebSearch", "mcp__courtlistener__search", "mcp__websearch__web_search"):
+        assert call_families(_call(tool, status="error")) == set()
+        assert call_outcome(_call(tool, status="error")) == "failed"
+        assert call_outcome(_call(tool, status="ok")) == "answered"
+        assert call_outcome(_call(tool)) is None
+        assert call_outcome(_call(tool, status="unobserved")) is None
+    assert call_families(_call("Bash", "uv run fedcourts query", status="error")) == set()
+    assert call_kinds(_call("Bash", "uv run fedcourts query", status="error")) == {
+        "shell",
+        "corpus-query",
+    }
+    # The quota turning a call away is an outcome, and not this check's failure.
+    throttled = _call("mcp__courtlistener__search", status="throttled")
+    assert call_outcome(throttled) == "answered"
+    assert call_families(throttled) == {"courtlistener"}
+    # A manifest search with no answer in the log is no open-web reach either,
+    # while a family whose every row is unread on some engine keeps its rows.
+    lifted = _call("mcp__websearch__web_search", status="unobserved")
+    assert call_families(lifted) == set()
+    assert call_kinds(lifted) == {"web", "websearch"}
+    assert call_families(_call("mcp__courtlistener__search", status="unobserved")) == {
+        "courtlistener"
+    }
+    assert call_families(_call("web_search_call", status="unobserved")) == {"web"}
+
+
+def test_searches_that_all_error_read_as_a_reach_that_stopped(tmp_path: Path) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.claude_code,
+            calls=[_call("WebSearch", status="ok")],
+            run_id="20261001T000000Z",
+        )
+        # Too few calls with an outcome for a failed share, but none answered.
+        calls = [_call("WebSearch", status="error")] if i < 3 else [_call("Bash", "ls")]
+        _log(tmp_path, f"new-{i}", engine=Engine.claude_code, calls=calls)
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    (claude,) = reach.actors
+    assert claude.family_cells["web"] == 0
+    assert (claude.family_failed_calls["web"], claude.family_known_calls["web"]) == (3, 3)
+    assert reach.stopped == (("claude-code-baseline", "web"),) and reach.failing == ()
+
+
+def test_a_tool_that_answers_some_calls_and_fails_most_is_failing(tmp_path: Path) -> None:
+    ok = _call("mcp__websearch__web_search", status="ok")
+    bad = _call("mcp__websearch__web_search", status="error")
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        # Every cell got one answer, so no family reads as unreached.
+        _log(tmp_path, f"g-{i}", engine=Engine.gemini, calls=[ok, bad, bad, bad])
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    (gemini,) = reach.actors
+    assert gemini.family_cells["websearch"] == TOOL_REACH_FAILING_MIN_CELLS
+    assert gemini.family_known_calls["websearch"] == TOOL_REACH_FAILING_MIN_CALLS
+    assert gemini.family_failed_calls["websearch"] == 15
+    assert gemini.verdict("websearch") == gemini.verdict("web") == "failing"
+    assert reach.failing == (("gemini-baseline", "web"), ("gemini-baseline", "websearch"))
+    assert reach.alarmed and reach.stopped == ()
+    md = render_tool_reach_markdown(reach)
+    assert "**Failing:** `gemini-baseline` had 15 of 20 `web` calls fail" in md
+    assert "| 15 of 20, failing |" in md and f"{TOOL_REACH_FAILING_MIN_CELLS}, failing (0)" in md
+
+
+def test_a_failed_share_needs_enough_calls_spread_over_enough_cells(tmp_path: Path) -> None:
+    bad = _call("mcp__courtlistener__search", status="error")
+    # One cell retrying a malformed call is that cell's trouble.
+    _log(tmp_path, "loop", engine=Engine.claude_code, calls=[bad] * 40)
+    # Too few calls, though across enough cells.
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        _log(tmp_path, f"g-{i}", engine=Engine.gemini, calls=[bad] * 3)
+    # Under half failed.
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"x-{i}",
+            engine=Engine.codex,
+            calls=[bad] * 2 + [_call("mcp__courtlistener__search", status="ok")] * 3,
+        )
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    assert reach.failing == () and not reach.alarmed
+    assert [a.family_failed_cells["courtlistener"] for a in reach.actors] == [1, 5, 5]
+
+
+def test_one_looping_cell_among_healthy_ones_is_not_a_failing_tool(tmp_path: Path) -> None:
+    bad = _call("mcp__courtlistener__search", status="error")
+    ok = _call("mcp__courtlistener__search", status="ok")
+    _log(tmp_path, "loop", engine=Engine.gemini, calls=[bad] * 40)
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS - 1):
+        _log(tmp_path, f"fine-{i}", engine=Engine.gemini, calls=[ok])
+    (gemini,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert (gemini.family_failed_calls["courtlistener"], gemini.family_failed_cells) == (
+        40,
+        dict.fromkeys(FAMILIES, 0) | {"courtlistener": 1},
+    )
+    assert gemini.verdict("courtlistener") == "ok"
+
+
+def test_exactly_half_failed_is_failing(tmp_path: Path) -> None:
+    calls = [_call("WebSearch", status="ok")] * 2 + [_call("WebSearch", status="error")] * 2
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        _log(tmp_path, f"c-{i}", engine=Engine.claude_code, calls=calls)
+    (claude,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert claude.verdict("web") == "failing"
+
+
+def test_failing_is_read_before_a_zero_and_an_old_error_is_no_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.gemini,
+            calls=[_call("google_web_search", status="ok"), _call("Bash", "ls", status="error")],
+            run_id="20261001T000000Z",
+        )
+        _log(
+            tmp_path,
+            f"new-{i}",
+            engine=Engine.gemini,
+            calls=[_call("google_web_search", status="error")],
+        )
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    (gemini,) = reach.actors
+    assert gemini.family_cells["web"] == 0
+    assert reach.failing == (("gemini-baseline", "web"),) and reach.stopped == ()
+    # A cell whose only shell command failed did not reach the shell.
+    assert gemini.history_family_cells["shell"] == 0
+    assert gemini.verdict("shell") == "silent"
+    monkeypatch.setenv("FEDCOURTS_DATA_ROOT", str(tmp_path))
+    result = CliRunner().invoke(app, ["tool-reach", "--as-of", AS_OF.isoformat(), "--check"])
+    assert result.exit_code == 1 and "0, failing" in result.output
+
+
+def test_a_search_with_no_outcome_in_the_log_is_no_reach_and_says_so(tmp_path: Path) -> None:
+    lifted = _call("mcp__websearch__web_search", status="unobserved")
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.codex,
+            calls=[_call("web_search_call")],
+            run_id="20261001T000000Z",
+        )
+        _log(tmp_path, f"new-{i}", engine=Engine.codex, calls=[lifted, _call("exec_command")])
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    assert reach.stopped == (("codex-baseline", "web"),)
+    md = render_tool_reach_markdown(reach)
+    assert (
+        f"`codex-baseline` had no answered `web` call ({TOOL_REACH_MIN_CELLS} with no "
+        "outcome in the log)"
+    ) in md
+    assert "**Not judged for failing:** `codex-baseline` on `web`; " in md
+
+
+def test_calls_with_no_outcome_are_counted_apart_and_never_fail(tmp_path: Path) -> None:
+    lifted = _call("mcp__courtlistener__search", status="unobserved")
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        _log(tmp_path, f"c-{i}", engine=Engine.codex, calls=[lifted] * 5 + [_call("exec_command")])
+    (codex,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert codex.family_unread_calls["courtlistener"] == 25
+    assert codex.family_unread_calls["shell"] == TOOL_REACH_FAILING_MIN_CELLS
+    assert codex.family_known_calls["courtlistener"] == 0
+    assert codex.verdict("courtlistener") == "ok"
+    md = render_tool_reach_markdown(build_tool_reach(tmp_path, as_of=AS_OF))
+    assert "| 0 of 0; 25 unread |" in md
+
+
+def test_check_exits_one_on_a_failing_pair(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("FEDCOURTS_DATA_ROOT", str(tmp_path))
+    calls = [_call("WebSearch", status="ok"), *[_call("WebSearch", status="error")] * 3]
+    for i in range(TOOL_REACH_FAILING_MIN_CELLS):
+        _log(tmp_path, f"c-{i}", engine=Engine.claude_code, calls=calls)
+    result = CliRunner().invoke(app, ["tool-reach", "--as-of", AS_OF.isoformat(), "--check"])
+    # Too few cells for a zero to mean anything, and the failed share still alarms.
+    assert result.exit_code == 1 and "1 failing pair(s)" in result.output
+
+
 def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> None:
     full = [
         _call("WebSearch"),
@@ -334,7 +521,24 @@ def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> No
             ],
         }
     )
-    assert "websearch" in families_missing(lifted)
+    assert families_missing(lifted) == ("web", "websearch")
+    # A probe holds every manifest call to that: one the engine did not settle
+    # was not run, whichever server it names.
+    unsettled = RetrievalLog.model_validate(
+        {
+            **read_model(tmp_path / "full" / "retrieval_log.json", RetrievalLog).model_dump(),
+            "calls": [
+                *(c.model_dump() for c in (full[0], full[3])),
+                {
+                    "tool": "mcp__courtlistener__search",
+                    "result_status": "unobserved",
+                    "result_capture": "unobserved",
+                    "call_source": "code_mode_source",
+                },
+            ],
+        }
+    )
+    assert families_missing(unsettled) == ("websearch", "courtlistener")
     blind = read_model(tmp_path / "blind" / "retrieval_log.json", RetrievalLog)
     assert families_missing(blind) == ("web", "websearch")
     # The sidecar's search is an open-web route of its own: it covers `web`
