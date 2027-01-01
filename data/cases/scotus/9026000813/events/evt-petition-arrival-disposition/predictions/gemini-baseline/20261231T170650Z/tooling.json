@@ -1,0 +1,27 @@
+{
+  "case_id": "scotus/9026000813",
+  "run_id": "20261231T170650Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned petition.txt, decision-below.txt, and lower-court-docket.txt made vehicle analysis immediate (exposing the attempted-robbery and weapon-possession predicates and Judge Mehta's alternative dangerousness ruling).",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md.",
+    "fedcourts query --docket-number quickly verified 2026 cert denials in flagship § 922(g)(1) petitions (Zherka 25-269, Vincent 24-1155, and SG petition Hembree 25-1219) and checked all 2026 cert grants."
+  ],
+  "gaps": [
+    "An --originating-court filter on fedcourts query (matching the originating_court column on SCOTUS rows) would simplify pulling same-circuit SCOTUS cert priors.",
+    "CourtListener opinion text was unavailable for recently published OT2025 opinion United States v. Hemani (opinion_id 12141054), requiring cross-check via supremecourt.gov filings and D.C. Circuit citation in Richardson."
+  ],
+  "notes": "All provisioned inputs were complete and non-empty."
+}

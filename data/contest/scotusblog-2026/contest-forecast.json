@@ -923,6 +923,210 @@
       "status": "forecast",
       "title": "Department of Justice v. McNutt",
       "yes_when": "undisturbed"
+    },
+    {
+      "case_id": "scotus/73500212",
+      "inputs": [
+        {
+          "clock": "2026-11-21T03:15:47.563706Z",
+          "event_id": "evt-brief-judgment",
+          "forecast_exposure": false,
+          "judgment": "vacated",
+          "predictor_id": "claude-baseline",
+          "probability_disturbed": 0.86,
+          "probability_yes": 0.3254,
+          "run_id": "20261121T030841Z",
+          "yes_given_disturbed": 0.24,
+          "yes_given_undisturbed": 0.85
+        },
+        {
+          "clock": "2026-11-21T03:17:21.136622Z",
+          "event_id": "evt-brief-judgment",
+          "forecast_exposure": false,
+          "judgment": "vacated",
+          "predictor_id": "codex-baseline",
+          "probability_disturbed": 0.84,
+          "probability_yes": 0.312,
+          "run_id": "20261121T030841Z",
+          "yes_given_disturbed": 0.2,
+          "yes_given_undisturbed": 0.9
+        },
+        {
+          "clock": "2026-11-21T03:29:34.813559Z",
+          "event_id": "evt-brief-judgment",
+          "forecast_exposure": false,
+          "judgment": "vacated",
+          "predictor_id": "gemini-baseline",
+          "probability_disturbed": 0.88,
+          "probability_yes": 0.222,
+          "run_id": "20261121T030841Z",
+          "yes_given_disturbed": 0.15,
+          "yes_given_undisturbed": 0.75
+        }
+      ],
+      "match": "approximate",
+      "mixed_moments": false,
+      "note": "The court below upheld the district court's contempt findings, and the Court took the question whether contempt may rest on the spirit of an injunction. An affirmance leaves the judgment undisturbed and is a Yes. A dismissal as improvidently granted leaves it undisturbed and is a No. The question asks about any of the contempt findings, and under the resolution text a ruling on remedies is immaterial, so a judgment disturbed in part that still upholds a contempt finding is a Yes, while a vacatur that states the standard and remands for the lower courts to apply it affirms no finding and is a No.",
+      "percent_yes": 29,
+      "percent_yes_on_the_binary": 14,
+      "probability_yes": 0.286467,
+      "question_id": "apple-epic",
+      "status": "forecast",
+      "title": "Apple Inc. v. Epic Games, Inc.",
+      "yes_when": "undisturbed"
+    },
+    {
+      "case_id": "scotus/9026000348",
+      "inputs": [
+        {
+          "clock": "2026-12-11T23:23:38.636474Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "reversed",
+          "predictor_id": "claude-baseline",
+          "probability_disturbed": 0.6,
+          "probability_yes": 0.278,
+          "run_id": "20261211T230444Z",
+          "yes_given_disturbed": 0.45,
+          "yes_given_undisturbed": 0.02
+        },
+        {
+          "clock": "2026-12-11T23:21:20.967230Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "vacated",
+          "predictor_id": "codex-baseline",
+          "probability_disturbed": 0.72,
+          "probability_yes": 0.64,
+          "run_id": "20261211T230444Z",
+          "yes_given_disturbed": 0.85,
+          "yes_given_undisturbed": 0.1
+        },
+        {
+          "clock": "2026-12-11T23:46:01.484151Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "affirmed",
+          "predictor_id": "gemini-baseline",
+          "probability_disturbed": 0.46,
+          "probability_yes": 0.3988,
+          "run_id": "20261211T230444Z",
+          "yes_given_disturbed": 0.82,
+          "yes_given_undisturbed": 0.04
+        }
+      ],
+      "match": "approximate",
+      "mixed_moments": false,
+      "note": "One question over two ledger cases; the number is read from the New York case, and United States v. Jackson is scotus/9026000304. Both courts below held that a person named first assistant after the vacancy arose could not serve as Acting US Attorney under the Act. Under the resolution text a ruling that either person was eligible to serve as Acting US Attorney is a Yes, so Yes can also come from the other case, and any ruling on the Attorney General's delegation of authority is immaterial: a judgment disturbed on the delegation ground alone, or vacated without deciding eligibility under the Act, is a No.",
+      "percent_yes": 44,
+      "percent_yes_on_the_binary": 59,
+      "probability_yes": 0.438933,
+      "question_id": "us-nyag-jackson",
+      "status": "forecast",
+      "title": "US v. Office of the New York State Attorney General and/or US v. Jackson",
+      "yes_when": "disturbed"
+    },
+    {
+      "case_id": "scotus/9026000201",
+      "inputs": [
+        {
+          "clock": "2026-12-11T23:11:00.847259Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "reversed",
+          "predictor_id": "claude-baseline",
+          "probability_disturbed": 0.87,
+          "probability_yes": 0.1523,
+          "run_id": "20261211T230444Z",
+          "yes_given_disturbed": 0.06,
+          "yes_given_undisturbed": 0.77
+        },
+        {
+          "clock": "2026-12-11T23:14:05.463359Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "reversed",
+          "predictor_id": "codex-baseline",
+          "probability_disturbed": 0.76,
+          "probability_yes": 0.2344,
+          "run_id": "20261211T230444Z",
+          "yes_given_disturbed": 0.04,
+          "yes_given_undisturbed": 0.85
+        },
+        {
+          "clock": "2026-12-11T23:18:36.726080Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "reversed",
+          "predictor_id": "gemini-baseline",
+          "probability_disturbed": 0.85,
+          "probability_yes": 0.182,
+          "run_id": "20261211T230444Z",
+          "yes_given_disturbed": 0.05,
+          "yes_given_undisturbed": 0.93
+        }
+      ],
+      "match": "approximate",
+      "mixed_moments": false,
+      "note": "One question over two ledger cases, both from the same Fifth Circuit judgment; the number is read from the Federal Trade Commission's case, and the Authority's is scotus/9026000199. The court below held the Act's enforcement provisions unconstitutional, so an affirmance is a Yes. A dismissal as improvidently granted leaves the judgment undisturbed and is a No. Under the resolution text a ruling that any aspect of the Act is unconstitutional or illegal is a Yes, so a judgment reversed or vacated in part that still holds some provision of the Act invalid is a Yes on the disturbed side.",
+      "percent_yes": 19,
+      "percent_yes_on_the_binary": 17,
+      "probability_yes": 0.189567,
+      "question_id": "ftc-hisa-nhbpa",
+      "status": "forecast",
+      "title": "FTC v. NHBPA and/or HISA v. NHBPA",
+      "yes_when": "undisturbed"
+    },
+    {
+      "case_id": "scotus/9026000452",
+      "inputs": [
+        {
+          "clock": "2026-12-16T17:25:02.741118Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "affirmed",
+          "predictor_id": "claude-baseline",
+          "probability_disturbed": 0.36,
+          "probability_yes": 0.6152,
+          "run_id": "20261216T170626Z",
+          "yes_given_disturbed": 0.02,
+          "yes_given_undisturbed": 0.95
+        },
+        {
+          "clock": "2026-12-16T17:28:49.874337Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "affirmed",
+          "predictor_id": "codex-baseline",
+          "probability_disturbed": 0.41,
+          "probability_yes": 0.5787,
+          "run_id": "20261216T170626Z",
+          "yes_given_disturbed": 0.03,
+          "yes_given_undisturbed": 0.96
+        },
+        {
+          "clock": "2026-12-16T17:43:21.016396Z",
+          "event_id": "evt-order-judgment",
+          "forecast_exposure": false,
+          "judgment": "reversed",
+          "predictor_id": "gemini-baseline",
+          "probability_disturbed": 0.58,
+          "probability_yes": 0.4048,
+          "run_id": "20261216T170626Z",
+          "yes_given_disturbed": 0.01,
+          "yes_given_undisturbed": 0.95
+        }
+      ],
+      "match": "approximate",
+      "mixed_moments": false,
+      "note": "The court below, en banc, held New Jersey's magazine ban unconstitutional, and the Court took the magazine question only. An affirmance is a Yes. A dismissal as improvidently granted leaves the judgment undisturbed and is a No. A reversal is a No, and so is a vacatur for the court below to apply a corrected test, which disturbs the judgment without a holding either way.",
+      "percent_yes": 53,
+      "percent_yes_on_the_binary": 55,
+      "probability_yes": 0.5329,
+      "question_id": "davenport-anjrpc",
+      "status": "forecast",
+      "title": "Davenport v. Association of New Jersey Rifle and Pistol Clubs, Inc. (ANJRPC)",
+      "yes_when": "undisturbed"
     }
   ],
   "reconcile_prompt_digest": "sha256:c302e5a02bb08396e79ad11076aa0ed0ee3e80043bf2e47b580974cc6205f241",
