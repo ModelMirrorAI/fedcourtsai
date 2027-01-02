@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "The $21 million judgment and the line between ordinary Taser use and deadly force matter to police departments and civil rights plaintiffs nationally, though a ruling could turn on this particular slope and pursuit.",
+  "big_case_score": 0.58,
+  "case_id": "scotus/9026000692",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.012,
+        "Barrett": 0.002,
+        "Gorsuch": 0.004,
+        "Jackson": 0.012,
+        "Kagan": 0.003,
+        "Kavanaugh": 0.005,
+        "Roberts": 0.001,
+        "Sotomayor": 0.052,
+        "Thomas": 0.008
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.13
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.55
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.004
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.84
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.035
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 2,
+    "cert_amicus_line": {
+      "arm": "some",
+      "arm_resolved": 2325,
+      "basis": "arm",
+      "fit_digest": "sha256:f6a67f1cab60a0f4be16af27451e8c09dd6936a242cffcaee9ab37f19f4a2edb",
+      "rate": 0.16301075268817206,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.05183431952662722,
+      "statpack_digest": "sha256:c2fc070a2b7abfcbc01b1ba51cc3057073b1ea27442af54e335effeab37f86ab"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2027-01-02",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:c2fc070a2b7abfcbc01b1ba51cc3057073b1ea27442af54e335effeab37f86ab",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2027-01-02T14:36:01.142338Z",
+  "engine": "codex",
+  "event_id": "evt-petition-disposition",
+  "granted": 0,
+  "input_snapshot": "2027-01-02.json",
+  "judgment": null,
+  "model": "gpt-6.3-astra",
+  "predicted_disposition": "denied",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.13,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:738e95ec4584a818ebe8b3b3fe4ed15b21267683a2517c87d5c037100448cdcc",
+    "label": "proc-v31",
+    "pipeline_sha": "d07a0691d19cfe75e234da6b7b68eb633942d978",
+    "stamped_at": "2027-01-02T14:36:01.142338Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20270102T141627Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

@@ -1,0 +1,50 @@
+{
+  "actor_id": "codex-baseline",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1292816,
+  "case_id": "scotus/9026000763",
+  "created_at": "2027-01-02T14:16:27Z",
+  "engine": "codex",
+  "engine_version": "0.180.0",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 1.4601023999999998,
+  "event_id": "evt-petition-disposition",
+  "input_tokens": 92252,
+  "model": "gpt-6.3-astra",
+  "output_tokens": 5124,
+  "pipeline_sha": "d07a0691d19cfe75e234da6b7b68eb633942d978",
+  "post_run_poll": {
+    "docket_number": "26-763",
+    "polled_at": "2027-01-02T14:34:25.978565Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "pre_mint_poll": {
+    "docket_number": "26-763",
+    "polled_at": "2027-01-02T14:31:02.241868Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "role": "predictor",
+  "run_id": "20270102T141627Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gpt-6.3-astra"
+  ]
+}
