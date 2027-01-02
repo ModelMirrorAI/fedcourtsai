@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000815",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned decision-below.txt"],
+  "helpful": ["decision-below.txt", "context.json cert_anchor", "statpack band table"],
+  "gaps": ["petition and questions presented were not provisioned at arrival", "a pro se vs counselled cut of the baseline band's reached rate"],
+  "notes": "The generic denied-priors query added little; the decision below carried the forecast."
+}

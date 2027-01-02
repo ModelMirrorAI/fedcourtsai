@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000633",
+  "run_id": "20270101T141700Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "Full non-truncated petition.txt and appendix.txt",
+    "fedcourts query --docket-number for companion petition 26-418",
+    "metrics/statpack.md paid-scored-segment cuts"
+  ],
+  "gaps": [
+    "fedcourts query has no --originating-court filter flag for pulling circuit-matched SCOTUS cert priors directly"
+  ],
+  "notes": "Provisioned petition.txt and appendix.txt were complete and readable; questions-presented.txt miscut due to an OCR typo in the heading ('QUESTION PBESENTED'), but petition.txt preserved the full Question Presented on page i."
+}
