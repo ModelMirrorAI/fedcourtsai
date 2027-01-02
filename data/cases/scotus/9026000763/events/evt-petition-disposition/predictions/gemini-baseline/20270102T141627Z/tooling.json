@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000763",
+  "run_id": "20270102T141627Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "courtlistener MCP (search, get_endpoint_item, search_document, read_document)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "record/context.json frozen cert_anchor and cert_amicus_line rates",
+    "complete text extraction of petition.txt, decision-below.txt, and appendix.txt (including SDTX motion hearing transcript)",
+    "metrics/statpack.md paid scored-segment cuts by salience band, relists, CVSG, and amicus count",
+    "CourtListener read_document/search_document for verifying Calderon v. Thompson and Hazel-Atlas Glass"
+  ],
+  "gaps": [
+    "CourtListener holds no PACER/RECAP docket entries for Fifth Circuit docket 74654506 (No. 25-20171), leaving post-November 5 disposition of CA5 ECF No. 127 unobserved in lower-court-docket.txt",
+    "CourtListener opinion full-text query syntax drops or misparses parenthesized rule citations like 27(a)(4)"
+  ],
+  "notes": "Provisioned inputs were complete, clean, and contact-scrubbed with zero truncation."
+}
