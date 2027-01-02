@@ -1,12 +1,12 @@
 {
-  "cases": 508,
+  "cases": 512,
   "cases_at_court_next_conference": 74,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 473,
+      "cases": 477,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1521,
+  "current_reads": 1533,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -48414,6 +48414,132 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "International Medical Devices",
+      "caption": "International Medical Devices, Inc., et al. v. Robert Cornell, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000762",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Private trade-secret dispute over a cosmetic implant; the second question (overruling Neely on appellate entry of JMOL under the Seventh Amendment) would be significant if taken, but the case itself is narrow and factbound.",
+          "big_case_score": 0.2,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "A constitutional limit on appellate power to set aside civil jury verdicts would reach federal trials nationwide. A narrower ruling on expert testimony would chiefly affect disputes over technical evidence.",
+          "big_case_score": 0.52,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "A merits ruling revisiting Neely/Rule 50(e) appellate entry of JMOL or clarifying Reeves/Brooke Group review of expert testimony would reshape federal civil jury practice nationwide, though the underlying suit is a private California trade-secret damages dispute with low public profile.",
+          "big_case_score": 0.42,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        }
+      ],
+      "docket_id": 9026000762,
+      "docket_number": "26-762",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-762.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Private trade-secret dispute over a cosmetic implant; the second question (overruling Neely on appellate entry of JMOL under the Seventh Amendment) would be significant if taken, but the case itself is narrow and factbound.",
+              "big_case_score": 0.2,
+              "cell_path": "data/cases/scotus/9026000762/events/evt-petition-disposition/predictions/claude-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000762/events/evt-petition-disposition/predictions/claude-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.015,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "A constitutional limit on appellate power to set aside civil jury verdicts would reach federal trials nationwide. A narrower ruling on expert testimony would chiefly affect disputes over technical evidence.",
+              "big_case_score": 0.52,
+              "cell_path": "data/cases/scotus/9026000762/events/evt-petition-disposition/predictions/codex-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000762/events/evt-petition-disposition/predictions/codex-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.01,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling revisiting Neely/Rule 50(e) appellate entry of JMOL or clarifying Reeves/Brooke Group review of expert testimony would reshape federal civil jury practice nationwide, though the underlying suit is a private California trade-secret damages dispute with low public profile.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000762/events/evt-petition-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000762/events/evt-petition-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.012,
+              "run_id": "20270101T141700Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "International Medical Devices, Inc., et al. v. Robert Cornell, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.38,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-12-16",
+      "n": 3,
+      "other_party": "Cornell",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up International Medical Devices' case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "International Medical Devices' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-15",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-15",
+        "kind": "conference"
+      },
+      "score_max": 0.52,
+      "score_min": 0.2,
+      "score_range": 0.32,
+      "short_caption": "International Medical Devices v. Cornell",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "City of North Las Vegas",
       "caption": "City of North Las Vegas, Nevada, et al. v. Genoa Jones, et al.",
       "caption_event_id": "evt-order-relist-disposition",
@@ -66458,6 +66584,258 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Mathiew Rae Fox",
+      "caption": "Mathiew Rae Fox v. Alexandra K. Smathers, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000633",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se section 1983 suit arising from a family-court dispute; the Rooker-Feldman question is real in the abstract but this case has no stakes beyond the parties.",
+          "big_case_score": 0.03,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "A rule for separating independent civil rights claims from challenges to state judgments would reach many custody and foreclosure disputes, though the requested remedy is a new assessment of one complaint.",
+          "big_case_score": 0.32,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "Narrow pro se follow-on to T.M. (2026) concerning claim-by-claim Rooker-Feldman pleading analysis in a custody-adjacent Section 1983 suit encumbered by an untimely appeal and alternative immunity and state-action bars; modest doctrinal stakes and minimal public salience even if decided.",
+          "big_case_score": 0.08,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        }
+      ],
+      "docket_id": 9026000633,
+      "docket_number": "26-633",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-633.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se section 1983 suit arising from a family-court dispute; the Rooker-Feldman question is real in the abstract but this case has no stakes beyond the parties.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000633/events/evt-petition-disposition/predictions/claude-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000633/events/evt-petition-disposition/predictions/claude-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "A rule for separating independent civil rights claims from challenges to state judgments would reach many custody and foreclosure disputes, though the requested remedy is a new assessment of one complaint.",
+              "big_case_score": 0.32,
+              "cell_path": "data/cases/scotus/9026000633/events/evt-petition-disposition/predictions/codex-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000633/events/evt-petition-disposition/predictions/codex-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.0005,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "Narrow pro se follow-on to T.M. (2026) concerning claim-by-claim Rooker-Feldman pleading analysis in a custody-adjacent Section 1983 suit encumbered by an untimely appeal and alternative immunity and state-action bars; modest doctrinal stakes and minimal public salience even if decided.",
+              "big_case_score": 0.08,
+              "cell_path": "data/cases/scotus/9026000633/events/evt-petition-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000633/events/evt-petition-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "confidence": 0.98,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20270101T141700Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Mathiew Rae Fox v. Alexandra K. Smathers, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.1433,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-13",
+      "n": 3,
+      "other_party": "Smathers",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Mathiew Rae Fox's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Mathiew Rae Fox's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-15",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-15",
+        "kind": "conference"
+      },
+      "score_max": 0.32,
+      "score_min": 0.03,
+      "score_range": 0.29,
+      "short_caption": "Mathiew Rae Fox v. Smathers",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Martinez-Quihuis",
+      "caption": "Lorena Martinez-Quihuis v. Todd Blanche, Attorney General",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000691",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Fact-bound challenge to an unpublished denial of cancellation of removal; no stakes beyond the petitioner.",
+          "big_case_score": 0.03,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "The choice of review standard could affect cancellation of removal cases nationwide, though both competing standards give the immigration agency considerable latitude.",
+          "big_case_score": 0.28,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "Even if granted, the case presents at most a narrow, technical INA standard-of-review question on cancellation-of-removal hardship determinations after Wilkinson (2024) and Urias-Orellana (2026), alongside factbound immigration-hearing due-process claims.",
+          "big_case_score": 0.12,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        }
+      ],
+      "docket_id": 9026000691,
+      "docket_number": "26-691",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-691.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Fact-bound challenge to an unpublished denial of cancellation of removal; no stakes beyond the petitioner.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000691/events/evt-petition-disposition/predictions/claude-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000691/events/evt-petition-disposition/predictions/claude-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.004,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "The choice of review standard could affect cancellation of removal cases nationwide, though both competing standards give the immigration agency considerable latitude.",
+              "big_case_score": 0.28,
+              "cell_path": "data/cases/scotus/9026000691/events/evt-petition-disposition/predictions/codex-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000691/events/evt-petition-disposition/predictions/codex-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.006,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "Even if granted, the case presents at most a narrow, technical INA standard-of-review question on cancellation-of-removal hardship determinations after Wilkinson (2024) and Urias-Orellana (2026), alongside factbound immigration-hearing due-process claims.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000691/events/evt-petition-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000691/events/evt-petition-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.008,
+              "run_id": "20270101T141700Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Lorena Martinez-Quihuis v. Todd Blanche, Attorney General"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.1433,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-30",
+      "n": 3,
+      "other_party": "Blanche",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Martinez-Quihuis' case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Martinez-Quihuis' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-15",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-15",
+        "kind": "conference"
+      },
+      "score_max": 0.28,
+      "score_min": 0.03,
+      "score_range": 0.25,
+      "short_caption": "Martinez-Quihuis v. Blanche",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Kamani",
       "caption": "Moneesha Kamani v. Michael A. Stone, DVM, and His Marital Community/Domestic Partnership, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -75004,6 +75382,129 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Smith",
+      "caption": "Douglas K. Smith v. Eric Terry",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000815",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se debtor's serial, repeatedly-frivolous bankruptcy appeal affirmed in an unpublished summary-calendar per curiam; no stakes beyond the parties.",
+          "big_case_score": 0.02,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "The decision concerns one debtor's repeated appeals and a warning about future filings. It sets out no new rule governing bankruptcy cases.",
+          "big_case_score": 0.04,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        },
+        {
+          "big_case_rationale": "Self-represented private bankruptcy appeal from an unpublished Fifth Circuit Rule 42.2 summary frivolousness affirmance after thirty-six unsuccessful appeals; negligible doctrinal or public-policy stakes beyond the estate dispute.",
+          "big_case_score": 0.02,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20270101T141700Z"
+        }
+      ],
+      "docket_id": 9026000815,
+      "docket_number": "26-815",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-815.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se debtor's serial, repeatedly-frivolous bankruptcy appeal affirmed in an unpublished summary-calendar per curiam; no stakes beyond the parties.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000815/events/evt-petition-arrival-disposition/predictions/claude-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000815/events/evt-petition-arrival-disposition/predictions/claude-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "The decision concerns one debtor's repeated appeals and a warning about future filings. It sets out no new rule governing bankruptcy cases.",
+              "big_case_score": 0.04,
+              "cell_path": "data/cases/scotus/9026000815/events/evt-petition-arrival-disposition/predictions/codex-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000815/events/evt-petition-arrival-disposition/predictions/codex-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.001,
+              "run_id": "20270101T141700Z"
+            },
+            {
+              "big_case_rationale": "Self-represented private bankruptcy appeal from an unpublished Fifth Circuit Rule 42.2 summary frivolousness affirmance after thirty-six unsuccessful appeals; negligible doctrinal or public-policy stakes beyond the estate dispute.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000815/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000815/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20270101T141700Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.003,
+              "run_id": "20270101T141700Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Douglas K. Smith v. Eric Terry"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0267,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-31",
+      "n": 3,
+      "other_party": "Terry",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Smith's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Smith's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-02-01",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.04,
+      "score_min": 0.02,
+      "score_range": 0.02,
+      "short_caption": "Smith v. Terry",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Williams",
       "caption": "Alvin E. Williams, et ux. v. Superior Court of California, Los Angeles County, et al.",
       "caption_event_id": "evt-petition-arrival-disposition",
@@ -76788,5 +77289,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1487
+  "scored_reads": 1499
 }
