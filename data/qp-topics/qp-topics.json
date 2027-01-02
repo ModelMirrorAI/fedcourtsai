@@ -2,21 +2,21 @@
   "agreement": {
     "floor": 0.23076923076923078,
     "gate_passed": true,
-    "overall_agree": 311,
+    "overall_agree": 322,
     "overall_n": 351,
-    "overall_rate": 0.886039886039886,
+    "overall_rate": 0.9173789173789174,
     "per_label": [
       {
-        "agree": 22,
+        "agree": 25,
         "label": "administrative-law-and-benefit-programs",
         "n": 29,
-        "rate": 0.7586206896551724
+        "rate": 0.8620689655172413
       },
       {
-        "agree": 18,
+        "agree": 19,
         "label": "business-and-financial-regulation",
         "n": 21,
-        "rate": 0.8571428571428571
+        "rate": 0.9047619047619048
       },
       {
         "agree": 48,
@@ -31,10 +31,10 @@
         "rate": 0.9166666666666666
       },
       {
-        "agree": 79,
+        "agree": 81,
         "label": "criminal-law",
         "n": 81,
-        "rate": 0.9753086419753086
+        "rate": 1.0
       },
       {
         "agree": 5,
@@ -85,10 +85,10 @@
         "rate": null
       },
       {
-        "agree": 10,
+        "agree": 11,
         "label": "sovereignty-and-foreign-relations",
         "n": 13,
-        "rate": 0.7692307692307693
+        "rate": 0.8461538461538461
       },
       {
         "agree": 2,
@@ -97,10 +97,10 @@
         "rate": null
       },
       {
-        "agree": 2,
+        "agree": 6,
         "label": "unclassifiable",
         "n": 12,
-        "rate": 0.16666666666666666
+        "rate": 0.5
       }
     ],
     "triangle": [
@@ -117,21 +117,21 @@
       {
         "counts": [
           0,
-          79,
+          81,
           0
         ],
         "n": 81,
-        "other": 2,
+        "other": 0,
         "reference": "criminal-law"
       },
       {
         "counts": [
-          2,
+          0,
           0,
           48
         ],
         "n": 55,
-        "other": 5,
+        "other": 7,
         "reference": "civil-procedure"
       }
     ],
@@ -517,9 +517,29 @@
       "policy_published": null,
       "published": 804,
       "superseded": 0
+    },
+    {
+      "agree": 322,
+      "batch": 20,
+      "disagreements": 11,
+      "fired": 72,
+      "floor": 0.23076923076923078,
+      "frame_rows": 16098,
+      "labeler": "claude-code/claude-opus-5-5",
+      "labeler_rows": 7,
+      "measured": 358,
+      "n": 351,
+      "policy_agree": null,
+      "policy_gate_passed": null,
+      "policy_gate_rule": null,
+      "policy_n": null,
+      "policy_prompt_sha256": null,
+      "policy_published": null,
+      "published": 7,
+      "superseded": 0
     }
   ],
-  "cases": 16098,
+  "cases": 16105,
   "entries": [
     {
       "batch": 3,
@@ -145161,10 +145181,28 @@
       "vehicle": false
     },
     {
+      "batch": 20,
+      "case_id": "scotus/9026000626",
+      "docket_number": "26-626",
+      "label": "employment-and-antidiscrimination",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
       "batch": 14,
       "case_id": "scotus/9026000631",
       "docket_number": "26-631",
       "label": "administrative-law-and-benefit-programs",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 20,
+      "case_id": "scotus/9026000633",
+      "docket_number": "26-633",
+      "label": "unclassifiable",
       "secondary": null,
       "source": "labeler",
       "vehicle": false
@@ -145287,6 +145325,15 @@
       "vehicle": false
     },
     {
+      "batch": 20,
+      "case_id": "scotus/9026000692",
+      "docket_number": "26-692",
+      "label": "constitutional-rights",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
       "batch": 19,
       "case_id": "scotus/9026000698",
       "docket_number": "26-698",
@@ -145323,6 +145370,24 @@
       "vehicle": false
     },
     {
+      "batch": 20,
+      "case_id": "scotus/9026000762",
+      "docket_number": "26-762",
+      "label": "civil-procedure",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 20,
+      "case_id": "scotus/9026000763",
+      "docket_number": "26-763",
+      "label": "civil-procedure",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
       "batch": 18,
       "case_id": "scotus/9026000765",
       "docket_number": "26-765",
@@ -145345,6 +145410,24 @@
       "case_id": "scotus/9026000782",
       "docket_number": "26-782",
       "label": "constitutional-rights",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 20,
+      "case_id": "scotus/9026000799",
+      "docket_number": "26-799",
+      "label": "civil-procedure",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 20,
+      "case_id": "scotus/9026000813",
+      "docket_number": "26-813",
+      "label": "firearms",
       "secondary": null,
       "source": "labeler",
       "vehicle": false
@@ -145407,9 +145490,9 @@
   "labeler": "claude-code/claude-opus-5-5",
   "schema_version": "1.0",
   "shadow": {
-    "disagreements": 19,
-    "fired": 133,
-    "texts": 1155
+    "disagreements": 11,
+    "fired": 72,
+    "texts": 358
   },
   "vocabulary": "qp-topic-v0"
 }
